@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armado de estrategias · Piloto</title>
+<meta name="claude:search" content="Herramienta interna para armar estrategias trimestrales de marketing. La project manager y el equipo de social y paid completan research, objetivos, pilares, ángulos, generadores de contenido y pauta con su protocolo; una IA redacta el borrador y se descarga un PPTX para compartir. Formulario por secciones con marca Emisarios, negro, blanco y violeta.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&display=swap">
+<style>
+/*STYLES*/
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <!--LOGO_SVG-->
+
+    <span class="t">Armado de estrategias · piloto</span>
+    <select id="drafts" aria-label="Abrir borrador"><option value="">Borradores guardados…</option></select>
+    <button id="bNew" type="button">Nueva</button>
+    <button id="bSave" type="button">Guardar</button>
+    <span class="st" id="saveSt">Sin guardar</span>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="steps"><div class="ctx" id="ctx"></div><nav class="phs" id="side" aria-label="Pasos"></nav></aside>
+  <main id="main"></main>
+</div>
+<div class="foot"><div class="in"><button type="button" id="bPrev">← Anterior</button><span class="sp" id="footInfo"></span><button type="button" class="okb" id="bOk" aria-pressed="false">Marcar como lista</button><button type="button" class="pri" id="bNext">Siguiente →</button></div></div>
+
+<div id="toast" role="status" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#161616;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90vw"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>
