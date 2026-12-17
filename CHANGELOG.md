@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.6 · 16/12/2026
+- Módulo Plan de contenido entre la estrategia y el calendario: piezas generadas desde la estrategia, ideas con IA, edición, estados (propuesta, aprobada, con cambios, descartada) y aprobación por pieza o por mes.
+- Comentarios públicos por pieza con autor, y "Aplicar comentarios con IA" con cambios campo por campo.
+- El calendario se arma con las piezas aprobadas del plan.
+- Inputs nuevos: días de publicación, horarios, capacidad semanal del equipo y series fijas.
+
 ## 0.5 · 16/12/2026
 Inputs más completos, tomando la estructura de la estrategia de contenido de Zontes (Gonzalo):
 - Pilares con sus propios ángulos, pregunta que responden, etapa del funnel y métrica. Mix del funnel calculado contra meta.

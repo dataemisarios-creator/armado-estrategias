@@ -17,7 +17,7 @@
     <!--LOGO_SVG-->
 
     <span class="ops">Ops</span>
-    <nav class="mods" aria-label="Módulos de Ops"><button type="button" disabled title="Próximamente en Ops">Clientes</button><button type="button" data-mod="estrategia" aria-current="page">Estrategia</button><button type="button" data-mod="cal">Calendario</button><button type="button" disabled title="Próximamente en Ops">Pauta</button><button type="button" disabled title="Próximamente en Ops">Reportes</button></nav>
+    <nav class="mods" aria-label="Módulos de Ops"><button type="button" disabled title="Próximamente en Ops">Clientes</button><button type="button" data-mod="estrategia" aria-current="page">Estrategia</button><button type="button" data-mod="plan">Plan de contenido</button><button type="button" data-mod="cal">Calendario</button><button type="button" disabled title="Próximamente en Ops">Pauta</button><button type="button" disabled title="Próximamente en Ops">Reportes</button></nav>
     <span class="t"></span>
     <select id="drafts" aria-label="Abrir borrador"><option value="">Borradores guardados…</option></select>
     <button id="bNew" type="button">Nueva</button>
@@ -32,6 +32,7 @@
 </div>
 <div class="foot"><div class="in"><button type="button" id="bPrev">← Anterior</button><span class="sp" id="footInfo"></span><button type="button" class="okb" id="bOk" aria-pressed="false">Marcar como lista</button><button type="button" class="pri" id="bNext">Siguiente →</button></div></div>
 
+<div id="dscrim" class="dscrim"></div><aside id="drawer" class="drawer" aria-label="Pieza del plan"></aside>
 <div id="toast" role="status" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#161616;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90vw"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>

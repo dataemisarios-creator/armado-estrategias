@@ -10,7 +10,7 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist" / "index.html"
-STEPS = ["base", "prev", "research", "obj", "prod", "lanz", "cont", "crea", "pauta", "cpauta", "proto", "extra", "pend", "gen", "cal"]
+STEPS = ["base", "prev", "research", "obj", "prod", "lanz", "cont", "crea", "pauta", "cpauta", "proto", "extra", "pend", "gen", "plan", "cal"]
 
 
 def make_xlsx(path):

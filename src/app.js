@@ -80,14 +80,14 @@ function blank(){return{cliente:"",trimestre:"Q1",anio:2027,tipo:"ecommerce",tip
  eventos:[{fecha:"",nombre:"",tipo:"Efeméride",prio:"Media",accion:"",pieza:"Reel",descuento:""}],noTomamos:"",
  lanz:[],
  reglas:{prohib:[],convertir:"",nombres:"",otras:"",categoria:""},
- cont:{redes:["Instagram","Facebook"],redesNota:"",tot:Object.fromEntries(FMTS.map(f=>[f,[0,0,0]])),pil:["Institucional / marca","Producto / servicio","Educativo","Prueba social","Conversión / venta"],pilDesc:{},pilCfg:{},alloc:[{},{},{}],ang:{},funMeta:{"Atracción":35,"Consideración":30,"Conversión":25,"Comunidad":10},prodMes:{},jornadas:[],creSemana:"",ref:""},
+ cont:{redes:["Instagram","Facebook"],redesNota:"",tot:Object.fromEntries(FMTS.map(f=>[f,[0,0,0]])),pil:["Institucional / marca","Producto / servicio","Educativo","Prueba social","Conversión / venta"],pilDesc:{},pilCfg:{},alloc:[{},{},{}],ang:{},dias:[1,2,3,4,5],horario:"",capacidad:"",series:[],funMeta:{"Atracción":35,"Consideración":30,"Conversión":25,"Comunidad":10},prodMes:{},jornadas:[],creSemana:"",ref:""},
  crea:{creadores:[{nombre:"",tipo:"Founder / dueño",rol:"",cant:"",metrica:""}],matriz:[],brief:BRIEF_DEF,criterios:""},
  pauta:{plats:["Meta Ads"],objs:[],objetivo:"",evento:"",inv:["","",""],cpr:["","",""],conv:"",ticket:"",margen:"",split:{tst:20,esc:60,prm:20},cuenta:{inversion:"",resultados:"",cpr:"",roas:"",pixel:"",notas:""}},
  proto:{u:{corte:9000,graduar:5000,aprendMonto:45000,aprendEventos:10,dias:5},sem:semPreset("ecommerce","ARS"),reglas:""},
  extra:{email:"",influencers:"",conexion:""},
  pend:[{tarea:"",resp:"Cliente",fecha:""}],
  cpauta:{rows:[{tipo:"Video UGC",formato:"9:16",cant:"",origen:"Exclusivo pauta",angulo:"",nota:""}],reutiliza:""},prodModo:"mano",prodArchivo:"",
- notas:{},ok:{},ai:null,actualizado:""}}
+ plan:null,notas:{},ok:{},ai:null,actualizado:""}}
 function ejemplo(){const s=blank();Object.assign(s,{cliente:"Ejemplo · Indumentaria deportiva",ejemplo:true,trimestre:"Q1",anio:2027,tipo:"ecommerce",moneda:"ARS"});
  s.equipo={pm:"Noelí Rossi",social:"Martín Vázquez",paid:"Matías Bossio",diseno:"Florencia Dakuyaku"};
  s.prev={inversion:"2770000",resultados:"328",cpr:"8460",roas:"1.13",ventas:"3130000",seguidores:"+1.240",alcance:"410.000",funciono:"Reels con persona a cámara mostrando el producto puesto. Carritos baratos en remeras técnicas.",nofunciono:"Estáticos de catálogo sin persona. Campañas de compra con pocos eventos nunca salieron de aprendizaje.",aprendizajes:"Optimizar a carrito hasta juntar volumen de compras. Concentrar inversión en 2 productos estrella."};
@@ -109,6 +109,7 @@ function ejemplo(){const s=blank();Object.assign(s,{cliente:"Ejemplo · Indument
  Object.assign(s.cont.pilCfg["Prueba social"].ang,{"Clientes reales y testimonios":1});
  Object.assign(s.cont.pilCfg["Conversión / venta"].ang,{"Ofertas y promos":3,"Packs y combos":1});
  s.cont.prodMes={"Formato corto":[7,7,9],"Producción audiovisual":[4,4,4],"IA":[0,1,0],"Material del cliente":[3,2,3],"UGC":[1,2,1]};s.cont.funMeta={"Atracción":30,"Consideración":40,"Conversión":30,"Comunidad":0};
+ s.cont.dias=[1,2,3,4,5];s.cont.horario="Feed a las 19 h; historias a lo largo del día";s.cont.capacidad="5";s.cont.series=[{nombre:"Tip del martes",formato:"Carrusel",pilar:"Educativo",angulo:"Tips de uso y cuidado",frec:"Quincenal",dia:"Martes"}];
  s.cont.jornadas=[{mes:"Febrero",tipo:"Producción audiovisual",resuelve:"Lanzamiento línea running: reel madre, carrusel de detalle y fotos para pauta",piezas:"6"},{mes:"Enero",tipo:"Producción audiovisual",resuelve:"Banco de producto en uso para enero y febrero",piezas:"8"}];
  s.cont.ang={"Problema → solución":3,"Demostración de uso":3,"Prueba social real":2,"Oferta de producto":2,"Founder a cámara":2,"Pedido real / unboxing":2};s.cont.creSemana="6";
  s.crea.creadores=[{nombre:"Dueña de la marca",tipo:"Founder / dueño",rol:"Muestra pedidos reales y novedades",cant:"4",metrica:"Retención y ventas atribuidas"},{nombre:"UGC a definir",tipo:"UGC pago",rol:"Prueba de producto en entrenamiento",cant:"4",metrica:"Costo por carrito en pauta"},{nombre:"Corredora de running local",tipo:"Periférica (nicho)",rol:"Coautoría con la línea otoño",cant:"1",metrica:"Reproducciones contra la mediana de la cuenta"},{nombre:"Clientes reales",tipo:"UGC orgánico (clientes)",rol:"Reseñas a cámara",cant:"2",metrica:"Guardados y comentarios"}];
@@ -188,6 +189,9 @@ R.cont=()=>{const m=meses(),t=S.cont.tot,i=mesSel,al=S.cont.alloc[i];
  return `${head("cont","Plan de contenido","Social","Primero las redes y la cantidad de piezas. Después cada pilar con sus ángulos, el reparto en cantidades y cómo se produce.")}
 <h3>Redes donde va a estar el cliente</h3><div class="chips">${REDES.map(r=>`<button type="button" class="chip" data-red="${r}" aria-pressed="${(S.cont.redes||[]).includes(r)}">${r}</button>`).join("")}</div>
 ${ta("Cómo se adapta el contenido a cada red (opcional)","cont.redesNota",{r:2,ph:"Ej. TikTok solo reels con tendencia; LinkedIn 2 posts institucionales por mes"})}
+<h3>Publicación y capacidad</h3><label class="f"><span>Días en que se publica en el feed</span></label><div class="chips">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip" data-dia="${d}" aria-pressed="${(S.cont.dias||[]).includes(d)}">${DIAS_L[d]}</button>`).join("")}</div>
+<div class="g2">${fi("Horarios","cont.horario",{ph:"Ej. feed a las 19 h; historias durante el día"})}${fi("Piezas por semana que puede producir el equipo","cont.capacidad",{t:"number",h:"Se compara con el plan: si el plan pide más, avisa."})}</div>
+<p class="f" style="margin:10px 0 6px;font-size:13px;color:var(--ink2);font-weight:500">Series o piezas fijas que se repiten</p>${rows("cont.series",[["Serie","nombre"],["Formato","formato","sel",FMTS],["Pilar","pilar","sel",S.cont.pil],["Ángulo","angulo","sel",["",...new Set(S.cont.pil.flatMap(p=>angsOf(p)))]],["Frecuencia","frec","sel",["Semanal","Quincenal","Mensual"]],["Día","dia","sel",DIAS_L.slice(1).concat(DIAS_L[0])]],{nombre:"",formato:"Reel",pilar:S.cont.pil[0]||"",angulo:"",frec:"Semanal",dia:"Martes"})}
 <h3>Cantidad de piezas por mes</h3><div class="scroll"><table class="rows"><thead><tr><th>Formato</th>${m.map(x=>`<th class="num">${x}</th>`).join("")}</tr></thead><tbody>${FMTS.map(f=>`<tr><td>${FMT_LBL[f]}</td>${[0,1,2].map(j=>`<td><input class="num" type="number" min="0" data-k="cont.tot.${f}.${j}" value="${esc(t[f][j])}" style="max-width:90px;margin-left:auto;display:block"></td>`).join("")}</tr>`).join("")}<tr><td><b>Total feed</b> <span class="hint">(sin coautorías ni historias)</span></td>${[0,1,2].map(j=>`<td class="num"><b id="feed${j}"></b></td>`).join("")}</tr></tbody></table></div>
 <p class="hint">Storytelling en toda pieza: gancho en los primeros 2 segundos, desarrollo con una sola idea y cierre con el paso siguiente.</p>
 <h3>Pilares y ángulos</h3><p class="lead" style="margin:0 0 8px">El pilar es la pregunta del público que respondemos; el ángulo, la forma de contarlo dentro del pilar. Cada pilar empuja una etapa del funnel.</p>
@@ -249,9 +253,9 @@ R.proto=()=>{const t=TIPOS[S.tipo];return `${head("proto","Protocolo de pauta","
 <h3>Reglas fijas</h3><ul id="reglas" style="margin:0 0 10px;padding-left:20px;color:var(--ink2)"></ul>
 ${ta("Reglas propias del cliente (opcional)","proto.reglas",{r:2})}
 <h3>Encendido y apagado por evento</h3><p class="lead" style="margin-bottom:6px">Sale de los eventos con fecha de la sección de productos.</p><div class="scroll"><table><thead><tr><th>Evento</th><th>D-3 · cargar en pausa</th><th>D-1 · encender</th><th>D+1 · apagar</th><th>D+7 · medir piso</th></tr></thead><tbody id="onoff"></tbody></table></div>`};
-R.cal=()=>{const m=meses(),i=calMes;return `<div class="shd"><p class="ov">Ejecución · sale de la estrategia</p><h2>Calendario del trimestre.</h2><div class="meta"><span class="own">Responsable: Social</span><span class="own" style="background:#E6F6EC;color:#0E7C3E">Se genera solo</span></div><p class="lead">Borrador armado con el reparto por pilar y formato, los ángulos, los tipos de producción, los lanzamientos y las fechas. Social lo revisa y le pone las ideas. Cuando esté en Ops, cada pieza va a poder editarse y pasar a producción.</p></div><!--/head-->
+R.cal=()=>{const m=meses(),i=calMes;return `<div class="shd"><p class="ov">Ejecución · sale del plan aprobado</p><h2>Calendario del trimestre.</h2><div class="meta"><span class="own">Responsable: Social</span><span class="own" style="background:#E6F6EC;color:#0E7C3E">Se arma solo</span></div><p class="lead">Las piezas aprobadas del plan bajan acá con su día: las de lanzamientos, fechas y series en su fecha, y el resto repartido en los días de publicación, alternando pilares. ${S.cont.horario?"Horarios: "+esc(S.cont.horario)+".":""}</p></div><!--/head-->
 <div class="mtabs">${m.map((x,j)=>`<button type="button" class="sm" data-calmes="${j}" aria-pressed="${j===i}">${x}</button>`).join("")}<span style="flex:1"></span><button type="button" class="sm" id="calCsv">Descargar CSV</button></div>
-<div id="calSum" class="kpis"></div>
+<p class="tip" id="calNote"></p><div id="calSum" class="kpis"></div>
 <div id="calGrid"></div>
 <h3>Piezas del mes</h3><div id="calList"></div>`};
 R.extra=()=>`${head("extra","Email, influencers y conexión","PM","")}<div class="g2">${ta("Email marketing","extra.email",{ph:"Envíos por mes, segmentos, automatizaciones (carrito abandonado, postcompra)"})}${ta("Influencers / UGC","extra.influencers",{ph:"Perfiles, canje o pago, entregables"})}</div>${ta("Conexión contenido y pauta","extra.conexion",{ph:"Qué piezas orgánicas pasan a pauta y cómo se decide"})}`;
@@ -273,26 +277,28 @@ R.gen=()=>`${head("gen","Borrador y presentación","PM","Dos pasos: la IA escrib
 /* ---------- render ---------- */
 const filled=v=>Array.isArray(v)?v.some(filled):v&&typeof v==="object"?Object.values(v).some(filled):v!==""&&v!=null&&v!==false&&v!==0;
 const TOUCH={base:()=>S.cliente,prev:()=>filled(S.prev),research:()=>filled(S.research),obj:()=>filled(S.obj.negocio)||S.obj.meses.some(m=>m.foco),prod:()=>filled(S.productos)||filled(S.eventos),lanz:()=>S.lanz.some(l=>l.nombre),cont:()=>filled(S.cont.tot),crea:()=>S.crea.creadores.some(c=>c.nombre)||S.crea.matriz.length,pauta:()=>filled(S.pauta.inv),cpauta:()=>S.cpauta.rows.some(r=>r.cant),proto:()=>filled(S.proto.sem.map(r=>r.hoy)),extra:()=>filled(S.extra),pend:()=>S.pend.some(p=>p.tarea),gen:()=>!!S.ai};
-function renderSide(){const done=SECS.filter(s=>S.ok[s[0]]).length;document.querySelectorAll("[data-mod]").forEach(b=>b.setAttribute("aria-current",(b.dataset.mod==="cal")===(cur==="cal")&&!b.disabled?"page":"false"));
+function renderSide(){const done=SECS.filter(s=>S.ok[s[0]]).length;document.querySelectorAll("[data-mod]").forEach(b=>b.setAttribute("aria-current",(b.dataset.mod===(MODS.includes(cur)?cur:"estrategia"))?"page":"false"));
  $("#ctx").innerHTML=`<b>${esc(S.cliente||"Estrategia sin nombre")}</b><span>${S.trimestre} ${esc(S.anio)} · ${TIPOS[S.tipo].l}</span><div class="bar"><i style="width:${done/SECS.length*100}%"></i></div><span>${done} de ${SECS.length} pasos listos</span>`;
  $("#side").innerHTML=PHASES.map(([ph,ids])=>`<div class="ph"><p>${ph}</p>${ids.map(id=>{const i=SECS.findIndex(x=>x[0]===id),sx=SECS[i],st=S.ok[id]?"ok":TOUCH[id]()?"wip":"";return `<a href="#${id}" class="${st}"${id===cur?' aria-current="step"':""}><i>${S.ok[id]?"✓":i+1}</i>${sx[1]}<small>${sx[2]}</small></a>`}).join("")}</div>`).join("");
- const ob=$("#bOk");if(cur==="cal"){$("#bPrev").disabled=false;$("#bNext").textContent="Volver a la estrategia";ob.hidden=true;$("#footInfo").textContent="Calendario generado desde la estrategia";return}ob.hidden=false;
- const i=SECS.findIndex(x=>x[0]===cur);$("#bPrev").disabled=i===0;$("#bNext").textContent=i===SECS.length-1?"Generar calendario →":"Siguiente →";
+ const ob=$("#bOk");if(cur==="cal"){$("#bPrev").disabled=false;$("#bPrev").textContent="← Plan de contenido";$("#bNext").textContent="Volver a la estrategia";ob.hidden=true;$("#footInfo").textContent="Calendario armado con las piezas aprobadas del plan";return}
+ if(cur==="plan"){$("#bPrev").disabled=false;$("#bPrev").textContent="← Estrategia";$("#bNext").textContent="Ver calendario →";ob.hidden=true;$("#footInfo").textContent="Plan de contenido";return}ob.hidden=false;$("#bPrev").textContent="← Anterior";
+ const i=SECS.findIndex(x=>x[0]===cur);$("#bPrev").disabled=i===0;$("#bNext").textContent=i===SECS.length-1?"Ir al plan de contenido →":"Siguiente →";
  ob.setAttribute("aria-pressed",!!S.ok[cur]);ob.textContent=S.ok[cur]?"✓ Lista":"Marcar como lista";$("#footInfo").textContent=`Paso ${i+1} de ${SECS.length} · ${SECS[i][1]}`}
-function noteBlk(id){if(id==="gen"||id==="cal")return "";const nt=S.notas[id]||{};return `<div class="blk note"><h3>Aclaraciones de la PM</h3><p class="lead" style="margin:0 0 10px">Contexto, decisiones o pedidos del cliente sobre este paso. La IA los tiene en cuenta al redactar.</p><textarea data-k="notas.${id}.txt" rows="3" placeholder="Ej. el cliente no quiere mostrar precios en los anuncios">${esc(nt.txt||"")}</textarea><label class="done" style="margin-top:8px"><input type="checkbox" data-k="notas.${id}.cli" ${nt.cli?"checked":""}>Mostrar esta aclaración al cliente en la presentación</label></div>`}
+function noteBlk(id){if(id==="gen"||id==="cal"||id==="plan")return "";const nt=S.notas[id]||{};return `<div class="blk note"><h3>Aclaraciones de la PM</h3><p class="lead" style="margin:0 0 10px">Contexto, decisiones o pedidos del cliente sobre este paso. La IA los tiene en cuenta al redactar.</p><textarea data-k="notas.${id}.txt" rows="3" placeholder="Ej. el cliente no quiere mostrar precios en los anuncios">${esc(nt.txt||"")}</textarea><label class="done" style="margin-top:8px"><input type="checkbox" data-k="notas.${id}.cli" ${nt.cli?"checked":""}>Mostrar esta aclaración al cliente en la presentación</label></div>`}
 function wrapBlocks(html){const [hd,rest]=html.split("<!--/head-->");const parts=rest.split("<h3>");let out=hd;if(parts[0].trim())out+=`<div class="blk">${parts[0]}</div>`;parts.slice(1).forEach(p=>out+=`<div class="blk"><h3>${p}</div>`);return out}
-function renderSec(id){let el=document.getElementById(id);if(!el){el=document.createElement("section");el.className="sec";el.id=id;$("#main").appendChild(el)}el.hidden=id!==cur;el.innerHTML=wrapBlocks(R[id]())+noteBlk(id);if(id==="gen")renderAI();if(id==="prod")renderXL();if(id==="cal")renderCal()}
+function renderSec(id){let el=document.getElementById(id);if(!el){el=document.createElement("section");el.className="sec";el.id=id;$("#main").appendChild(el)}el.hidden=id!==cur;el.innerHTML=wrapBlocks(R[id]())+noteBlk(id);if(id==="gen")renderAI();if(id==="prod")renderXL();if(id==="cal")renderCal();if(id==="plan"){subCom();renderPlan()}}
 function renderAll(){if(!S.proto.sem){S.proto.sem=semPreset(S.tipo,S.moneda);if(S.proto.u.corte!==""&&S.proto.u.corte!=null){S.proto.sem[0].rojo=S.proto.u.corte;S.proto.sem[0].verde=S.proto.u.graduar}}
- migrate();SECS.forEach(s=>renderSec(s[0]));renderSec("cal");renderSide();derive()}
+ migrate();SECS.forEach(s=>renderSec(s[0]));renderSec("plan");renderSec("cal");renderSide();derive()}
 function migrate(){const B=blank();if(!S.cont.redes)S.cont.redes=["Instagram"];["cpauta","notas","prodModo","prodArchivo","lanz","reglas","noTomamos"].forEach(k=>{if(S[k]==null)S[k]=B[k]});
- ["pilCfg","prodMes","jornadas","funMeta"].forEach(k=>{if(S.cont[k]==null)S.cont[k]=B.cont[k]});FMTS.forEach(f=>{if(!S.cont.tot[f])S.cont.tot[f]=[0,0,0]});
+ ["pilCfg","prodMes","jornadas","funMeta","dias","horario","capacidad","series"].forEach(k=>{if(S.cont[k]==null)S.cont[k]=B.cont[k]});FMTS.forEach(f=>{if(!S.cont.tot[f])S.cont.tot[f]=[0,0,0]});
  if(S.crea.brief==null)S.crea.brief=BRIEF_DEF;if(S.crea.criterios==null)S.crea.criterios="";S.crea.creadores.forEach(c=>{if(CRE_OLD[c.tipo])c.tipo=CRE_OLD[c.tipo]});
  S.obj.meses.forEach(m=>{if(ETAPA_OLD[m.etapa])m.etapa=ETAPA_OLD[m.etapa]});S.eventos.forEach(e=>{e.tipo=e.tipo||"Efeméride";e.prio=e.prio||"Media";e.pieza=e.pieza||"Reel"});S.cont.pil.forEach(pilCfg)}
-function go(id,scroll=true){if(id!=="cal"&&!SECS.some(x=>x[0]===id))id="base";cur=id;[...SECS.map(x=>x[0]),"cal"].forEach(x=>{const e=document.getElementById(x);if(e)e.hidden=x!==id});if(id==="cal")renderSec("cal");renderSide();if(scroll)window.scrollTo({top:0});if(innerWidth<900){const c=document.querySelector(".ph a[aria-current]");if(c)c.parentElement.parentElement.scrollLeft=c.offsetLeft-20}try{if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}catch(e){}}
+const MODS=["plan","cal"];
+function go(id,scroll=true){if(!MODS.includes(id)&&!SECS.some(x=>x[0]===id))id="base";cur=id;[...SECS.map(x=>x[0]),...MODS].forEach(x=>{const e=document.getElementById(x);if(e)e.hidden=x!==id});if(MODS.includes(id))renderSec(id);if(id!=="plan"&&drawerId){drawerId=null;renderDrawer()}renderSide();if(scroll)window.scrollTo({top:0});if(innerWidth<900){const c=document.querySelector(".ph a[aria-current]");if(c)c.parentElement.parentElement.scrollLeft=c.offsetLeft-20}try{if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}catch(e){}}
 addEventListener("hashchange",()=>go(location.hash.slice(1)));
-$("#bPrev").onclick=()=>{if(cur==="cal")return go("gen");const i=SECS.findIndex(x=>x[0]===cur);if(i>0)go(SECS[i-1][0])};
-$("#bNext").onclick=()=>{if(cur==="cal")return go("base");const i=SECS.findIndex(x=>x[0]===cur);go(i===SECS.length-1?"cal":SECS[i+1][0])};
-document.querySelectorAll("[data-mod]").forEach(b=>b.addEventListener("click",()=>{if(b.disabled)return;go(b.dataset.mod==="cal"?"cal":(cur==="cal"?"base":cur))}));
+$("#bPrev").onclick=()=>{if(cur==="cal")return go("plan");if(cur==="plan")return go("gen");const i=SECS.findIndex(x=>x[0]===cur);if(i>0)go(SECS[i-1][0])};
+$("#bNext").onclick=()=>{if(cur==="cal")return go("base");if(cur==="plan")return go("cal");const i=SECS.findIndex(x=>x[0]===cur);go(i===SECS.length-1?"plan":SECS[i+1][0])};
+let lastStep="base";document.querySelectorAll("[data-mod]").forEach(b=>b.addEventListener("click",()=>{if(b.disabled)return;if(!MODS.includes(cur))lastStep=cur;go(MODS.includes(b.dataset.mod)?b.dataset.mod:lastStep)}));
 $("#bOk").onclick=()=>{S.ok[cur]=!S.ok[cur];renderSec(cur);renderSide();derive();dirty();if(S.ok[cur]){const i=SECS.findIndex(x=>x[0]===cur);if(i<SECS.length-1){toast(SECS[i][1]+" quedó lista.");go(SECS[i+1][0])}}};
 
 /* ---------- Excel de productos ---------- */
@@ -344,7 +350,8 @@ const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${Str
 function lanzPieces(){const out=[];S.lanz.filter(l=>l.nombre).forEach(l=>{const q=SEQ[l.tipo]||SEQ.CAP;q.p.forEach(([etapa,off,formato,pilar,angulo,titulo,produccion])=>{const d=l.fecha?addDays(l.fecha,off):null;out.push({lanz:l,etapa,off,formato,pilar,angulo,titulo:`${titulo} · ${l.nombre}`,produccion,fecha:d?ymd(d):"",fechaTxt:d?d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit"})+` (${off<0?"T"+off:off===0?"Día 0":"D+"+off})`:(off<0?"T"+off:off===0?"Día 0":"D+"+off),origen:"Lanzamiento"})})});return out}
 function cobertura(e){return /E1/.test(e.tipo)?["Pieza de preaviso en el feed e historias con cuenta regresiva y link","Historias en vivo del stand y el producto; fotógrafo y filmmaker registran","Reel recap y coautoría con un creador que estuvo"]:["Convocatoria por historias a la comunidad","Historias en vivo de la gente y el producto","Una pieza posterior con lo mejor del evento"]}
 function qMonths(){const q={Q1:0,Q2:3,Q3:6,Q4:9}[S.trimestre];return [0,1,2].map(j=>({y:+S.anio,m:q+j}))}
-function calGen(j){const {y,m}=qMonths()[j],days=new Date(y,m+1,0).getDate(),pref=`${y}-${String(m+1).padStart(2,"0")}`;const al=S.cont.alloc[j]||{};
+function calGen(j){return (S.plan&&S.plan.pieces&&S.plan.pieces.length)?calFromPlan(j):calDraft(j)}
+function calDraft(j){const {y,m}=qMonths()[j],days=new Date(y,m+1,0).getDate(),pref=`${y}-${String(m+1).padStart(2,"0")}`;const al=S.cont.alloc[j]||{};
  const bucket={};S.cont.pil.forEach(p=>FMTS.forEach(f=>{const q=n(al[p]?.[f]);if(q)bucket[p+"|"+f]=q}));
  const take=(p,f)=>{const k=p+"|"+f;if(bucket[k]>0){bucket[k]--;return true}const alt=Object.keys(bucket).find(x=>x.endsWith("|"+f)&&bucket[x]>0);if(alt){bucket[alt]--;return true}return false};
  const items=[];
@@ -363,13 +370,13 @@ function calGen(j){const {y,m}=qMonths()[j],days=new Date(y,m+1,0).getDate(),pre
  const efem=S.eventos.filter(e=>e.fecha&&e.fecha.startsWith(pref)&&e.nombre).map(e=>({dia:+e.fecha.slice(8),nombre:e.nombre,prio:e.prio}));
  items.forEach(it=>{const c=S.cont.pilCfg?.[it.pilar];it.funnel=(c&&c.funnel[0])||"";it.fecha=`${pref}-${String(it.dia).padStart(2,"0")}`});
  items.sort((a,b)=>a.dia-b.dia||(a.formato==="Historia")-(b.formato==="Historia"));return {y,m,days,items,efem}}
-function renderCal(){const g=$("#calGrid");if(!g)return;const C=calGen(calMes),first=(new Date(C.y,C.m,1).getDay()+6)%7;
+function renderCal(){const g=$("#calGrid");if(!g)return;const C=calGen(calMes),first=(new Date(C.y,C.m,1).getDay()+6)%7;const cn=$("#calNote");if(cn)cn.innerHTML=S.plan&&S.plan.pieces&&S.plan.pieces.length?(C.pend?`<b>${C.pend===1?"1 pieza del plan de este mes todavía no está aprobada":C.pend+" piezas del plan de este mes todavía no están aprobadas"}</b> y no aparecen acá. Aprobalas en el plan de contenido para que bajen.`:`<b>Todas las piezas del plan de este mes están en el calendario.</b>`):`<b>Vista previa.</b> Todavía no hay plan de contenido: esto es una estimación con el reparto de la estrategia. Generá el plan y aprobá las piezas para que el calendario se arme con ellas.`;
  const feedI=C.items.filter(i=>i.formato!=="Historia"),hist=C.items.filter(i=>i.formato==="Historia");
  const byP={};feedI.forEach(i=>byP[i.pilar]=(byP[i.pilar]||0)+1);
  $("#calSum").innerHTML=`<div class="kpi"><small>Piezas de feed</small><b>${feedI.length}</b></div><div class="kpi"><small>Secuencias de historias</small><b>${hist.length}</b></div><div class="kpi"><small>De lanzamientos</small><b>${C.items.filter(i=>i.origen==="Lanzamiento").length}</b></div><div class="kpi"><small>Fechas marcadas</small><b>${C.efem.length}</b></div>`;
  let cells="";for(let k=0;k<first;k++)cells+=`<div class="cc out"></div>`;
  for(let d=1;d<=C.days;d++){const its=C.items.filter(i=>i.dia===d),ef=C.efem.filter(e=>e.dia===d),h=its.filter(i=>i.formato==="Historia").length;
-  cells+=`<div class="cc"><span class="dn">${d}</span>${ef.map(e=>`<span class="cef${e.prio==="Alta"?" hi":""}">${esc(e.nombre)}</span>`).join("")}${its.filter(i=>i.formato!=="Historia").map(i=>`<span class="cchip" style="border-left-color:${PRODS[i.produccion]?.c||"#9966FF"}" title="${esc(i.pilar+" · "+i.angulo)}"><b>${esc(i.formato)}</b>${esc(i.origen==="Plan"?i.pilar:i.titulo)}</span>`).join("")}${h?`<span class="chist">Historias × ${h}</span>`:""}</div>`}
+  cells+=`<div class="cc"><span class="dn">${d}</span>${ef.map(e=>`<span class="cef${e.prio==="Alta"?" hi":""}">${esc(e.nombre)}</span>`).join("")}${its.filter(i=>i.formato!=="Historia").map(i=>`<span class="cchip" style="border-left-color:${PRODS[i.produccion]?.c||"#9966FF"}" title="${esc(i.pilar+" · "+i.angulo)}"><b>${esc(i.formato)}</b>${esc(i.origen==="Plan"&&/^Idea a definir|·/.test(i.titulo)&&!i.idea?i.pilar:i.titulo)}</span>`).join("")}${h?`<span class="chist">Historias × ${h}</span>`:""}</div>`}
  g.innerHTML=`<div class="cgrid">${["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].map(x=>`<div class="dh">${x}</div>`).join("")}${cells}</div><p class="hint">El color de cada pieza es su tipo de producción: ${Object.entries(PRODS).map(([k,v])=>`<span class="dot2" style="background:${v.c}"></span>${k}`).join(" · ")}.</p>`;
  $("#calList").innerHTML=`<div class="scroll"><table><thead><tr><th>Día</th><th>Formato</th><th>Pieza</th><th>Pilar · ángulo</th><th>Funnel</th><th>Producción</th></tr></thead><tbody>${feedI.map(i=>`<tr><td class="num">${i.dia}</td><td>${esc(i.formato)}</td><td>${esc(i.titulo)}${i.origen!=="Plan"?` <span class="own">${esc(i.origen)}</span>`:""}</td><td>${esc(i.pilar)}${i.angulo?" · "+esc(i.angulo):""}</td><td>${esc(i.funnel)}</td><td><span class="dot2" style="background:${PRODS[i.produccion]?.c||"#ccc"}"></span>${esc(i.produccion)}</td></tr>`).join("")}</tbody></table></div>`}
 async function calCsv(){const rows=[["Fecha","Formato","Pieza","Pilar","Ángulo","Funnel","Producción","Origen"]];[0,1,2].forEach(j=>calGen(j).items.forEach(i=>rows.push([i.fecha,i.formato,i.titulo,i.pilar,i.angulo,i.funnel,i.produccion,i.origen])));
@@ -406,6 +413,8 @@ function checks(){const c=[],t=S.tipo;
  [0,1,2].forEach(j=>{const a=Object.values(S.cont.prodMes||{}).reduce((x,v)=>x+n((v||[])[j]),0),pl=FEED.reduce((x,f)=>x+n(S.cont.tot[f][j]),0)+n(S.cont.tot["Coautoría"][j]);if(a&&a!==pl)c.push(["warn",`${meses()[j]}: los tipos de producción suman ${a} y el feed más coautorías da ${pl}.`])});
  S.lanz.filter(l=>l.nombre&&!l.fecha).forEach(l=>c.push(["warn",`El lanzamiento ${l.nombre} no tiene día 0.`]));
  S.eventos.filter(e=>e.nombre&&!e.fecha).forEach(e=>c.push(["warn",`La fecha ${e.nombre} no tiene día.`]));
+ if(S.plan&&S.plan.pieces){const h=S.plan.pieces.filter(p=>p.huerfana).length;if(h)c.push(["warn",`Hay ${h} piezas del plan que ya no están en la estrategia.`]);}
+ if(n(S.cont.capacidad)){[0,1,2].forEach(j=>{const sem=(FEED.reduce((x,f)=>x+n(S.cont.tot[f][j]),0)+n(S.cont.tot["Coautoría"][j]))/4.3;if(sem>n(S.cont.capacidad)+.5)c.push(["warn",`${meses()[j]}: el plan pide unas ${Math.round(sem)} piezas por semana y el equipo puede producir ${n(S.cont.capacidad)}.`])})}
  prohibHits().forEach(h=>c.push(["err",`El borrador de IA tiene algo prohibido por las reglas de la cuenta: ${h.toLowerCase()}.`]));
  if(!S.crea.matriz.length)c.push(["warn","La matriz de diversidad creativa está vacía."]);
  if(!S.cpauta.rows.some(r=>n(r.cant)))c.push(["warn","No hay creativos para pauta cargados."]);
@@ -430,7 +439,7 @@ document.addEventListener("input",e=>{const el=e.target;
  else return;
  derive();dirty();clearTimeout(window._rs);window._rs=setTimeout(renderSide,400)});
 document.addEventListener("change",e=>{const k=e.target.dataset.k||"";if(e.target.dataset.newang!=null){const v=e.target.value.trim(),p=e.target.dataset.newang;if(v){pilCfg(p).ang[v]=1;renderSec("cont");derive();dirty()}return}if(/^(lanz|eventos)\./.test(k)){derive()}if(/^proto\.sem\.\d+\.(dir|u)$/.test(k)){renderSec("proto");derive()}if(k.startsWith("crea.creadores"))renderSec("crea")});
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+document.addEventListener("click",e=>{if(e.target.id==="dscrim"){drawerId=null;curaRes=null;renderDrawer();return}const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(planClick(b))return;
  if(d.add){const arr=get(S,d.add);arr.push(JSON.parse(d.new));rerender(d.add)}
  else if(d.del){get(S,d.del).splice(+d.i,1);rerender(d.del)}
  else if(d.tipo){S.tipo=d.tipo;if(S.tipo2===d.tipo)S.tipo2="";applyPreset();renderAll()}
@@ -441,6 +450,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(d.calmes){calMes=+d.calmes;renderSec("cal")}
  else if(d.ang){d.ang in S.cont.ang?delete S.cont.ang[d.ang]:S.cont.ang[d.ang]=1;renderSec("cont");renderSec("crea")}
  else if(d.obj){S.pauta.objs=S.pauta.objs||[];const i=S.pauta.objs.indexOf(d.obj);i<0?S.pauta.objs.push(d.obj):S.pauta.objs.splice(i,1);b.setAttribute("aria-pressed",i<0)}
+ else if(d.dia!=null){const v=+d.dia;S.cont.dias=S.cont.dias||[];const k=S.cont.dias.indexOf(v);k<0?S.cont.dias.push(v):S.cont.dias.splice(k,1);b.setAttribute("aria-pressed",k<0)}
  else if(d.red){S.cont.redes=S.cont.redes||[];const i=S.cont.redes.indexOf(d.red);i<0?S.cont.redes.push(d.red):S.cont.redes.splice(i,1);b.setAttribute("aria-pressed",i<0)}
  else if(d.plat){const i=S.pauta.plats.indexOf(d.plat);i<0?S.pauta.plats.push(d.plat):S.pauta.plats.splice(i,1);b.setAttribute("aria-pressed",i<0)}
  else if(d.mes){mesSel=+d.mes;renderSec("cont")}
@@ -467,6 +477,134 @@ function sugerirMatriz(){const angs=Object.entries(S.cont.ang).sort((a,b)=>n(b[1
  const pref={"Founder a cámara":"Founder / dueño","Pedido real / unboxing":"Founder / dueño","Prueba social real":"UGC orgánico (clientes)","Demostración de uso":"UGC pago","Lifestyle":"Periférica (nicho)","Objeciones y comparativas":"Medios y expertos","Detrás de escena":"Equipo del cliente","Oferta de producto":"Sin persona (producto)"};
  let k=0;S.crea.matriz=angs.map(([a],i)=>{let c=cr.find(x=>x.tipo===pref[a]);if(!c){c=cr[k%cr.length];k++}return{creador:c.nombre||c.tipo,angulo:a,formato:ANG_FMT[a]||"Reel",prio:i<3?"P1":i<6?"P2":"P3",hook:""}});toast("Matriz sugerida. Ajustala si hace falta.")}
 
+/* ---------- plan de contenido ---------- */
+const DIAS=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const DIAS_L=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const P_EST={propuesta:"Propuesta",aprobada:"Aprobada",cambios:"Con cambios",descartada:"Descartada"};
+const DESTS=["Orgánico","Orgánico + pauta","Solo pauta"];
+let planMes=0,planF={estado:"",pilar:""},drawerId=null,COM=[],comUnsub=null,comKey="",user=null,names={},curaRes=null;
+const angsOf=p=>[...new Set([...(PIL_LIB[p]?.angulos||[]),...Object.keys(S.cont.pilCfg?.[p]?.ang||{})])];
+function seriesDates(sr,j){const {y,m}=qMonths()[j],days=new Date(y,m+1,0).getDate(),wd=DIAS_L.indexOf(sr.dia),out=[];if(wd<0)return out;let k=0;
+ for(let d=1;d<=days;d++){if(new Date(y,m,d).getDay()!==wd)continue;if(sr.frec==="Semanal"||(sr.frec==="Quincenal"&&k%2===0)||(sr.frec==="Mensual"&&k===0))out.push(d);k++}return out.map(d=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`)}
+function planGen(){const out=[];[0,1,2].forEach(j=>{const {y,m}=qMonths()[j],pref=`${y}-${String(m+1).padStart(2,"0")}`,al=S.cont.alloc[j]||{};
+ const bucket={};S.cont.pil.forEach(p=>[...FEED,"Coautoría"].forEach(f=>{const q=n(al[p]?.[f]);if(q)bucket[p+"|"+f]=q}));
+ const take=(p,f)=>{const k=p+"|"+f;if(bucket[k]>0){bucket[k]--;return}const alt=Object.keys(bucket).find(x=>x.endsWith("|"+f)&&bucket[x]>0);if(alt)bucket[alt]--};
+ const prodQ=[];Object.entries(S.cont.prodMes||{}).forEach(([k,v])=>{for(let x=0;x<n((v||[])[j]);x++)prodQ.push(k)});
+ const useProd=pr=>{const q=prodQ.indexOf(pr);if(q>=0)prodQ.splice(q,1);return pr};
+ lanzPieces().filter(p=>p.fecha.startsWith(pref)).forEach((p,k)=>{if(p.formato!=="Historia")take(p.pilar,p.formato);out.push({id:`L-${p.lanz.nombre}-${p.off}-${k}`.replace(/\s+/g,"_"),j,formato:p.formato,pilar:p.pilar,angulo:p.angulo,produccion:useProd(p.produccion),destino:p.etapa==="Revelación"&&p.formato!=="Historia"?"Orgánico + pauta":"Orgánico",titulo:p.titulo,idea:"",como:"",origen:"Lanzamiento",proyecto:p.lanz.nombre,etapa:p.etapa,fecha:p.fecha})});
+ S.eventos.filter(e=>e.fecha&&e.fecha.startsWith(pref)&&e.nombre&&e.prio!=="Baja").forEach(e=>{const f=e.pieza||"Reel",p=S.cont.pil.find(x=>/conversi|venta/i.test(x)&&/E1|comercial/i.test(e.tipo))||S.cont.pil.find(x=>/comunidad|social/i.test(x))||S.cont.pil[0]||"";if(f!=="Historia")take(p,f);
+  out.push({id:`F-${e.fecha}-${e.nombre}`.replace(/\s+/g,"_"),j,formato:f,pilar:p,angulo:angsOf(p)[0]||"",produccion:useProd(PROD_DEF[f]||"Formato corto"),destino:e.descuento?"Orgánico + pauta":"Orgánico",titulo:e.nombre,idea:e.accion||"",como:"",origen:"Fecha",proyecto:e.tipo,etapa:"Prioridad "+(e.prio||"").toLowerCase(),fecha:e.fecha})});
+ (S.cont.series||[]).filter(sr=>sr.nombre).forEach(sr=>seriesDates(sr,j).forEach((fe,k)=>{if(sr.formato!=="Historia")take(sr.pilar,sr.formato);out.push({id:`S-${sr.nombre}-${j}-${k}`.replace(/\s+/g,"_"),j,formato:sr.formato,pilar:sr.pilar,angulo:sr.angulo,produccion:useProd(PROD_DEF[sr.formato]||"Formato corto"),destino:"Orgánico",titulo:`${sr.nombre} #${k+1}`,idea:"",como:"",origen:"Serie",proyecto:sr.nombre,etapa:sr.frec,fecha:fe})}));
+ const pc={},pi={};S.cont.pil.forEach(p=>{pc[p]=Object.entries(pilCfg(p).ang).flatMap(([a,q])=>Array(Math.max(1,n(q))).fill(a))});
+ let any=true,cnt={};while(any){any=false;S.cont.pil.forEach(p=>[...FEED,"Coautoría"].forEach(f=>{const k=p+"|"+f;if(bucket[k]>0){bucket[k]--;any=true;pi[p]=pi[p]||0;const a=pc[p].length?pc[p][pi[p]++%pc[p].length]:"";cnt[k]=(cnt[k]||0)+1;
+  let prod;if(f==="Coautoría"){prod=useProd("UGC")}else{const q=prodQ.indexOf(PROD_DEF[f]);prod=q>=0?prodQ.splice(q,1)[0]:(prodQ.find(x=>x!=="UGC")?prodQ.splice(prodQ.findIndex(x=>x!=="UGC"),1)[0]:PROD_DEF[f])}
+  out.push({id:`P-${j}-${p}-${f}-${cnt[k]}`.replace(/\s+/g,"_"),j,formato:f,pilar:p,angulo:a,produccion:prod,destino:"Orgánico",titulo:`${f} · ${a||p}`,idea:"",como:"",origen:"Plan",proyecto:p,etapa:"",fecha:""})}}))}});
+ out.forEach(p=>{p.estado="propuesta";p.ed=false});return out}
+function genPlan(){const fresh=planGen(),old=(S.plan&&S.plan.pieces)||[];const keep=old.filter(p=>p.origen==="Manual"||p.ed||p.idea&&p.origen==="Plan"&&p.ideaIA||p.estado!=="propuesta");
+ const ids=new Set(fresh.map(p=>p.id));let pool=[...fresh];const kept=keep.map(p=>{const i=pool.findIndex(x=>x.id===p.id);if(i>=0){pool.splice(i,1);return {...p,huerfana:false}}const k=pool.findIndex(x=>x.j===p.j&&x.pilar===p.pilar&&x.formato===p.formato&&x.origen===p.origen);if(k>=0){pool.splice(k,1);return {...p,huerfana:false}}return {...p,huerfana:p.origen!=="Manual"}});
+ S.plan={pieces:[...kept,...pool],generado:new Date().toLocaleString("es-AR")};dirty();renderSec("plan");toast(old.length?`Plan actualizado: ${kept.length} piezas trabajadas se mantuvieron.`:`Plan generado: ${S.plan.pieces.length} piezas para el trimestre.`)}
+const pieceById=id=>(S.plan?.pieces||[]).find(p=>p.id===id);
+const comOf=id=>COM.filter(c=>c.pieza===id).sort((a,b)=>(a.ts||0)-(b.ts||0));
+const openCom=id=>comOf(id).filter(c=>!c.resuelto).length;
+R.plan=()=>{const m=meses(),P=S.plan?.pieces||[];const cnt=k=>P.filter(p=>p.estado===k).length;return `<div class="shd"><p class="ov">Ejecución · sale de la estrategia</p><h2>Plan de contenido.</h2><div class="meta"><span class="own">Responsable: Social</span><span class="own">Aprueba: PM</span>${S.plan?.generado?`<span class="own" style="background:#F1F0F4;color:var(--ink2)">Actualizado ${esc(S.plan.generado)}</span>`:""}</div><p class="lead">Cada pieza sale del reparto de la estrategia, con su pilar, ángulo, formato y producción. Social la ajusta, el equipo comenta y la PM aprueba. Solo las piezas aprobadas bajan al calendario.</p></div><!--/head-->
+${P.length?`<div class="kpis"><div class="kpi"><small>Piezas</small><b>${P.length}</b></div><div class="kpi"><small>Aprobadas</small><b class="okc">${cnt("aprobada")}</b></div><div class="kpi"><small>Con cambios</small><b class="warn">${cnt("cambios")}</b></div><div class="kpi"><small>Propuestas</small><b>${cnt("propuesta")}</b></div><div class="kpi"><small>Comentarios abiertos</small><b>${COM.filter(c=>!c.resuelto).length}</b></div></div>
+<div class="ptool"><div class="mtabs" style="margin:0">${m.map((x,j)=>`<button type="button" class="sm" data-planmes="${j}" aria-pressed="${j===planMes}">${x} <small>${P.filter(p=>p.j===j).length}</small></button>`).join("")}</div>
+<select id="pfE" aria-label="Filtrar por estado"><option value="">Todos los estados</option>${Object.entries(P_EST).map(([k,v])=>`<option value="${k}"${planF.estado===k?" selected":""}>${v}</option>`).join("")}</select>
+<select id="pfP" aria-label="Filtrar por pilar"><option value="">Todos los pilares</option>${S.cont.pil.map(p=>`<option${planF.pilar===p?" selected":""}>${esc(p)}</option>`).join("")}</select>
+<span style="flex:1"></span><button type="button" class="sm" id="pGen">Actualizar desde la estrategia</button><button type="button" class="sm vio" id="pIdeas">Proponer ideas con IA</button><button type="button" class="sm pri" id="pAprMes">Aprobar propuestas del mes</button><button type="button" class="sm" id="pAdd">+ Pieza</button></div>
+<p class="hint" id="pSt"></p><div id="pBoard"></div>`:`<div class="empty2"><h3>Todavía no hay plan.</h3><p>Se arma con el reparto por pilar y formato, los ángulos, la producción, los lanzamientos, las fechas y las series fijas de la estrategia.</p><button type="button" class="pri" id="pGen">Generar plan de contenido</button></div>`}`};
+function renderPlan(){const box=$("#pBoard");if(!box)return;const P=(S.plan?.pieces||[]).filter(p=>p.j===planMes&&(!planF.estado||p.estado===planF.estado)&&(!planF.pilar||p.pilar===planF.pilar));
+ const groups=[["Lanzamientos",P.filter(p=>p.origen==="Lanzamiento")],["Fechas y series",P.filter(p=>p.origen==="Fecha"||p.origen==="Serie")],...S.cont.pil.map(pl=>[pl,P.filter(p=>(p.origen==="Plan"||p.origen==="Manual")&&p.pilar===pl)])].filter(g=>g[1].length);
+ box.innerHTML=groups.length?groups.map(([t,ps])=>`<h3 class="pgh">${esc(t)} <small>${ps.length}</small></h3><div class="pcards">${ps.sort((a,b)=>(a.fecha||"9").localeCompare(b.fecha||"9")).map(pcard).join("")}</div>`).join(""):`<p class="hint">No hay piezas con estos filtros.</p>`}
+function pcard(p){const oc=openCom(p.id),tc=comOf(p.id).length,pr=PRODS[p.produccion];return `<article class="pk ${p.estado}${p.huerfana?" orph":""}" data-pid="${esc(p.id)}">
+<div class="chips" style="margin:0">${p.fecha?`<span class="tg m">${esc(new Date(p.fecha+"T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"short"}))}</span>`:""}<span class="tg">${esc(p.formato)}</span>${pr?`<span class="tg" style="background:${pr.c};color:#fff;border-color:${pr.c}">${esc(p.produccion)}</span>`:""}${p.destino!=="Orgánico"?`<span class="tg pa">${esc(p.destino)}</span>`:""}${p.etapa?`<span class="tg">${esc(p.etapa)}</span>`:""}<span class="tg e-${p.estado}">${P_EST[p.estado]}</span></div>
+<h4>${esc(p.titulo)}</h4><div class="pa2">${esc(p.pilar)}${p.angulo?" · "+esc(p.angulo):""}</div>
+${p.huerfana?`<p class="warnf">Ya no está en la estrategia: revisá si se mantiene.</p>`:""}
+${p.idea?`<p class="cl">${esc(p.idea)}</p>`:`<p class="hint" style="margin:0">Sin idea todavía.</p>`}
+<div class="pft"><button type="button" class="sm" data-popen="${esc(p.id)}">Abrir${tc?` · 💬 ${tc}${oc?` (${oc} abiertos)`:""}`:""}</button><span style="flex:1"></span>${p.estado!=="aprobada"?`<button type="button" class="sm okb2" data-pst="${esc(p.id)}|aprobada">Aprobar</button>`:`<button type="button" class="sm" data-pst="${esc(p.id)}|propuesta">Reabrir</button>`}</div></article>`}
+function renderDrawer(){const d=$("#drawer");if(!d)return;const p=pieceById(drawerId);if(!p){d.classList.remove("on");$("#dscrim").classList.remove("on");return}
+ d.classList.add("on");$("#dscrim").classList.add("on");const cs=comOf(p.id);
+ const sel=(k,opts)=>`<select data-pp="${k}">${opts.map(o=>`<option${p[k]===o?" selected":""}>${esc(o)}</option>`).join("")}</select>`;
+ d.innerHTML=`<div class="dhd"><div><p class="ov">${esc(p.origen)}${p.proyecto&&p.proyecto!==p.pilar?" · "+esc(p.proyecto):""}</p><h3>${esc(p.titulo)}</h3></div><button type="button" class="sm" id="dClose" aria-label="Cerrar">×</button></div>
+<div class="dbd"><div class="seg2">${Object.entries(P_EST).map(([k,v])=>`<button type="button" class="sm" data-pst="${esc(p.id)}|${k}" aria-pressed="${p.estado===k}">${v}</button>`).join("")}</div>
+<label class="f"><span>Título</span><input data-pp="titulo" value="${esc(p.titulo)}"></label>
+<label class="f"><span>Idea</span><textarea data-pp="idea" rows="3" placeholder="Qué cuenta la pieza, con gancho, desarrollo y cierre">${esc(p.idea)}</textarea></label>
+<label class="f"><span>Cómo se produce</span><textarea data-pp="como" rows="2">${esc(p.como)}</textarea></label>
+<div class="g2"><label class="f"><span>Mes</span><select data-pp="j">${meses().map((x,j)=>`<option value="${j}"${p.j===j?" selected":""}>${x}</option>`).join("")}</select></label><label class="f"><span>Día fijo (opcional)</span><input type="date" data-pp="fecha" value="${esc(p.fecha)}"></label>
+<label class="f"><span>Formato</span>${sel("formato",FMTS)}</label><label class="f"><span>Producción</span>${sel("produccion",Object.keys(PRODS))}</label>
+<label class="f"><span>Pilar</span>${sel("pilar",S.cont.pil)}</label><label class="f"><span>Ángulo</span>${sel("angulo",["",...angsOf(p.pilar)])}</label>
+<label class="f"><span>Destino</span>${sel("destino",DESTS)}</label></div>
+${p.origen==="Manual"?`<button type="button" class="sm" data-pdel="${esc(p.id)}" style="color:var(--err)">Eliminar pieza</button>`:""}
+<h4 class="dsub">Comentarios</h4><p class="hint" style="margin:0 0 8px">Los ve todo el equipo. Resolvelos cuando estén aplicados, a mano o con la IA.</p>
+<div class="clist">${cs.length?cs.map(c=>`<div class="cm${c.resuelto?" res":""}"><div class="cmh"><b data-uid="${esc(c.autor||"")}">${esc(names[c.autor]||"Alguien del equipo")}</b><span>${esc(new Date(c.ts).toLocaleString("es-AR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</span></div><p></p><button type="button" class="lnk" data-cres="${esc(c.id)}">${c.resuelto?"Reabrir":"Marcar resuelto"}</button></div>`).join(""):`<p class="hint">Sin comentarios.</p>`}</div>
+${db?`<textarea id="cTxt" rows="2" placeholder="Escribí un comentario o un pedido de cambio"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="sm pri" id="cAdd">Comentar</button><button type="button" class="sm vio" id="cAI"${openCom(p.id)?"":" disabled"}>Aplicar comentarios abiertos con IA</button></div>`:`<p class="hint">Los comentarios se activan cuando la herramienta está conectada a la base compartida (en Claude o en Ops).</p>`}
+<div id="cura"></div></div>`;
+ d.querySelectorAll(".cm p").forEach((el,i)=>el.textContent=cs[i].texto);
+ resolveNames(cs.map(c=>c.autor));if(curaRes&&curaRes.id===p.id)renderCura()}
+async function resolveNames(ids){if(!user||!user.profiles)return;ids=[...new Set(ids.filter(x=>x&&names[x]===undefined))];if(!ids.length)return;try{const ps=await user.profiles(ids);ids.forEach(i=>names[i]=(ps&&ps[i]&&ps[i].name)||"");document.querySelectorAll("#drawer [data-uid]").forEach(b=>{const v=names[b.dataset.uid];if(v)b.textContent=v})}catch(e){}}
+function subCom(){if(!db)return;const k=docId();if(k===comKey)return;comKey=k;if(comUnsub){try{comUnsub()}catch(e){}}
+ try{comUnsub=db.collection("comentarios").where("est","==",k).onSnapshot(sn=>{COM=sn.docs.map(d=>({id:d.id,...d.data()}));if(cur==="plan"){renderPlan();renderDrawer()}},()=>{})}catch(e){}}
+async function addCom(){const t=$("#cTxt").value.trim();if(!t||!drawerId)return;let me="";try{me=user?await user.id():""}catch(e){}
+ const p=pieceById(drawerId);if(p&&p.estado==="aprobada"){p.estado="cambios";dirty()}try{await db.collection("comentarios").add({est:docId(),pieza:drawerId,texto:t.slice(0,2000),autor:me,ts:Date.now(),resuelto:false});$("#cTxt").value="";renderPlan();renderDrawer()}catch(e){toast("No se pudo comentar: "+(e.message||e.code))}}
+async function resCom(id){const c=COM.find(x=>x.id===id);if(!c)return;try{await db.doc("comentarios/"+id).update({resuelto:!c.resuelto})}catch(e){toast("No se pudo actualizar el comentario.")}}
+async function curaIA(){const p=pieceById(drawerId);if(!p)return;if(!sample){toast("La IA no está disponible en esta vista.");return}const abiertos=comOf(p.id).filter(c=>!c.resuelto);const b=$("#cAI");b.disabled=true;b.textContent="Reformulando…";
+ const ctx={cliente:S.cliente,tipo:TIPOS[S.tipo].l,reglas:S.reglas,tono:S.research.tono,publico:S.research.publico,pilar:{nombre:p.pilar,...pilCfg(p.pilar)},angulosDelPilar:angsOf(p.pilar),formatos:FMTS,producciones:Object.keys(PRODS)};
+ const prompt=`Sos estratega de contenido de Emisarios, agencia argentina. Reformulá una pieza del plan de contenido aplicando los comentarios del equipo. Español rioplatense con voseo, concreto, sin superlativos ni emojis. Respetá las reglas de la cuenta. No inventes datos. Cambiá solo lo que los comentarios piden; lo demás queda igual.
+Contexto: ${JSON.stringify(ctx)}
+Pieza actual: ${JSON.stringify({titulo:p.titulo,idea:p.idea,como:p.como,formato:p.formato,angulo:p.angulo,produccion:p.produccion,destino:p.destino})}
+Comentarios a aplicar: ${JSON.stringify(abiertos.map(c=>c.texto))}
+Devolvé SOLO un JSON: {"titulo":"","idea":"","como":"","formato":"","angulo":"","produccion":"","destino":"","notas":["qué cambiaste, máximo 3"]}. "formato" de ${JSON.stringify(FMTS)}, "angulo" de ${JSON.stringify(angsOf(p.pilar))}, "produccion" de ${JSON.stringify(Object.keys(PRODS))}, "destino" de ${JSON.stringify(DESTS)}.`;
+ try{const r=await sample.json(prompt,{modelTier:"default",cache:false});curaRes={id:p.id,r,coms:abiertos.map(c=>c.id)};renderCura()}catch(e){toast(e.code==="not_granted"?"No se dio permiso para usar la IA.":"No se pudo reformular: "+(e.message||e.code))}finally{b.disabled=false;b.textContent="Aplicar comentarios abiertos con IA"}}
+const CURA_F={titulo:"Título",idea:"Idea",como:"Cómo se produce",formato:"Formato",angulo:"Ángulo",produccion:"Producción",destino:"Destino"};
+function renderCura(){const box=$("#cura"),p=pieceById(curaRes?.id);if(!box||!p)return;const r=curaRes.r||{};const ks=Object.keys(CURA_F).filter(k=>r[k]!=null&&String(r[k]).trim()&&String(r[k]).trim()!==String(p[k]||"").trim());
+ box.innerHTML=`<div class="cura"><div class="cura-h"><b>${ks.length?`La IA propone cambios en ${ks.length} campo${ks.length>1?"s":""}`:"La IA no encontró nada para cambiar"}</b>${ks.length?`<button type="button" class="sm pri" id="curaAll">Usar todo</button>`:""}<button type="button" class="sm" id="curaX">Cerrar</button></div>${(r.notas||[]).length?`<ul class="cura-n">${r.notas.slice(0,3).map(()=>"<li></li>").join("")}</ul>`:""}${ks.map(k=>`<div class="cura-f"><span class="cura-l">${CURA_F[k]}</span><p class="cura-a"></p><p class="cura-b"></p><button type="button" class="sm" data-cura="${k}">Usar este cambio</button></div>`).join("")}</div>`;
+ box.querySelectorAll(".cura-n li").forEach((li,i)=>li.textContent=String(r.notas[i]));box.querySelectorAll(".cura-f").forEach((f,i)=>{f.querySelector(".cura-a").textContent=String(p[ks[i]]||"—");f.querySelector(".cura-b").textContent=String(r[ks[i]])})}
+async function applyCura(keys){const p=pieceById(curaRes.id);if(!p)return;keys.forEach(k=>{if(CURA_F[k])p[k]=String(curaRes.r[k])});p.ed=true;if(p.estado==="aprobada")p.estado="cambios";const all=!$("#cura [data-cura]")||keys.length>1;dirty();
+ if(all&&db){for(const id of curaRes.coms){try{await db.doc("comentarios/"+id).update({resuelto:true})}catch(e){}}}if(all)curaRes=null;renderPlan();renderDrawer();toast(all?"Cambios aplicados y comentarios resueltos.":"Cambio aplicado.")}
+async function ideasIA(){if(!sample){toast("La IA no está disponible en esta vista.");return}const ps=(S.plan?.pieces||[]).filter(p=>p.j===planMes&&!p.idea&&p.estado!=="descartada").slice(0,30);if(!ps.length){toast("Todas las piezas del mes ya tienen idea.");return}
+ const st=$("#pSt"),b=$("#pIdeas");b.disabled=true;st.textContent=`La IA está proponiendo ideas para ${ps.length} piezas…`;
+ const ctx={cliente:S.cliente,tipo:TIPOS[S.tipo].l,mes:meses()[planMes],foco:S.obj.meses[planMes],producto:S.research.producto,publico:S.research.publico,personas:S.research.personas,tono:S.research.tono,reglas:S.reglas,productos:S.productos.filter(p=>p.nombre),lanzamientos:S.lanz,creadores:S.crea.creadores.filter(c=>c.nombre),pilares:S.cont.pil.map(p=>({nombre:p,...pilCfg(p),queCuenta:S.cont.pilDesc[p]||""})),notas:S.notas};
+ const prompt=`Sos estratega de contenido de Emisarios, agencia argentina. Para cada pieza del plan, proponé una idea concreta y específica para este cliente: título corto, la idea (gancho, desarrollo y cierre en 2 o 3 oraciones) y cómo se produce (una oración, coherente con la producción asignada). Respetá pilar, ángulo y formato de cada pieza y las reglas de la cuenta. Español rioplatense con voseo, sin superlativos ni emojis. No repitas ideas entre piezas. No inventes datos técnicos ni precios.
+Contexto: ${JSON.stringify(ctx)}
+Piezas: ${JSON.stringify(ps.map(p=>({id:p.id,formato:p.formato,pilar:p.pilar,angulo:p.angulo,produccion:p.produccion,destino:p.destino,origen:p.origen,referencia:p.origen!=="Plan"?p.titulo:""})))}
+Devolvé SOLO un JSON: {"piezas":[{"id":"","titulo":"","idea":"","como":""}]}`;
+ try{const r=await sample.json(prompt,{modelTier:"default",cache:false});let k=0;(r.piezas||[]).forEach(x=>{const p=pieceById(x.id);if(p&&!p.idea){if(x.titulo&&p.origen==="Plan")p.titulo=String(x.titulo);p.idea=String(x.idea||"");p.como=String(x.como||"");p.ideaIA=true;k++}});dirty();renderPlan();st.textContent=`Listo: ${k} ideas propuestas. Revisalas, comentalas y aprobalas.`}
+ catch(e){st.textContent=e.code==="not_granted"?"No se dio permiso para usar la IA.":"No se pudieron proponer ideas: "+(e.message||e.code)}finally{b.disabled=false}}
+function planClick(b){const d=b.dataset;
+ if(b.id==="pGen"){genPlan();return true}
+ if(b.id==="pIdeas"){ideasIA();return true}
+ if(b.id==="pAprMes"){let k=0;(S.plan?.pieces||[]).forEach(p=>{if(p.j===planMes&&p.estado==="propuesta"){p.estado="aprobada";k++}});dirty();renderSec("plan");toast(`${k} piezas aprobadas.`);return true}
+ if(b.id==="pAdd"){const p={id:"M-"+Date.now().toString(36),j:planMes,formato:"Reel",pilar:S.cont.pil[0]||"",angulo:"",produccion:"Formato corto",destino:"Orgánico",titulo:"Pieza nueva",idea:"",como:"",origen:"Manual",proyecto:"",etapa:"",fecha:"",estado:"propuesta",ed:true};S.plan.pieces.push(p);dirty();renderPlan();drawerId=p.id;renderDrawer();return true}
+ if(d.planmes){planMes=+d.planmes;renderSec("plan");return true}
+ if(d.popen){drawerId=d.popen;curaRes=null;renderDrawer();return true}
+ if(d.pst){const [id,st]=d.pst.split("|");const p=pieceById(id);if(p){p.estado=st;dirty();renderSec("plan");renderDrawer()}return true}
+ if(d.pdel){S.plan.pieces=S.plan.pieces.filter(p=>p.id!==d.pdel);drawerId=null;dirty();renderSec("plan");renderDrawer();return true}
+ if(b.id==="dClose"){drawerId=null;curaRes=null;renderDrawer();return true}
+ if(b.id==="cAdd"){addCom();return true}
+ if(d.cres){resCom(d.cres);return true}
+ if(b.id==="cAI"){curaIA();return true}
+ if(b.id==="curaAll"){const r=curaRes.r;applyCura(Object.keys(CURA_F).filter(k=>r[k]!=null&&String(r[k]).trim()));return true}
+ if(d.cura){applyCura([d.cura]);return true}
+ if(b.id==="curaX"){curaRes=null;$("#cura").innerHTML="";return true}
+ return false}
+document.addEventListener("input",e=>{const el=e.target;if(el.dataset.pp==null)return;const p=pieceById(drawerId);if(!p)return;const k=el.dataset.pp;p[k]=k==="j"?+el.value:el.value;p.ed=true;if(k==="pilar"){p.angulo="";renderDrawer()}if(k==="j"&&p.fecha&&!p.fecha.startsWith(`${qMonths()[p.j].y}-${String(qMonths()[p.j].m+1).padStart(2,"0")}`))p.fecha="";dirty();clearTimeout(window._rp);window._rp=setTimeout(renderPlan,350)});
+document.addEventListener("change",e=>{if(e.target.id==="pfE"){planF.estado=e.target.value;renderPlan()}if(e.target.id==="pfP"){planF.pilar=e.target.value;renderPlan()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drawerId){drawerId=null;renderDrawer()}});
+
+/* calendario desde el plan aprobado */
+function calFromPlan(j){const {y,m}=qMonths()[j],days=new Date(y,m+1,0).getDate(),pref=`${y}-${String(m+1).padStart(2,"0")}`;
+ const ps=S.plan.pieces.filter(p=>p.j===j&&p.estado==="aprobada");const items=[];
+ ps.filter(p=>p.fecha&&p.fecha.startsWith(pref)).forEach(p=>items.push({...p,dia:+p.fecha.slice(8)}));
+ const rest=ps.filter(p=>!(p.fecha&&p.fecha.startsWith(pref)));const busy=new Set(items.filter(i=>i.formato!=="Historia").map(i=>i.dia));
+ const dias=(S.cont.dias&&S.cont.dias.length)?S.cont.dias:[1,2,3,4,5];let cand=[];for(let d=1;d<=days;d++){if(dias.includes(new Date(y,m,d).getDay())&&!busy.has(d))cand.push(d)}if(!cand.length)for(let d=1;d<=days;d++)cand.push(d);
+ const order=[];const byP={};rest.forEach(p=>(byP[p.pilar]=byP[p.pilar]||[]).push(p));let any=true;while(any){any=false;Object.values(byP).forEach(a=>{if(a.length){order.push(a.shift());any=true}})}
+ order.forEach((p,k)=>items.push({...p,dia:cand[Math.min(cand.length-1,Math.floor((k+.5)*cand.length/order.length))]}));
+ const al=S.cont.alloc[j]||{},hq=Math.max(0,S.cont.pil.reduce((x,p)=>x+n(al[p]?.Historia),0)-items.filter(i=>i.formato==="Historia").length);
+ for(let k=0;k<hq;k++)items.push({dia:Math.min(days,1+Math.floor((k+.5)*days/hq)),formato:"Historia",pilar:"",angulo:"",titulo:"Secuencia de historias",produccion:"Formato corto",origen:"Plan"});
+ const efem=S.eventos.filter(e=>e.fecha&&e.fecha.startsWith(pref)&&e.nombre).map(e=>({dia:+e.fecha.slice(8),nombre:e.nombre,prio:e.prio}));
+ items.forEach(it=>{const c=S.cont.pilCfg?.[it.pilar];it.funnel=(c&&c.funnel[0])||"";it.fecha=`${pref}-${String(it.dia).padStart(2,"0")}`});
+ items.sort((a,b)=>a.dia-b.dia||(a.formato==="Historia")-(b.formato==="Historia"));return {y,m,days,items,efem,pend:S.plan.pieces.filter(p=>p.j===j&&p.estado!=="aprobada"&&p.estado!=="descartada").length}}
+
 /* ---------- guardado ---------- */
 const docId=()=>(S.cliente||"sin-nombre").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)+"-"+S.trimestre.toLowerCase()+"-"+S.anio;
 function dirty(){$("#saveSt").textContent="Cambios sin guardar";try{localStorage.setItem("em-estrategia",JSON.stringify(S))}catch(e){}if(db&&S.cliente&&!S.ejemplo){clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(false),2500)}}
@@ -477,7 +615,7 @@ async function save(manual){if(!db){$("#saveSt").textContent="Guardado en este n
  try{await db.doc("estrategias/"+docId()).set(JSON.parse(JSON.stringify(S)));$("#saveSt").textContent="Guardado "+S.actualizado.slice(-8,-3);if(manual)toast("Borrador guardado.")}catch(e){$("#saveSt").textContent="No se pudo guardar";if(manual)toast("No se pudo guardar: "+(e.message||e.code))}}
 function listDrafts(){db.collection("estrategias").onSnapshot(sn=>{const sel=$("#drafts"),cur=sel.value;const items=sn.docs.map(d=>({id:d.id,v:d.data()})).sort((a,b)=>(a.v.cliente||"").localeCompare(b.v.cliente||""));
  sel.innerHTML=`<option value="">Borradores guardados (${items.length})…</option>`+items.map(x=>`<option value="${esc(x.id)}">${esc(x.v.cliente)} · ${esc(x.v.trimestre)} ${esc(x.v.anio)}</option>`).join("");sel.value=cur;sel._items=items},()=>{})}
-$("#drafts").addEventListener("change",e=>{const it=(e.target._items||[]).find(x=>x.id===e.target.value);if(!it)return;S=Object.assign(blank(),JSON.parse(JSON.stringify(it.v)));mesSel=0;renderAll();go("base");toast("Abriste "+S.cliente+" · "+S.trimestre);e.target.value=""});
+$("#drafts").addEventListener("change",e=>{const it=(e.target._items||[]).find(x=>x.id===e.target.value);if(!it)return;S=Object.assign(blank(),JSON.parse(JSON.stringify(it.v)));mesSel=0;comKey="";COM=[];renderAll();go("base");subCom();toast("Abriste "+S.cliente+" · "+S.trimestre);e.target.value=""});
 
 /* ---------- IA ---------- */
 function setAI(path,v,lines){set(S.ai,path,lines?v.split("\n").filter(x=>x.trim()):v);dirty()}
@@ -487,7 +625,7 @@ function aiEditor(o,p=""){if(typeof o==="string")return `<textarea data-ai="${p}
  if(o&&typeof o==="object")return Object.entries(o).map(([k,v])=>`<label class="f" style="margin-bottom:8px"><span>${esc(k.replace(/_/g," "))}</span>${aiEditor(v,p?p+"."+k:k)}</label>`).join("");return ""}
 function renderAI(){const b=$("#aiBox");if(!b)return;b.innerHTML=S.ai?`<h3>Borrador redactado</h3><p class="hint">Editá directo. Lo que quede acá es lo que va al PPTX.</p>${aiEditor(S.ai)}`:""}
 async function redactar(){const st=$("#aiSt");if(!sample){st.textContent="La redacción con IA no está disponible en esta vista. El PPTX igual se arma con los inputs.";return}
- const inp=JSON.parse(JSON.stringify(S));delete inp.ai;delete inp.ok;delete inp.slides;if(inp.research.texto)inp.research.texto=inp.research.texto.slice(0,12000);inp.tipoLabel=TIPOS[S.tipo].l;inp.lanzamientosPiezas=lanzPieces().map(p=>({fecha:p.fechaTxt,pieza:p.titulo,formato:p.formato,pilar:p.pilar}));inp.mixFunnel=[0,1,2].map(funMix);inp.meses=meses();inp.estimaciones=estim();inp.reglasProtocolo=reglas();inp.encendidoApagado=onoff();
+ const inp=JSON.parse(JSON.stringify(S));delete inp.ai;delete inp.ok;delete inp.slides;delete inp.plan;if(inp.research.texto)inp.research.texto=inp.research.texto.slice(0,12000);inp.tipoLabel=TIPOS[S.tipo].l;inp.lanzamientosPiezas=lanzPieces().map(p=>({fecha:p.fechaTxt,pieza:p.titulo,formato:p.formato,pilar:p.pilar}));inp.mixFunnel=[0,1,2].map(funMix);inp.meses=meses();inp.estimaciones=estim();inp.reglasProtocolo=reglas();inp.encendidoApagado=onoff();
  const prompt=`Sos estratega senior de Emisarios, agencia de marketing argentina. Redactá el borrador de una estrategia trimestral de redes y pauta para el cliente, a partir de los inputs que cargó el equipo (JSON abajo).
 Las "notas" son aclaraciones de la PM por sección: mandan sobre el resto de los inputs y tenés que respetarlas. "cpauta" son los creativos que necesita la pauta además del feed.
 Respetá las "reglas" de la cuenta (prohibiciones, qué es convertir, cómo se escriben los productos): ninguna pieza ni texto puede romperlas. Toda pieza se cuenta con gancho, desarrollo y cierre.
@@ -672,8 +810,8 @@ function buildPptx(){
 
  // calendario generado
  [0,1,2].forEach(j=>{const C=calGen(j),fi=C.items.filter(i=>i.formato!=="Historia");if(!fi.length)return;const sc=sl(`Calendario de ${m[j].toLowerCase()}.`,"Calendario (borrador)");
-  tbl(sc,["Día","Formato","Pieza","Pilar · ángulo","Producción"],fi.slice(0,18).map(i=>[String(i.dia),i.formato,i.titulo,i.pilar+(i.angulo?" · "+i.angulo:""),i.produccion]),{fs:fi.length>14?9:10,colW:[.6,1.6,4,4.2,1.7],margin:[2,6,2,6]});
-  txt(sc,`Más ${C.items.length-fi.length} secuencias de historias en el mes. Borrador generado desde la estrategia: social le pone las ideas.`,{x:.6,y:6.62,w:12.1,h:.3,fontSize:10,color:MUT})});
+  tbl(sc,["Día","Formato","Pieza","Pilar · ángulo","Producción"],fi.slice(0,18).map(i=>[String(i.dia),i.formato,i.titulo+(i.idea?": "+i.idea.slice(0,90)+(i.idea.length>90?"…":""):""),i.pilar+(i.angulo?" · "+i.angulo:""),i.produccion]),{fs:fi.length>14?9:10,colW:[.6,1.6,4,4.2,1.7],margin:[2,6,2,6]});
+  txt(sc,`Más ${C.items.length-fi.length} secuencias de historias en el mes. ${S.plan&&S.plan.pieces&&S.plan.pieces.length?"Piezas aprobadas del plan de contenido.":"Borrador generado desde la estrategia: social le pone las ideas."}`,{x:.6,y:6.62,w:12.1,h:.3,fontSize:10,color:MUT})});
 
  // 19 conexión, email, influencers
  if(S.extra.email||S.extra.influencers||S.extra.conexion||A.conexion){s=sl("Contenido, pauta, email e influencers.","Conexión");
@@ -744,7 +882,8 @@ document.addEventListener("dragover",e=>{const d=e.target.closest&&e.target.clos
 try{const ls=JSON.parse(localStorage.getItem("em-estrategia")||"null");if(ls&&ls.cliente)S=Object.assign(blank(),ls)}catch(e){}
 cur=(location.hash.slice(1))||"base";renderAll();go(cur,false);
 (async()=>{if(typeof claude==="undefined")return;
- claude.use("db").then(d=>{if(d){db=d;listDrafts()}});
+ claude.use("db").then(d=>{if(d){db=d;listDrafts();subCom();if(cur==="plan")renderSec("plan")}});
+ claude.use("user").then(u=>{user=u});
  claude.use("sample").then(x=>{sample=x;if(!x){const b=$("#bAI");if(b)b.title="IA no disponible en esta vista"}});
  claude.use("downloads").then(x=>{dl=x});
  claude.use("mcp").then(x=>{mcp=x})})();

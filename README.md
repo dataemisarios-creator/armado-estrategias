@@ -28,7 +28,9 @@ Herramienta interna para armar las **estrategias trimestrales** de los clientes.
 | | Pendientes | PM | Pendientes del cliente con responsable y fecha (obligatorio) |
 | | Borrador y presentación | PM | Redactar con IA, crear en Google Slides, traer comentarios del cliente |
 
-**Calendario (módulo aparte):** se genera solo con el reparto por pilar y formato, los ángulos, los tipos de producción, los lanzamientos y las fechas. Se descarga en CSV y sale en la presentación. Es el primer módulo pensado para Ops.
+**Plan de contenido (módulo):** convierte el reparto de la estrategia en piezas concretas (lanzamientos, fechas, series fijas y el resto por pilar), con pilar, ángulo, formato, producción y destino. La IA propone ideas; el equipo edita, comenta (comentarios públicos en la colección `comentarios`) y la PM aprueba. "Aplicar comentarios con IA" propone cambios campo por campo y la persona elige cuáles usar. "Actualizar desde la estrategia" regenera solo lo que no se trabajó.
+
+**Calendario (módulo):** se arma solo con las piezas aprobadas del plan (sin plan, muestra una vista previa) con el reparto por pilar y formato, los ángulos, los tipos de producción, los lanzamientos y las fechas. Se descarga en CSV y sale en la presentación. Es el primer módulo pensado para Ops.
 
 Cada paso tiene un bloque de **aclaraciones de la PM**. La IA lo toma como prioridad al redactar. Si la PM marca "mostrar al cliente", sale en la presentación.
 
