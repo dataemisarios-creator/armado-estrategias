@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.7 · 16/12/2026
+- Objetivos de redes sociales (seguidores, alcance, reproducciones, interacción, guardados, clics, mensajes) con base y meta por mes.
+- Números del negocio: contribución por venta, CPA máximo, ROAS de equilibrio, facturación de equilibrio y para ganar, y resultado con las ventas estimadas.
+- Historias en el plan: cada una como pieza, convencional o ráfaga, con placas y guion. Ráfagas por mes en el plan de contenido.
+- Filtro por formato en el plan y en el calendario; el calendario muestra ideas y guiones.
+- Módulo Pauta: elegir piezas del calendario o del plan, sumar los creativos pedidos para pauta, campaña, ubicación, narrativa y botón por pieza.
+
 ## 0.6 · 16/12/2026
 - Módulo Plan de contenido entre la estrategia y el calendario: piezas generadas desde la estrategia, ideas con IA, edición, estados (propuesta, aprobada, con cambios, descartada) y aprobación por pieza o por mes.
 - Comentarios públicos por pieza con autor, y "Aplicar comentarios con IA" con cambios campo por campo.

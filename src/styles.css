@@ -166,3 +166,6 @@ h3{font-size:16px;margin:18px 0 8px}
 .cura-a{margin:0;font-size:13px;color:var(--mut);text-decoration:line-through;white-space:pre-wrap}.cura-b{margin:0;font-size:14px;white-space:pre-wrap}
 
 @media(min-width:901px){.top .in{flex-wrap:nowrap}.top .st{white-space:nowrap;font-size:12px}.top .mods button{padding:6px 10px}}
+
+.adt tr.on td{background:var(--acc)}.adt td select,.adt td input[data-ad]{min-width:130px}
+.adt td:nth-child(2){min-width:260px}.adt td:nth-child(2) b{font-weight:600}
