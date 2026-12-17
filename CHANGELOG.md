@@ -1,5 +1,16 @@
 # Cambios
 
+## 0.5 · 16/12/2026
+Inputs más completos, tomando la estructura de la estrategia de contenido de Zontes (Gonzalo):
+- Pilares con sus propios ángulos, pregunta que responden, etapa del funnel y métrica. Mix del funnel calculado contra meta.
+- Lanzamientos como secuencia (N1, N2, cápsula) con fechas desde el día 0.
+- Tipo de producción por pieza (formato corto, audiovisual, IA, material del cliente, UGC) y jornadas de rodaje.
+- Creadores por nivel, criterios de elección y reglas del brief. Los ángulos de pauta pasan a llamarse narrativas creativas.
+- Reglas de la cuenta y "qué funciona en la categoría"; el borrador de IA se revisa contra las prohibiciones.
+- Efemérides con tipo, prioridad y pieza; fechas que no tomamos; cobertura de eventos E1/E2.
+- Formatos nuevos: carrusel dinámico, coautoría e historias en secuencias.
+- Módulo Calendario generado desde la estrategia, con descarga CSV y slides en la presentación. Barra de módulos tipo Ops.
+
 ## 0.4 · 13/12/2026
 - Crear la presentación directo en Google Slides, en la carpeta de Drive del cliente.
 - Traer los comentarios del cliente desde Google Slides.

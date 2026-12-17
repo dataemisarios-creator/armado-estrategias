@@ -106,6 +106,34 @@ h3{font-size:16px;margin:18px 0 8px}
 @media(max-width:900px){.app{grid-template-columns:1fr;gap:14px}.steps{position:static}.phs{display:flex;overflow-x:auto;gap:4px;padding-bottom:4px}.ph{display:flex;gap:4px;flex:none}}
 @media(max-width:600px){.top .t,.foot .sp{display:none}.foot .in{padding:8px 12px;gap:6px}.foot button{padding:8px 10px;font-size:14px}.top .in{gap:8px;padding:8px 12px}.top select{flex:1}.ctx{display:none}.ph>p{display:none}.ph a{flex:none;border:1px solid var(--bd);background:var(--card)}.ph a small{display:none}}
 
+.ops{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#B294FF;border:1px solid #3a3a40;border-radius:6px;padding:3px 7px}
+.mods{display:flex;gap:2px;background:#232327;border-radius:10px;padding:3px}
+.top .mods button{min-height:34px;border:0;background:none;color:#C4C4CC;font-size:13.5px;padding:6px 12px;border-radius:8px}
+.top .mods button[aria-current=page]{background:#fff;color:#161616;font-weight:600}
+.top .mods button:disabled{opacity:.45;cursor:default}
+.pils{display:grid;gap:12px}
+.pcard{border:1px solid var(--bd);border-radius:14px;padding:14px 16px;background:var(--card)}
+.ph2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.ph2 b{font-size:16px;font-weight:600}
+.fchip{min-height:30px;padding:3px 10px;border-radius:99px;font-size:12px;margin-left:4px}
+.fchip[aria-pressed=true]{background:#331D75;border-color:#331D75;color:#fff}
+.angs{display:flex;flex-wrap:wrap;gap:6px}
+.ang{display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:99px;overflow:hidden;background:var(--card)}
+.ang button{border:0;border-radius:0;min-height:34px;padding:5px 12px;font-size:13px;background:none}
+.ang.on{border-color:var(--vio);background:var(--acc)}.ang.on button{font-weight:600;color:var(--link)}
+.ang input{width:52px;min-height:34px;border:0;border-left:1px solid var(--bd);border-radius:0;padding:4px 6px;font-size:14px;text-align:right;background:var(--card)}
+.ang input.newang{width:150px;border:0;text-align:left}
+.dot2{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.fbar{display:inline-block;width:70px;height:7px;background:var(--acc);border-radius:9px;overflow:hidden;vertical-align:middle}.fbar i{display:block;height:100%;background:var(--vio)}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card)}
+.cgrid .dh{padding:8px 10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--bd)}
+.cc{min-height:104px;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:6px;display:flex;flex-direction:column;gap:4px}
+.cc:nth-child(7n){border-right:0}.cc.out{background:var(--bg)}
+.cc .dn{font-size:12px;font-weight:600;color:var(--ink2)}
+.cef{font-size:10.5px;font-weight:600;color:#331D75;background:var(--acc);border-radius:5px;padding:2px 5px;line-height:1.25}.cef.hi{background:#E1D7FF}
+.cchip{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;line-height:1.25;border:1px solid var(--bd);border-left:3px solid var(--vio);border-radius:6px;padding:3px 5px;background:var(--card)}.cchip b{display:block;font-size:10px;font-weight:600;color:var(--mut)}
+.chist{font-size:10.5px;color:var(--mut)}
+@media(max-width:900px){.mods{order:5;width:100%;overflow-x:auto}.cgrid .dh{font-size:9px;padding:6px 3px}.cc{min-height:70px;padding:3px}.cchip{font-size:9.5px}.cchip b{display:none}}
+
 </style>
 </head>
 <body>
@@ -143,7 +171,9 @@ h3{font-size:16px;margin:18px 0 8px}
 </g>
 </svg>
 
-    <span class="t">Armado de estrategias · piloto</span>
+    <span class="ops">Ops</span>
+    <nav class="mods" aria-label="Módulos de Ops"><button type="button" disabled title="Próximamente en Ops">Clientes</button><button type="button" data-mod="estrategia" aria-current="page">Estrategia</button><button type="button" data-mod="cal">Calendario</button><button type="button" disabled title="Próximamente en Ops">Pauta</button><button type="button" disabled title="Próximamente en Ops">Reportes</button></nav>
+    <span class="t"></span>
     <select id="drafts" aria-label="Abrir borrador"><option value="">Borradores guardados…</option></select>
     <button id="bNew" type="button">Nueva</button>
     <button id="bSave" type="button">Guardar</button>
@@ -168,7 +198,9 @@ const LOGO_N="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAArwAAAB3CAYAAADhCpMd
 
 /* ---------- catálogos ---------- */
 const MESES={Q1:["Enero","Febrero","Marzo"],Q2:["Abril","Mayo","Junio"],Q3:["Julio","Agosto","Septiembre"],Q4:["Octubre","Noviembre","Diciembre"]};
-const FMTS=["Reel","Carrusel","Estático","Historia"];
+const FMTS=["Reel","Carrusel","Carrusel dinámico","Estático","Coautoría","Historia"];
+const FEED=["Reel","Carrusel","Carrusel dinámico","Estático"];
+const FMT_LBL={Reel:"Reel",Carrusel:"Carrusel","Carrusel dinámico":"Carrusel dinámico","Estático":"Estático","Coautoría":"Coautoría (adicional)",Historia:"Historias (secuencias)"};
 const TIPOS={
  ecommerce:{l:"E-commerce",d:"Vende online (Tiendanube, Shopify, ML)",evento:"Agregado al carrito → Compra",unidad:"costo por carrito",res:"carritos",conv:"Tasa carrito → compra %",u:{ARS:{corte:9000,graduar:5000,aprendMonto:45000,aprendEventos:10,dias:5},USD:{}},
    kpis:["Ventas atribuidas","ROAS","Costo por carrito","Tasa carrito → compra","Ticket promedio","Alcance y seguidores"]},
@@ -189,19 +221,46 @@ function semPreset(tipo,mon){return SEM[tipo].map(([kpi,dir,u,rojo,verde,nota])=
 function semSt(r,val){if(val===""||val==null||r.rojo===""||r.verde==="")return "";const v=nf(val),ro=nf(r.rojo),ve=nf(r.verde);return r.dir==="menos"?(v>ro?"r":v<ve?"v":"a"):(v<ro?"r":v>ve?"v":"a")}
 function fmtU(u,v){if(v===""||v==null)return "–";return u==="$"?money(nf(v)):u==="%"?fmt(nf(v),2)+"%":fmt(nf(v),2)}
 function semObs(r){if(r.rojo===""||r.verde==="")return "–";const a=[r.verde,r.rojo].map(nf).sort((x,y)=>x-y);return fmtU(r.u,a[0])+" a "+fmtU(r.u,a[1])}
-const PILARES=["Institucional","Producto / servicio","Educativo","Venta / promo","Prueba social / comunidad","Detrás de escena","Entretenimiento / tendencia","Inspiracional / lifestyle"];
+const FUN=["Atracción","Consideración","Conversión","Comunidad"];
+const PIL_LIB={
+ "Institucional / marca":{funnel:["Atracción"],pregunta:"¿Quiénes son y qué hay detrás de la marca?",metrica:"Alcance, compartidos y seguidores nuevos",angulos:["Historia y origen","Equipo y detrás de escena","Eventos de marca","Alianzas y causas"]},
+ "Producto / servicio":{funnel:["Atracción","Consideración"],pregunta:"¿Qué tiene, cómo se usa y qué lo hace distinto?",metrica:"Reproducciones, retención y guardados",angulos:["Lanzamientos","Características y detalle","Demostración de uso","Para quién es y dónde se usa","Universo y estilo de vida"]},
+ "Educativo":{funnel:["Consideración"],pregunta:"¿Cómo lo aprovecho y cuál es para mí?",metrica:"Guardados y compartidos",angulos:["Tips de uso y cuidado","Preguntas de la comunidad","Mitos y verdades","Elegir el correcto"]},
+ "Prueba social":{funnel:["Consideración","Conversión"],pregunta:"¿Alguien como yo lo usa? ¿Vale la pena?",metrica:"Interacción, comentarios y alcance de coautorías",angulos:["Clientes reales y testimonios","Creadores y embajadores","Medios y expertos","Comunidad y UGC"]},
+ "Conversión / venta":{funnel:["Conversión"],pregunta:"¿Dónde lo consigo y por qué ahora?",metrica:"Clics, mensajes y ventas",angulos:["Ofertas y promos","Packs y combos","Disponibilidad y puntos de venta","Objeciones","Posventa y garantía"]},
+ "Comunidad / entretenimiento":{funnel:["Comunidad"],pregunta:"¿Por qué quiero seguirlos?",metrica:"Comentarios, respuestas y seguidores",angulos:["Tendencias","Humor del rubro","Consignas y participación","Reposteo de la comunidad"]}};
+const PILARES=Object.keys(PIL_LIB);
+const pilCfg=p=>{S.cont.pilCfg=S.cont.pilCfg||{};if(!S.cont.pilCfg[p]){const L=PIL_LIB[p]||{funnel:["Atracción"],pregunta:"",metrica:"",angulos:[]};S.cont.pilCfg[p]={funnel:[...L.funnel],pregunta:L.pregunta,metrica:L.metrica,ang:{}}}return S.cont.pilCfg[p]};
+const PRODS={"Formato corto":{c:"#9966FF",d:"Lo filma y edita social media con celular o equipo liviano.",r:"Una idea por pieza y sonido real. Si necesita más de un día de rodaje, es producción audiovisual."},
+ "Producción audiovisual":{c:"#331D75",d:"Jornada planificada con fotógrafo y filmmaker, guion y locaciones.",r:"Cada jornada resuelve varias piezas y deja material para historias y pauta."},
+ "IA":{c:"#18A08F",d:"Piezas imposibles o caras de filmar, siempre a partir de fotos reales.",r:"Se revisa que producto, logo y proporciones sean fieles. Nunca para mostrar el producto en uso ni datos técnicos."},
+ "Material del cliente":{c:"#E8703A",d:"Fotos y videos que entrega la marca o casa matriz, adaptados.",r:"Siempre adaptado: recorte, subtítulos y textos locales."},
+ "UGC":{c:"#D99400",d:"Contenido de clientes, comunidad y creadores, reposteado o coproducido.",r:"Siempre con permiso de uso y crédito al autor."}};
+const PROD_DEF={Reel:"Formato corto",Carrusel:"Producción audiovisual","Carrusel dinámico":"Formato corto","Estático":"Material del cliente","Coautoría":"UGC",Historia:"Formato corto"};
+const SEQ={
+ N1:{l:"Modelo o producto nuevo",d:"6 a 8 semanas · se presenta desde cero",p:[["Sombra",-10,"Reel","Producto / servicio","Lanzamientos","Reel de adelanto: el producto tapado o en sombra","IA"],["Sombra",-5,"Carrusel","Producto / servicio","Lanzamientos","Carrusel de intriga: un detalle por slide","Producción audiovisual"],["Sombra",-2,"Historia","Producto / servicio","Lanzamientos","Cuenta regresiva en historias","Formato corto"],["Revelación",0,"Reel","Producto / servicio","Lanzamientos","Reel de lanzamiento: la pieza madre","Producción audiovisual"],["Revelación",0,"Historia","Producto / servicio","Lanzamientos","Secuencia de presentación con link","Material del cliente"],["Revelación",3,"Reel","Producto / servicio","Características y detalle","Reel de características, una por plano","Producción audiovisual"],["Ruta",8,"Reel","Producto / servicio","Para quién es y dónde se usa","Reel en su terreno / aspiracional","Producción audiovisual"],["Ruta",12,"Carrusel dinámico","Producto / servicio","Características y detalle","Carrusel de detalle y colores","Producción audiovisual"],["Ruta",15,"Coautoría","Prueba social","Creadores y embajadores","Coautoría con un creador","UGC"],["Respaldo",21,"Historia","Conversión / venta","Posventa y garantía","Posventa y dónde comprarlo","Formato corto"],["Respaldo",28,"Reel","Prueba social","Clientes reales y testimonios","Primera entrega o primer cliente real","Formato corto"]]},
+ N2:{l:"Nueva versión",d:"3 a 4 semanas · todo gira alrededor de la mejora",p:[["Revelación",0,"Reel","Producto / servicio","Lanzamientos","Reel de novedades: qué trae la nueva versión","Producción audiovisual"],["Revelación",0,"Historia","Producto / servicio","Lanzamientos","Secuencia de qué cambia","Material del cliente"],["Revelación",3,"Carrusel","Producto / servicio","Características y detalle","Antes y ahora, mejora por mejora","Material del cliente"],["Ruta",8,"Reel","Producto / servicio","Demostración de uso","La mejora en uso","Formato corto"],["Ruta",14,"Coautoría","Prueba social","Creadores y embajadores","Coautoría con un creador","UGC"],["Respaldo",21,"Historia","Conversión / venta","Disponibilidad y puntos de venta","Disponibilidad y link","Formato corto"]]},
+ CAP:{l:"Cápsula",d:"2 a 4 piezas · cuando hay varios lanzamientos en el mes",p:[["Revelación",0,"Reel","Producto / servicio","Lanzamientos","Reel de lanzamiento","Material del cliente"],["Revelación",0,"Historia","Producto / servicio","Lanzamientos","Secuencia de presentación","Material del cliente"],["Ruta",4,"Reel","Producto / servicio","Características y detalle","Reel de características","Formato corto"],["Ruta",10,"Reel","Producto / servicio","Universo y estilo de vida","Reel aspiracional","Formato corto"]]}};
+const EV_TIPOS=["Efeméride","Fecha comercial","Evento de marca (E1)","Evento de comunidad (E2)","Estación / temporada"];
+const PRIOS=["Alta","Media","Baja"];
+const PROHIB=[["precios","Precios",/\$\s?\d|\bprecios?\b/i],["cuotas","Cuotas y financiación",/\bcuotas?\b|financiaci[oó]n/i],["descuentos","Descuentos",/\bdescuentos?\b|\b\d+\s?%\s?off\b/i],["comp","Nombrar competidores",null],["compar","Comparaciones con otras marcas",/\b(mejor|más barat[oa]) que\b/i]];
+
 const ANGULOS=["Problema → solución","Oferta de producto","Demostración de uso","Lifestyle","Detrás de escena","Estacional / regalo","Prueba social real","Pedido real / unboxing","Packs y combos","Respuesta a comentarios","Founder a cámara","Objeciones y comparativas"];
 const ANG_FMT={"Problema → solución":"Reel","Oferta de producto":"Estático","Demostración de uso":"Reel","Lifestyle":"Reel","Detrás de escena":"Historia","Estacional / regalo":"Carrusel","Prueba social real":"Reel","Pedido real / unboxing":"Reel","Packs y combos":"Carrusel","Respuesta a comentarios":"Reel","Founder a cámara":"Reel","Objeciones y comparativas":"Carrusel"};
-const CRE_TIPOS=["Founder / dueño","Equipo del cliente","UGC pago","Influencer canje","Influencer pago","Cliente real (testimonio)","Voz en off","Modelo / talento","Sin persona (producto)"];
-const ETAPAS=["Awareness","Consideración","Conversión","Retención / recompra"];
+const CRE_TIPOS=["Founder / dueño","Equipo del cliente","Directa (creador clave)","Periférica (nicho)","Medios y expertos","Embajador","UGC orgánico (clientes)","UGC pago","Voz en off","Modelo / talento","Sin persona (producto)"];
+const CRE_OLD={"Influencer canje":"Periférica (nicho)","Influencer pago":"Directa (creador clave)","Cliente real (testimonio)":"UGC orgánico (clientes)"};
+const CRE_NIV={"Directa (creador clave)":"Alto rendimiento, coautoría y guion acordado. Para lanzamientos y piezas clave.","Periférica (nicho)":"Creadores de nicho con su propia voz. Para llegar a públicos nuevos.","Medios y expertos":"Medios y especialistas. Para credibilidad y pruebas de producto.","Embajador":"Una persona con el producto durante una temporada. Para relato largo y uso real.","UGC orgánico (clientes)":"Clientes que publican solos y la marca repostea con permiso.","UGC pago":"Creadores contratados para piezas con estética de usuario. Para pauta."};
+const BRIEF_DEF="Publicación en coautoría y aviso de colaboración cuando corresponda.\nPermiso de uso para repostear y pautar.\nUna sola idea por pieza, con gancho en los primeros 2 segundos.\nSe mide por reproducciones e interacción contra la mediana de la cuenta, no por seguidores.";
+const ETAPAS=["Atracción","Consideración","Conversión","Comunidad"];
+const ETAPA_OLD={"Awareness":"Atracción","Retención / recompra":"Comunidad"};
 const REDES=["Instagram","Facebook","TikTok","LinkedIn","YouTube","X","Pinterest","Threads","Google Business"];
 const PLATS=["Meta Ads","Google Ads","TikTok Ads","Mercado Ads"];
 const OBJS=["Ventas","Ventas por catálogo","Clientes potenciales (formulario)","Mensajes / WhatsApp","Tráfico","Interacción","Reconocimiento / alcance","Seguidores / visitas al perfil","Búsqueda (Google)","Performance Max (Google)"];
 const EVENTOS=["Compra","Agregado al carrito","Inicio de pago","Agregado al carrito → Compra","Conversaciones de WhatsApp","Clientes potenciales","Conversaciones de WhatsApp / Leads","Clics en el enlace / visitas a la landing","Llamadas","Alcance","ThruPlay (reproducción de video)","Visitas al perfil / seguidores","Mensajes / Visitas al perfil / Cómo llegar","Alcance / Seguidores (leads si vende servicio)"];
-const PHASES=[["Cliente",["base","prev","research"]],["Plan",["obj","prod"]],["Contenido",["cont","crea"]],["Pauta",["pauta","cpauta","proto"]],["Cierre",["extra","pend","gen"]]];
+const PHASES=[["Cliente",["base","prev","research"]],["Plan",["obj","prod","lanz"]],["Contenido",["cont","crea"]],["Pauta",["pauta","cpauta","proto"]],["Cierre",["extra","pend","gen"]]];
 const SECS=[
  ["base","Datos base","PM"],["prev","Trimestre anterior","PM + Paid"],["research","Research","PM"],["obj","Objetivos","PM"],
- ["prod","Productos y eventos","PM"],["cont","Plan de contenido","Social"],["crea","Diversidad creativa","Social + Paid"],
+ ["prod","Productos y fechas","PM"],["lanz","Lanzamientos","PM + Social"],["cont","Plan de contenido","Social"],["crea","Diversidad creativa","Social + Paid"],
  ["pauta","Inversión","Paid"],["cpauta","Creativos para pauta","Paid + Diseño"],["proto","Protocolo","Paid"],["extra","Email e influencers","PM"],["pend","Pendientes","PM"],["gen","Borrador y presentación","PM"]];
 
 /* ---------- estado ---------- */
@@ -210,11 +269,13 @@ function blank(){return{cliente:"",trimestre:"Q1",anio:2027,tipo:"ecommerce",tip
  equipo:{pm:"",social:"",paid:"",diseno:""},drive:"",
  prev:{inversion:"",resultados:"",cpr:"",roas:"",ventas:"",seguidores:"",alcance:"",funciono:"",nofunciono:"",aprendizajes:""},
  research:{publico:"",personas:[{nombre:"",quien:"",dolor:"",motivacion:""}],producto:"",propuesta:"",personalidad:"",tono:"",nodecir:"",competencia:[{nombre:"",ig:"",fuerte:"",debil:""}],diferenciales:""},
- obj:{negocio:"",meses:[0,1,2].map(()=>({etapa:"Awareness",foco:"",meta:""}))},
+ obj:{negocio:"",meses:[0,1,2].map(()=>({etapa:"Atracción",foco:"",meta:""}))},
  productos:[{mes:"Todos",nombre:"",precio:"",oferta:"",estrella:false}],
- eventos:[{fecha:"",nombre:"",accion:"",descuento:""}],
- cont:{redes:["Instagram","Facebook"],redesNota:"",tot:Object.fromEntries(FMTS.map(f=>[f,[0,0,0]])),pil:["Institucional","Producto / servicio","Educativo","Venta / promo"],pilDesc:{},alloc:[{},{},{}],ang:{},creSemana:"",ref:""},
- crea:{creadores:[{nombre:"",tipo:"Founder / dueño",rol:"",cant:""}],matriz:[]},
+ eventos:[{fecha:"",nombre:"",tipo:"Efeméride",prio:"Media",accion:"",pieza:"Reel",descuento:""}],noTomamos:"",
+ lanz:[],
+ reglas:{prohib:[],convertir:"",nombres:"",otras:"",categoria:""},
+ cont:{redes:["Instagram","Facebook"],redesNota:"",tot:Object.fromEntries(FMTS.map(f=>[f,[0,0,0]])),pil:["Institucional / marca","Producto / servicio","Educativo","Prueba social","Conversión / venta"],pilDesc:{},pilCfg:{},alloc:[{},{},{}],ang:{},funMeta:{"Atracción":35,"Consideración":30,"Conversión":25,"Comunidad":10},prodMes:{},jornadas:[],creSemana:"",ref:""},
+ crea:{creadores:[{nombre:"",tipo:"Founder / dueño",rol:"",cant:"",metrica:""}],matriz:[],brief:BRIEF_DEF,criterios:""},
  pauta:{plats:["Meta Ads"],objs:[],objetivo:"",evento:"",inv:["","",""],cpr:["","",""],conv:"",ticket:"",margen:"",split:{tst:20,esc:60,prm:20},cuenta:{inversion:"",resultados:"",cpr:"",roas:"",pixel:"",notas:""}},
  proto:{u:{corte:9000,graduar:5000,aprendMonto:45000,aprendEventos:10,dias:5},sem:semPreset("ecommerce","ARS"),reglas:""},
  extra:{email:"",influencers:"",conexion:""},
@@ -227,20 +288,32 @@ function ejemplo(){const s=blank();Object.assign(s,{cliente:"Ejemplo · Indument
  s.research={publico:"Mujeres y hombres de 25 a 45, AMBA y Córdoba, entrenan 3 o más veces por semana.",personas:[{nombre:"La runner organizada",quien:"32 años, corre 10K, compra online",dolor:"Ropa que se deforma o da calor",motivacion:"Rendir y verse bien"},{nombre:"El que arranca el gym",quien:"27 años, primer año entrenando",dolor:"No sabe qué comprar",motivacion:"Sentirse parte"}],producto:"Indumentaria técnica de entrenamiento. Remeras dry-fit, calzas, conjuntos.",propuesta:"Calidad técnica a precio de marca local, con envío en 48 h.",personalidad:"Cercana, enérgica, sin exagerar.",tono:"Voseo, directo, frases cortas.",nodecir:"Promesas de resultados físicos.",competencia:[{nombre:"Marca A",ig:"@marcaa",fuerte:"Comunidad de running",debil:"Precio alto"},{nombre:"Marca B",ig:"@marcab",fuerte:"Promos agresivas",debil:"Calidad irregular"}],diferenciales:"Talles reales, cambios sin costo."};
  s.obj={negocio:"Pasar de ROAS 1,1 a 2,0 sosteniendo la inversión y duplicar compras mensuales.",meses:[{etapa:"Conversión",foco:"Vuelta al entrenamiento: rebajas de verano",meta:"60 compras"},{etapa:"Consideración",foco:"Running: lanzamiento línea otoño",meta:"70 compras"},{etapa:"Conversión",foco:"Hot Sale previa y packs",meta:"90 compras"}]};
  s.productos=[{mes:"Todos",nombre:"Remera dry-fit",precio:"24900",oferta:"2x1 en enero",estrella:true},{mes:"Febrero",nombre:"Conjunto running",precio:"58900",oferta:"Envío gratis",estrella:false}];
- s.eventos=[{fecha:"2027-02-14",nombre:"San Valentín",accion:"Packs para regalar",descuento:"15%"},{fecha:"2027-03-08",nombre:"Día de la Mujer",accion:"Colección mujer",descuento:"10%"}];
- s.cont.tot={Reel:[8,8,10],Carrusel:[4,4,4],"Estático":[2,2,2],Historia:[20,20,24]};
- s.cont.pil=["Institucional","Producto / servicio","Educativo","Venta / promo","Prueba social / comunidad"];
- const a={Institucional:{Reel:1,Carrusel:1},"Producto / servicio":{Reel:3,Carrusel:1,"Estático":1,Historia:6},Educativo:{Reel:1,Carrusel:2,Historia:4},"Venta / promo":{Reel:2,"Estático":1,Historia:6},"Prueba social / comunidad":{Reel:1,Historia:4}};
- s.cont.alloc=[a,JSON.parse(JSON.stringify(a)),JSON.parse(JSON.stringify(a))];s.cont.alloc[2]["Venta / promo"].Reel=4;s.cont.alloc[2]["Venta / promo"].Historia=10;
+ s.eventos=[{fecha:"2027-01-20",nombre:"Temporada de verano",tipo:"Estación / temporada",prio:"Media",accion:"Entrenar con calor: telas que respiran",pieza:"Carrusel",descuento:""},{fecha:"2027-02-14",nombre:"San Valentín",tipo:"Fecha comercial",prio:"Media",accion:"Packs para regalar",pieza:"Estático",descuento:"15%"},{fecha:"2027-03-08",nombre:"Día de la Mujer",tipo:"Efeméride",prio:"Alta",accion:"Historias reales de corredoras, sin promo",pieza:"Reel",descuento:""},{fecha:"2027-03-21",nombre:"Carrera 10K Palermo",tipo:"Evento de comunidad (E2)",prio:"Alta",accion:"Stand de hidratación y juntada de clientes",pieza:"Reel",descuento:""}];
+ s.noTomamos="Hot Sale y Cyber como único mensaje: asocian la marca solo al precio. Efemérides sin relación con el deporte (Día del Amigo, Día de la Madre) salvo que haya una historia real.";
+ s.lanz=[{nombre:"Línea running otoño",tipo:"N1",fecha:"2027-02-22",producto:"Conjunto running",frase:"Corré más lejos, más liviano.",nota:"Fotos de producto llegan el 30/1"}];
+ s.reglas={prohib:["comp","compar"],convertir:"Compra en la tienda online o mensaje por WhatsApp para talles.",nombres:"Los productos se escriben con mayúscula inicial y sin abreviar: Remera Dry-Fit, Calza Térmica.",otras:"No prometer resultados físicos ni usar cuerpos como antes y después.",categoria:"En la categoría rinden los reels de prueba de producto en entrenamiento real y las reseñas de clientes. Los catálogos estáticos sin persona casi no generan interacción."};
+ s.cont.tot={Reel:[8,8,10],Carrusel:[3,3,3],"Carrusel dinámico":[1,1,1],"Estático":[2,2,2],"Coautoría":[1,2,1],Historia:[20,20,24]};
+ s.cont.pil=["Institucional / marca","Producto / servicio","Educativo","Prueba social","Conversión / venta"];
+ const a={"Institucional / marca":{Reel:1,Carrusel:1,Historia:2},"Producto / servicio":{Reel:3,"Carrusel dinámico":1,"Estático":1,Historia:6},Educativo:{Reel:1,Carrusel:2,Historia:4},"Prueba social":{Reel:1,"Coautoría":1,Historia:4},"Conversión / venta":{Reel:2,"Estático":1,Historia:4}};
+ s.cont.alloc=[a,JSON.parse(JSON.stringify(a)),JSON.parse(JSON.stringify(a))];s.cont.alloc[1]["Prueba social"]["Coautoría"]=2;s.cont.alloc[2]["Conversión / venta"].Reel=4;s.cont.alloc[2]["Conversión / venta"].Historia=8;
+ s.cont.pilCfg={};s.cont.pil.forEach(p=>{const L=PIL_LIB[p];s.cont.pilCfg[p]={funnel:[...L.funnel],pregunta:L.pregunta,metrica:L.metrica,ang:{}}});
+ Object.assign(s.cont.pilCfg["Institucional / marca"].ang,{"Equipo y detrás de escena":1,"Historia y origen":1});
+ Object.assign(s.cont.pilCfg["Producto / servicio"].ang,{"Lanzamientos":1,"Demostración de uso":2,"Características y detalle":2});
+ Object.assign(s.cont.pilCfg["Educativo"].ang,{"Tips de uso y cuidado":2,"Elegir el correcto":1});
+ Object.assign(s.cont.pilCfg["Prueba social"].ang,{"Clientes reales y testimonios":1});
+ Object.assign(s.cont.pilCfg["Conversión / venta"].ang,{"Ofertas y promos":3,"Packs y combos":1});
+ s.cont.prodMes={"Formato corto":[7,7,9],"Producción audiovisual":[4,4,4],"IA":[0,1,0],"Material del cliente":[3,2,3],"UGC":[1,2,1]};s.cont.funMeta={"Atracción":30,"Consideración":40,"Conversión":30,"Comunidad":0};
+ s.cont.jornadas=[{mes:"Febrero",tipo:"Producción audiovisual",resuelve:"Lanzamiento línea running: reel madre, carrusel de detalle y fotos para pauta",piezas:"6"},{mes:"Enero",tipo:"Producción audiovisual",resuelve:"Banco de producto en uso para enero y febrero",piezas:"8"}];
  s.cont.ang={"Problema → solución":3,"Demostración de uso":3,"Prueba social real":2,"Oferta de producto":2,"Founder a cámara":2,"Pedido real / unboxing":2};s.cont.creSemana="6";
- s.crea.creadores=[{nombre:"Dueña de la marca",tipo:"Founder / dueño",rol:"Muestra pedidos reales y novedades",cant:"4"},{nombre:"UGC a definir",tipo:"UGC pago",rol:"Prueba de producto en entrenamiento",cant:"4"},{nombre:"Clientes reales",tipo:"Cliente real (testimonio)",rol:"Reseñas a cámara",cant:"2"}];
+ s.crea.creadores=[{nombre:"Dueña de la marca",tipo:"Founder / dueño",rol:"Muestra pedidos reales y novedades",cant:"4",metrica:"Retención y ventas atribuidas"},{nombre:"UGC a definir",tipo:"UGC pago",rol:"Prueba de producto en entrenamiento",cant:"4",metrica:"Costo por carrito en pauta"},{nombre:"Corredora de running local",tipo:"Periférica (nicho)",rol:"Coautoría con la línea otoño",cant:"1",metrica:"Reproducciones contra la mediana de la cuenta"},{nombre:"Clientes reales",tipo:"UGC orgánico (clientes)",rol:"Reseñas a cámara",cant:"2",metrica:"Guardados y comentarios"}];
+ s.crea.criterios="Que entrene de verdad y lo muestre. Rendimiento contra su propia mediana, no seguidores. Sin acuerdos vigentes con marcas de indumentaria deportiva.";
  s.pauta={plats:["Meta Ads"],objs:["Ventas","Ventas por catálogo"],objetivo:"Ventas en la tienda online, foco en el producto estrella",evento:"Agregado al carrito → Compra",inv:["900000","1000000","1200000"],cpr:["5000","4500","4200"],conv:"22",ticket:"38000",margen:"55",split:{tst:20,esc:60,prm:20},cuenta:{inversion:"2770000",resultados:"328 carritos",cpr:"8460",roas:"1.13",pixel:"27 compras en 90 días",notas:"Píxel y API de conversiones activos."}};
  s.proto.u={corte:9000,graduar:5000,aprendMonto:45000,aprendEventos:10,dias:5};s.proto.sem=semPreset("ecommerce","ARS");[8460,2.2,200,5200,2.2,"",2.4,""].forEach((v,i)=>s.proto.sem[i].hoy=v);
  s.pend=[{tarea:"Enviar precios y stock de la línea otoño",resp:"Cliente",fecha:"2027-01-08"},{tarea:"Fotos de producto en uso",resp:"Cliente",fecha:"2027-01-12"},{tarea:"Confirmar margen bruto por producto",resp:"Cliente",fecha:"2027-01-08"}];
  s.cpauta={rows:[{tipo:"Video UGC",formato:"9:16",cant:"8",origen:"Exclusivo pauta",angulo:"Demostración de uso",nota:"2 creadores, hook en los primeros 2 s"},{tipo:"Estático producto + precio",formato:"4:5",cant:"6",origen:"Pedido a diseño",angulo:"Oferta de producto",nota:"Uno por producto estrella y por promo"},{tipo:"Carrusel",formato:"4:5",cant:"2",origen:"Pedido a diseño",angulo:"Packs y combos",nota:""},{tipo:"Video founder",formato:"9:16",cant:"4",origen:"Exclusivo pauta",angulo:"Pedido real / unboxing",nota:"Grabado con celular"},{tipo:"Reel orgánico",formato:"9:16",cant:"4",origen:"Reutiliza orgánico",angulo:"Prueba social real",nota:"Los 4 mejores del mes anterior"}],reutiliza:"Los reels orgánicos con más retención del mes anterior pasan a Testing."};
  s.notas={prev:{txt:"El ROAS de noviembre está inflado por el Cyber: no lo usamos como base.",cli:true},pauta:{txt:"El cliente pidió no bajar de $900.000 en enero por el stock de verano.",cli:false}};
  return s}
-let S=ejemplo(),mcp=null,cur="base",xl=null,mesSel=0,db=null,sample=null,dl=null,saveTimer=null;
+let S=ejemplo(),calMes=0,mcp=null,cur="base",xl=null,mesSel=0,db=null,sample=null,dl=null,saveTimer=null;
 
 /* ---------- utilidades ---------- */
 const $=s=>document.querySelector(s);
@@ -280,7 +353,12 @@ ${ta("Público objetivo","research.publico",{req:1,r:2,ph:"Edad, zona, hábitos,
 <p class="f" style="margin:14px 0 6px;font-size:13px;color:var(--ink2);font-weight:500">Personas</p>${rows("research.personas",[["Nombre","nombre"],["Quién es","quien"],["Dolor / problema","dolor"],["Qué lo mueve","motivacion"]],{nombre:"",quien:"",dolor:"",motivacion:""})}
 <h3>Marca y posicionamiento</h3><div class="g2">${ta("Producto o servicio","research.producto",{req:1})}${ta("Propuesta de valor y posicionamiento","research.propuesta",{req:1})}${ta("Personalidad de marca","research.personalidad",{r:2})}${ta("Tono de comunicación","research.tono",{r:2})}${ta("Diferenciales","research.diferenciales",{r:2})}${ta("Lo que no decimos","research.nodecir",{r:2,ph:"Palabras, promesas o temas a evitar"})}</div>
 <h3>Competencia</h3>${rows("research.competencia",[["Marca","nombre"],["Instagram","ig","text","@"],["Qué hace bien","fuerte"],["Dónde es débil","debil"]],{nombre:"",ig:"",fuerte:"",debil:""})}
-<p class="hint">Los perfiles de Instagram de cliente y competencia son los mismos que se cargan en el Excel de referencias para el scraping con Apify.</p>`;
+<p class="hint">Los perfiles de Instagram de cliente y competencia son los mismos que se cargan en el Excel de referencias para el scraping con Apify.</p>
+${ta("Qué funciona en la categoría","reglas.categoria",{r:3,ph:"Formatos y ángulos que rinden en las cuentas del rubro, y por qué. Cada aprendizaje, una decisión para la cuenta."})}
+<h3>Reglas de la cuenta</h3><p class="lead" style="margin:0 0 8px">Lo que ninguna pieza puede hacer. La IA lo respeta al redactar y la herramienta revisa los textos antes de generar.</p>
+<label class="f"><span>Prohibido en las piezas</span></label><div class="chips">${PROHIB.map(([k,l])=>`<button type="button" class="chip" data-prohib="${k}" aria-pressed="${(S.reglas.prohib||[]).includes(k)}">${l}</button>`).join("")}</div>
+<div class="g2">${ta("Qué es convertir para esta cuenta","reglas.convertir",{r:2,ph:"Ej. vende el concesionario: convertir es llevar a la ficha o a una prueba de manejo"})}${ta("Cómo se escriben los productos y la marca","reglas.nombres",{r:2,ph:"Ej. siempre en femenino: la V150; el nombre completo, sin abreviar"})}</div>
+${ta("Otras reglas","reglas.otras",{r:2,ph:"Temas, palabras o imágenes que no van"})}`;
 R.obj=()=>{const m=meses();return `${head("obj","Objetivos del trimestre","PM","Un objetivo de negocio y un foco por mes. Los KPIs sugeridos salen del tipo de marca.")}
 ${ta("Objetivo de negocio del trimestre","obj.negocio",{req:1,r:2,ph:"Ej. pasar de ROAS 1,1 a 2,0 sosteniendo la inversión"})}
 <div class="scroll"><table class="rows"><thead><tr><th>Mes</th><th>Etapa</th><th>Foco / campaña del mes</th><th>Meta del mes</th></tr></thead><tbody>${m.map((mm,i)=>`<tr><td><b>${mm}</b></td><td><select data-k="obj.meses.${i}.etapa">${ETAPAS.map(e=>`<option${S.obj.meses[i].etapa===e?" selected":""}>${e}</option>`).join("")}</select></td><td><input data-k="obj.meses.${i}.foco" value="${esc(S.obj.meses[i].foco)}"></td><td><input data-k="obj.meses.${i}.meta" value="${esc(S.obj.meses[i].meta)}"></td></tr>`).join("")}</tbody></table></div>
@@ -291,27 +369,51 @@ R.prod=()=>`${head("prod","Productos, ofertas y eventos","PM","Qué se empuja ca
 <div id="xlMap"></div>
 <h3>Productos y ofertas</h3>${rows("productos",[["Mes","mes","sel",["Todos",...meses()]],["Producto / servicio","nombre"],["Precio","precio","number"],["Oferta / condición","oferta"],["Estrella","estrella","chk"]],{mes:"Todos",nombre:"",precio:"",oferta:"",estrella:false})}
 <p class="tip"><b>Foco en el producto estrella.</b> Clica concentró la inversión en su producto ganador y desde ahí escaló. Marcá uno o dos por trimestre.</p>
-<h3>Efemérides y eventos comerciales</h3>${rows("eventos",[["Fecha","fecha","date"],["Evento","nombre"],["Acción","accion"],["Descuento","descuento"]],{fecha:"",nombre:"",accion:"",descuento:""})}`;
+<h3>Efemérides, fechas y eventos</h3><p class="lead" style="margin:0 0 8px">La marca aparece cuando tiene algo propio para decir. Cada fecha con prioridad, cómo la toma y qué pieza lleva.</p>${rows("eventos",[["Fecha","fecha","date"],["Momento","nombre"],["Tipo","tipo","sel",EV_TIPOS],["Prioridad","prio","sel",PRIOS],["Cómo lo toma la marca","accion"],["Pieza","pieza","sel",FMTS],["Descuento","descuento"]],{fecha:"",nombre:"",tipo:"Efeméride",prio:"Media",accion:"",pieza:"Reel",descuento:""})}
+${ta("Fechas que no tomamos","noTomamos",{r:2,ph:"Ej. Hot Sale como único mensaje; efemérides sin relación con la marca"})}
+<div id="cobBox"></div>`;
+R.lanz=()=>`${head("lanz","Lanzamientos","PM + Social","Un lanzamiento es una secuencia, no un posteo. Elegí el tipo y la fecha del día 0: la herramienta arma las piezas con sus fechas, que después van al calendario.")}
+<h3>Tipos de lanzamiento</h3><div class="types">${Object.entries(SEQ).map(([k,t])=>`<div class="kpi"><b style="font-size:15px">${t.l}</b><small>${t.d} · ${t.p.length} piezas</small></div>`).join("")}</div>
+<p class="tip"><b>Cuando coinciden varios lanzamientos en un mes,</b> cada uno sale como cápsula para que no se pisen y el mes no se llene de producto.</p>
+<h3>Lanzamientos del trimestre</h3>${rows("lanz",[["Qué se lanza","nombre"],["Tipo","tipo","sel",Object.keys(SEQ)],["Día 0","fecha","date"],["Producto","producto"],["Frase de campaña","frase"],["Nota","nota"]],{nombre:"",tipo:"CAP",fecha:"",producto:"",frase:"",nota:""})}
+<p class="hint">Tipo: N1 = ${SEQ.N1.l.toLowerCase()} · N2 = ${SEQ.N2.l.toLowerCase()} · CAP = cápsula.</p>
+<div id="lanzSeq"></div>`;
 R.cont=()=>{const m=meses(),t=S.cont.tot,i=mesSel,al=S.cont.alloc[i];
- return `${head("cont","Plan de contenido","Social","Primero la cantidad de piezas por mes. Después repartís esas piezas entre pilares, en cantidad y no en porcentaje.")}
+ return `${head("cont","Plan de contenido","Social","Primero las redes y la cantidad de piezas. Después cada pilar con sus ángulos, el reparto en cantidades y cómo se produce.")}
 <h3>Redes donde va a estar el cliente</h3><div class="chips">${REDES.map(r=>`<button type="button" class="chip" data-red="${r}" aria-pressed="${(S.cont.redes||[]).includes(r)}">${r}</button>`).join("")}</div>
 ${ta("Cómo se adapta el contenido a cada red (opcional)","cont.redesNota",{r:2,ph:"Ej. TikTok solo reels con tendencia; LinkedIn 2 posts institucionales por mes"})}
-<h3>Cantidad de piezas por mes</h3><div class="scroll"><table class="rows"><thead><tr><th>Formato</th>${m.map(x=>`<th class="num">${x}</th>`).join("")}</tr></thead><tbody>${FMTS.map(f=>`<tr><td>${f}${f==="Historia"?" (historias)":" (feed)"}</td>${[0,1,2].map(j=>`<td><input class="num" type="number" min="0" data-k="cont.tot.${f}.${j}" value="${esc(t[f][j])}" style="max-width:90px;margin-left:auto;display:block"></td>`).join("")}</tr>`).join("")}<tr><td><b>Total feed</b></td>${[0,1,2].map(j=>`<td class="num"><b id="feed${j}"></b></td>`).join("")}</tr></tbody></table></div>
-<h3>Pilares</h3><div class="chips">${[...new Set([...PILARES,...S.cont.pil])].map(p=>`<button type="button" class="chip" data-pil="${esc(p)}" aria-pressed="${S.cont.pil.includes(p)}">${esc(p)}</button>`).join("")}</div>
-<div style="display:flex;gap:8px;max-width:420px"><input id="newPil" placeholder="Agregar pilar propio"><button type="button" class="sm" id="addPil">Agregar</button></div>
+<h3>Cantidad de piezas por mes</h3><div class="scroll"><table class="rows"><thead><tr><th>Formato</th>${m.map(x=>`<th class="num">${x}</th>`).join("")}</tr></thead><tbody>${FMTS.map(f=>`<tr><td>${FMT_LBL[f]}</td>${[0,1,2].map(j=>`<td><input class="num" type="number" min="0" data-k="cont.tot.${f}.${j}" value="${esc(t[f][j])}" style="max-width:90px;margin-left:auto;display:block"></td>`).join("")}</tr>`).join("")}<tr><td><b>Total feed</b> <span class="hint">(sin coautorías ni historias)</span></td>${[0,1,2].map(j=>`<td class="num"><b id="feed${j}"></b></td>`).join("")}</tr></tbody></table></div>
+<p class="hint">Storytelling en toda pieza: gancho en los primeros 2 segundos, desarrollo con una sola idea y cierre con el paso siguiente.</p>
+<h3>Pilares y ángulos</h3><p class="lead" style="margin:0 0 8px">El pilar es la pregunta del público que respondemos; el ángulo, la forma de contarlo dentro del pilar. Cada pilar empuja una etapa del funnel.</p>
+<div class="chips">${[...new Set([...PILARES,...S.cont.pil])].map(p=>`<button type="button" class="chip" data-pil="${esc(p)}" aria-pressed="${S.cont.pil.includes(p)}">${esc(p)}</button>`).join("")}</div>
+<div style="display:flex;gap:8px;max-width:420px;margin-bottom:14px"><input id="newPil" placeholder="Agregar pilar propio"><button type="button" class="sm" id="addPil">Agregar</button></div>
+<div class="pils">${S.cont.pil.map(p=>{const c=pilCfg(p),L=PIL_LIB[p]||{angulos:[]},angs=[...new Set([...L.angulos,...Object.keys(c.ang)])];return `<div class="pcard"><div class="ph2"><b>${esc(p)}</b><span>${FUN.map(f=>`<button type="button" class="fchip" data-fun="${esc(p)}|${f}" aria-pressed="${c.funnel.includes(f)}">${f}</button>`).join("")}</span></div>
+<div class="g2" style="margin:8px 0">${`<label class="f"><span>Pregunta que responde</span><input data-k="cont.pilCfg.${esc(p)}.pregunta" value="${esc(c.pregunta)}"></label><label class="f"><span>Cómo se mide</span><input data-k="cont.pilCfg.${esc(p)}.metrica" value="${esc(c.metrica)}"></label>`}</div>
+<label class="f"><span>Qué cuenta en este trimestre (opcional)</span><input data-pd="${esc(p)}" value="${esc(S.cont.pilDesc[p]||"")}" placeholder="Ej. el lanzamiento de la línea otoño y el producto en uso"></label>
+<p class="f" style="margin:10px 0 4px;font-size:13px;color:var(--ink2);font-weight:500">Ángulos y piezas de feed por mes</p>
+<div class="angs">${angs.map(a=>{const on=a in c.ang;return `<span class="ang${on?" on":""}"><button type="button" data-pang="${esc(p)}|${esc(a)}" aria-pressed="${on}">${esc(a)}</button>${on?`<input type="number" min="0" data-pangn="${esc(p)}|${esc(a)}" value="${esc(c.ang[a])}" aria-label="Piezas por mes">`:""}</span>`}).join("")}<span class="ang"><input class="newang" data-newang="${esc(p)}" placeholder="+ ángulo propio" style="width:150px"></span></div>
+<p class="hint" id="pangSum_${esc(p).replace(/[^a-z0-9]/gi,"")}"></p></div>`}).join("")}</div>
 <h3>Reparto por pilar y formato</h3><div class="mtabs">${m.map((x,j)=>`<button type="button" class="sm" data-mes="${j}" aria-pressed="${j===i}">${x}</button>`).join("")}<button type="button" class="sm" id="copyMes">Copiar ${m[i]} a los otros meses</button></div>
-<div class="scroll"><table class="alloc"><thead><tr><th>Pilar</th>${FMTS.map(f=>`<th class="num">${f}</th>`).join("")}<th>Descripción del pilar (opcional)</th></tr></thead><tbody>${S.cont.pil.map(p=>`<tr><td>${esc(p)}</td>${FMTS.map(f=>`<td class="num"><input type="number" min="0" data-al="${esc(p)}|${f}" value="${esc(al[p]?.[f]??"")}"></td>`).join("")}<td><input data-pd="${esc(p)}" value="${esc(S.cont.pilDesc[p]||"")}" placeholder="Qué cuenta este pilar"></td></tr>`).join("")}<tr><td><b>Asignado / plan</b></td>${FMTS.map(f=>`<td class="num"><span class="sum" id="as_${f}"></span></td>`).join("")}<td></td></tr></tbody></table></div>
-<h3>Ángulos por mes</h3><p class="lead" style="margin-bottom:6px">Elegí los ángulos y cuántas piezas de feed van a cada uno por mes. Un ángulo es cómo se cuenta la pieza; el pilar es de qué habla.</p>
-<div class="chips">${[...new Set([...ANGULOS,...Object.keys(S.cont.ang)])].map(a=>`<button type="button" class="chip" data-ang="${esc(a)}" aria-pressed="${a in S.cont.ang}">${esc(a)}</button>`).join("")}</div>
-<div style="display:flex;gap:8px;max-width:420px;margin-bottom:10px"><input id="newAng" placeholder="Agregar ángulo propio"><button type="button" class="sm" id="addAng">Agregar</button></div>
-${Object.keys(S.cont.ang).length?`<div class="scroll"><table class="alloc"><thead><tr><th>Ángulo</th><th class="num">Piezas por mes</th></tr></thead><tbody>${Object.keys(S.cont.ang).map(a=>`<tr><td>${esc(a)}</td><td class="num"><input type="number" min="0" data-an="${esc(a)}" value="${esc(S.cont.ang[a])}"></td></tr>`).join("")}<tr><td><b>Asignado / feed promedio</b></td><td class="num"><span class="sum" id="angSum"></span></td></tr></tbody></table></div>`:""}
+<div class="scroll"><table class="alloc"><thead><tr><th>Pilar</th>${FMTS.map(f=>`<th class="num">${f==="Historia"?"Historias":f}</th>`).join("")}</tr></thead><tbody>${S.cont.pil.map(p=>`<tr><td>${esc(p)}</td>${FMTS.map(f=>`<td class="num"><input type="number" min="0" data-al="${esc(p)}|${f}" value="${esc(al[p]?.[f]??"")}"></td>`).join("")}</tr>`).join("")}<tr><td><b>Asignado / plan</b></td>${FMTS.map(f=>`<td class="num"><span class="sum" id="as_${f.replace(/\s/g,"_")}"></span></td>`).join("")}</tr></tbody></table></div>
+<h3>Mix del funnel</h3><p class="lead" style="margin:0 0 8px">Sale solo del reparto por pilar: cada pieza suma a la etapa de su pilar. Fijá la meta y compará.</p>
+<div class="g">${FUN.map(f=>`<label class="f"><span>Meta ${f} %</span><input type="number" min="0" max="100" data-k="cont.funMeta.${f}" value="${esc(S.cont.funMeta?.[f]??"")}"></label>`).join("")}</div>
+<div id="funBox"></div>
+<h3>Cómo se produce</h3><p class="lead" style="margin:0 0 8px">Cuántas piezas de feed salen de cada tipo de producción. Así se sabe qué se resuelve rápido y qué necesita una jornada de rodaje.</p>
+<div class="scroll"><table class="rows"><thead><tr><th>Producción</th><th>Para qué y con qué regla</th>${m.map(x=>`<th class="num">${x}</th>`).join("")}</tr></thead><tbody>${Object.entries(PRODS).map(([k,v])=>`<tr><td><span class="dot2" style="background:${v.c}"></span><b>${k}</b></td><td class="hint" style="font-size:12.5px">${v.d} ${v.r}</td>${[0,1,2].map(j=>`<td><input class="num" type="number" min="0" data-prod="${k}|${j}" value="${esc((S.cont.prodMes[k]||[])[j]??"")}" style="max-width:80px;margin-left:auto;display:block"></td>`).join("")}</tr>`).join("")}<tr><td colspan="2"><b>Asignado / feed + coautorías</b></td>${[0,1,2].map(j=>`<td class="num"><span class="sum" id="prodSum${j}"></span></td>`).join("")}</tr></tbody></table></div>
+<p class="f" style="margin:14px 0 6px;font-size:13px;color:var(--ink2);font-weight:500">Jornadas de rodaje del trimestre</p>${rows("cont.jornadas",[["Mes","mes","sel",meses()],["Tipo","tipo","sel",Object.keys(PRODS)],["Qué resuelve","resuelve"],["Piezas que deja","piezas","number"]],{mes:meses()[0],tipo:"Producción audiovisual",resuelve:"",piezas:""})}
 <h3>Referencias</h3>${fi("Excel de inspiración o referencias","cont.ref",{ph:"Link"})}`};
-R.crea=()=>`${head("crea","Diversidad creativa","Social + Paid","Quién aparece en el contenido y con qué ángulo. La matriz evita que todo salga con la misma cara y el mismo mensaje.")}
+R.crea=()=>`${head("crea","Diversidad creativa","Social + Paid","Quién aparece en el contenido, en qué nivel y con qué narrativa. La matriz evita que todo salga con la misma cara y el mismo mensaje.")}
 <p class="tip"><b>De Clica:</b> persona a cámara en el primer segundo (26% de retención contra 15% sin persona). La prueba social real tuvo el mejor ROAS (7,1) con solo 4,6% de la inversión. El founder mostrando un pedido real rindió ROAS cercano a 9.</p>
-<h3>Generadores de contenido y personas a cámara</h3>${rows("crea.creadores",[["Nombre","nombre"],["Tipo","tipo","sel",CRE_TIPOS],["Qué hace / rol","rol"],["Piezas por mes","cant","number"]],{nombre:"",tipo:"UGC pago",rol:"",cant:""})}
-<h3>Matriz creador × ángulo × formato</h3><p class="lead" style="margin-bottom:6px">El sistema la sugiere con los ángulos y creadores cargados. Después la ajustás. P1 se produce primero.</p>
+<h3>Generadores de contenido por nivel</h3>${rows("crea.creadores",[["Nombre","nombre"],["Nivel / tipo","tipo","sel",CRE_TIPOS],["Qué hace / rol","rol"],["Piezas por mes","cant","number"],["Cómo se mide","metrica"]],{nombre:"",tipo:"UGC pago",rol:"",cant:"",metrica:""})}
+<details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Qué es cada nivel</summary><ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink2)">${Object.entries(CRE_NIV).map(([k,v])=>`<li><b>${k}:</b> ${v}</li>`).join("")}</ul></details>
+<div class="g2" style="margin-top:12px">${ta("Criterios para elegir creadores","crea.criterios",{r:3,ph:"Público, uso real, rendimiento contra su mediana, exclusividad por segmento"})}${ta("Reglas del brief","crea.brief",{r:3})}</div>
+<h3>Narrativas creativas por mes</h3><p class="lead" style="margin-bottom:6px">Cómo se cuenta la pieza para la pauta y la diversidad creativa (son las del protocolo de paid). Elegí cuántas piezas lleva cada una por mes.</p>
+<div class="chips">${[...new Set([...ANGULOS,...Object.keys(S.cont.ang)])].map(a=>`<button type="button" class="chip" data-ang="${esc(a)}" aria-pressed="${a in S.cont.ang}">${esc(a)}</button>`).join("")}</div>
+<div style="display:flex;gap:8px;max-width:420px;margin-bottom:10px"><input id="newAng" placeholder="Agregar narrativa propia"><button type="button" class="sm" id="addAng">Agregar</button></div>
+${Object.keys(S.cont.ang).length?`<div class="scroll"><table class="alloc"><thead><tr><th>Narrativa</th><th class="num">Piezas por mes</th></tr></thead><tbody>${Object.keys(S.cont.ang).map(a=>`<tr><td>${esc(a)}</td><td class="num"><input type="number" min="0" data-an="${esc(a)}" value="${esc(S.cont.ang[a])}"></td></tr>`).join("")}<tr><td><b>Asignado / feed promedio</b></td><td class="num"><span class="sum" id="angSum"></span></td></tr></tbody></table></div>`:""}
+<h3>Matriz creador × narrativa × formato</h3><p class="lead" style="margin-bottom:6px">El sistema la sugiere con las narrativas y creadores cargados. Después la ajustás. P1 se produce primero.</p>
 <button type="button" class="sm vio" id="sugMat">Sugerir matriz</button>
-<div style="margin-top:10px">${rows("crea.matriz",[["Creador","creador","sel",S.crea.creadores.map(c=>c.nombre||c.tipo)],["Ángulo","angulo","sel",Object.keys(S.cont.ang).length?Object.keys(S.cont.ang):ANGULOS],["Formato","formato","sel",FMTS],["Prioridad","prio","sel",["P1","P2","P3"]],["Hook / idea","hook"]],{creador:"",angulo:"",formato:"Reel",prio:"P2",hook:""})}</div>`;
+<div style="margin-top:10px">${rows("crea.matriz",[["Creador","creador","sel",S.crea.creadores.map(c=>c.nombre||c.tipo)],["Narrativa","angulo","sel",Object.keys(S.cont.ang).length?Object.keys(S.cont.ang):ANGULOS],["Formato","formato","sel",FMTS],["Prioridad","prio","sel",["P1","P2","P3"]],["Hook / idea","hook"]],{creador:"",angulo:"",formato:"Reel",prio:"P2",hook:""})}</div>`;
 R.pauta=()=>{const t=TIPOS[S.tipo],m=meses(),cur=S.moneda;return `${head("pauta","Pauta e inversión","Paid","Las estimaciones se calculan solas a partir de la inversión y el costo objetivo, así no quedan números que no cierran.")}
 <label class="f"><span>Plataformas</span></label><div class="chips">${PLATS.map(p=>`<button type="button" class="chip" data-plat="${p}" aria-pressed="${S.pauta.plats.includes(p)}">${p}</button>`).join("")}</div>
 <label class="f"><span>Objetivos de campaña</span></label><div class="chips">${OBJS.map(o=>`<button type="button" class="chip" data-obj="${esc(o)}" aria-pressed="${(S.pauta.objs||[]).includes(o)}">${esc(o)}</button>`).join("")}</div>
@@ -341,6 +443,11 @@ R.proto=()=>{const t=TIPOS[S.tipo];return `${head("proto","Protocolo de pauta","
 <h3>Reglas fijas</h3><ul id="reglas" style="margin:0 0 10px;padding-left:20px;color:var(--ink2)"></ul>
 ${ta("Reglas propias del cliente (opcional)","proto.reglas",{r:2})}
 <h3>Encendido y apagado por evento</h3><p class="lead" style="margin-bottom:6px">Sale de los eventos con fecha de la sección de productos.</p><div class="scroll"><table><thead><tr><th>Evento</th><th>D-3 · cargar en pausa</th><th>D-1 · encender</th><th>D+1 · apagar</th><th>D+7 · medir piso</th></tr></thead><tbody id="onoff"></tbody></table></div>`};
+R.cal=()=>{const m=meses(),i=calMes;return `<div class="shd"><p class="ov">Ejecución · sale de la estrategia</p><h2>Calendario del trimestre.</h2><div class="meta"><span class="own">Responsable: Social</span><span class="own" style="background:#E6F6EC;color:#0E7C3E">Se genera solo</span></div><p class="lead">Borrador armado con el reparto por pilar y formato, los ángulos, los tipos de producción, los lanzamientos y las fechas. Social lo revisa y le pone las ideas. Cuando esté en Ops, cada pieza va a poder editarse y pasar a producción.</p></div><!--/head-->
+<div class="mtabs">${m.map((x,j)=>`<button type="button" class="sm" data-calmes="${j}" aria-pressed="${j===i}">${x}</button>`).join("")}<span style="flex:1"></span><button type="button" class="sm" id="calCsv">Descargar CSV</button></div>
+<div id="calSum" class="kpis"></div>
+<div id="calGrid"></div>
+<h3>Piezas del mes</h3><div id="calList"></div>`};
 R.extra=()=>`${head("extra","Email, influencers y conexión","PM","")}<div class="g2">${ta("Email marketing","extra.email",{ph:"Envíos por mes, segmentos, automatizaciones (carrito abandonado, postcompra)"})}${ta("Influencers / UGC","extra.influencers",{ph:"Perfiles, canje o pago, entregables"})}</div>${ta("Conexión contenido y pauta","extra.conexion",{ph:"Qué piezas orgánicas pasan a pauta y cómo se decide"})}`;
 R.pend=()=>`${head("pend","Pendientes del cliente","PM","Obligatoria. Cada pendiente con responsable y fecha, para que la estrategia no dependa de algo que nunca llega.")}${rows("pend",[["Pendiente","tarea"],["Responsable","resp","sel",["Cliente","PM","Social","Paid","Diseño"]],["Fecha","fecha","date"]],{tarea:"",resp:"Cliente",fecha:""})}`;
 R.gen=()=>`${head("gen","Borrador y presentación","PM","Dos pasos: la IA escribe los textos de la presentación con todo lo cargado, y después la creás directo en Google Slides para compartirla con el cliente.")}
@@ -359,21 +466,27 @@ R.gen=()=>`${head("gen","Borrador y presentación","PM","Dos pasos: la IA escrib
 
 /* ---------- render ---------- */
 const filled=v=>Array.isArray(v)?v.some(filled):v&&typeof v==="object"?Object.values(v).some(filled):v!==""&&v!=null&&v!==false&&v!==0;
-const TOUCH={base:()=>S.cliente,prev:()=>filled(S.prev),research:()=>filled(S.research),obj:()=>filled(S.obj.negocio)||S.obj.meses.some(m=>m.foco),prod:()=>filled(S.productos)||filled(S.eventos),cont:()=>filled(S.cont.tot),crea:()=>S.crea.creadores.some(c=>c.nombre)||S.crea.matriz.length,pauta:()=>filled(S.pauta.inv),cpauta:()=>S.cpauta.rows.some(r=>r.cant),proto:()=>filled(S.proto.sem.map(r=>r.hoy)),extra:()=>filled(S.extra),pend:()=>S.pend.some(p=>p.tarea),gen:()=>!!S.ai};
-function renderSide(){const done=SECS.filter(s=>S.ok[s[0]]).length;
+const TOUCH={base:()=>S.cliente,prev:()=>filled(S.prev),research:()=>filled(S.research),obj:()=>filled(S.obj.negocio)||S.obj.meses.some(m=>m.foco),prod:()=>filled(S.productos)||filled(S.eventos),lanz:()=>S.lanz.some(l=>l.nombre),cont:()=>filled(S.cont.tot),crea:()=>S.crea.creadores.some(c=>c.nombre)||S.crea.matriz.length,pauta:()=>filled(S.pauta.inv),cpauta:()=>S.cpauta.rows.some(r=>r.cant),proto:()=>filled(S.proto.sem.map(r=>r.hoy)),extra:()=>filled(S.extra),pend:()=>S.pend.some(p=>p.tarea),gen:()=>!!S.ai};
+function renderSide(){const done=SECS.filter(s=>S.ok[s[0]]).length;document.querySelectorAll("[data-mod]").forEach(b=>b.setAttribute("aria-current",(b.dataset.mod==="cal")===(cur==="cal")&&!b.disabled?"page":"false"));
  $("#ctx").innerHTML=`<b>${esc(S.cliente||"Estrategia sin nombre")}</b><span>${S.trimestre} ${esc(S.anio)} · ${TIPOS[S.tipo].l}</span><div class="bar"><i style="width:${done/SECS.length*100}%"></i></div><span>${done} de ${SECS.length} pasos listos</span>`;
  $("#side").innerHTML=PHASES.map(([ph,ids])=>`<div class="ph"><p>${ph}</p>${ids.map(id=>{const i=SECS.findIndex(x=>x[0]===id),sx=SECS[i],st=S.ok[id]?"ok":TOUCH[id]()?"wip":"";return `<a href="#${id}" class="${st}"${id===cur?' aria-current="step"':""}><i>${S.ok[id]?"✓":i+1}</i>${sx[1]}<small>${sx[2]}</small></a>`}).join("")}</div>`).join("");
- const i=SECS.findIndex(x=>x[0]===cur);$("#bPrev").disabled=i===0;$("#bNext").textContent=i===SECS.length-1?"Volver al inicio":"Siguiente →";
- const ob=$("#bOk");ob.setAttribute("aria-pressed",!!S.ok[cur]);ob.textContent=S.ok[cur]?"✓ Lista":"Marcar como lista";$("#footInfo").textContent=`Paso ${i+1} de ${SECS.length} · ${SECS[i][1]}`}
-function noteBlk(id){if(id==="gen")return "";const nt=S.notas[id]||{};return `<div class="blk note"><h3>Aclaraciones de la PM</h3><p class="lead" style="margin:0 0 10px">Contexto, decisiones o pedidos del cliente sobre este paso. La IA los tiene en cuenta al redactar.</p><textarea data-k="notas.${id}.txt" rows="3" placeholder="Ej. el cliente no quiere mostrar precios en los anuncios">${esc(nt.txt||"")}</textarea><label class="done" style="margin-top:8px"><input type="checkbox" data-k="notas.${id}.cli" ${nt.cli?"checked":""}>Mostrar esta aclaración al cliente en la presentación</label></div>`}
+ const ob=$("#bOk");if(cur==="cal"){$("#bPrev").disabled=false;$("#bNext").textContent="Volver a la estrategia";ob.hidden=true;$("#footInfo").textContent="Calendario generado desde la estrategia";return}ob.hidden=false;
+ const i=SECS.findIndex(x=>x[0]===cur);$("#bPrev").disabled=i===0;$("#bNext").textContent=i===SECS.length-1?"Generar calendario →":"Siguiente →";
+ ob.setAttribute("aria-pressed",!!S.ok[cur]);ob.textContent=S.ok[cur]?"✓ Lista":"Marcar como lista";$("#footInfo").textContent=`Paso ${i+1} de ${SECS.length} · ${SECS[i][1]}`}
+function noteBlk(id){if(id==="gen"||id==="cal")return "";const nt=S.notas[id]||{};return `<div class="blk note"><h3>Aclaraciones de la PM</h3><p class="lead" style="margin:0 0 10px">Contexto, decisiones o pedidos del cliente sobre este paso. La IA los tiene en cuenta al redactar.</p><textarea data-k="notas.${id}.txt" rows="3" placeholder="Ej. el cliente no quiere mostrar precios en los anuncios">${esc(nt.txt||"")}</textarea><label class="done" style="margin-top:8px"><input type="checkbox" data-k="notas.${id}.cli" ${nt.cli?"checked":""}>Mostrar esta aclaración al cliente en la presentación</label></div>`}
 function wrapBlocks(html){const [hd,rest]=html.split("<!--/head-->");const parts=rest.split("<h3>");let out=hd;if(parts[0].trim())out+=`<div class="blk">${parts[0]}</div>`;parts.slice(1).forEach(p=>out+=`<div class="blk"><h3>${p}</div>`);return out}
-function renderSec(id){let el=document.getElementById(id);if(!el){el=document.createElement("section");el.className="sec";el.id=id;$("#main").appendChild(el)}el.hidden=id!==cur;el.innerHTML=wrapBlocks(R[id]())+noteBlk(id);if(id==="gen")renderAI();if(id==="prod")renderXL()}
+function renderSec(id){let el=document.getElementById(id);if(!el){el=document.createElement("section");el.className="sec";el.id=id;$("#main").appendChild(el)}el.hidden=id!==cur;el.innerHTML=wrapBlocks(R[id]())+noteBlk(id);if(id==="gen")renderAI();if(id==="prod")renderXL();if(id==="cal")renderCal()}
 function renderAll(){if(!S.proto.sem){S.proto.sem=semPreset(S.tipo,S.moneda);if(S.proto.u.corte!==""&&S.proto.u.corte!=null){S.proto.sem[0].rojo=S.proto.u.corte;S.proto.sem[0].verde=S.proto.u.graduar}}
- if(!S.cont.redes)S.cont.redes=["Instagram"];const B=blank();["cpauta","notas","prodModo","prodArchivo"].forEach(k=>{if(S[k]==null)S[k]=B[k]});SECS.forEach(s=>renderSec(s[0]));renderSide();derive()}
-function go(id,scroll=true){if(!SECS.some(x=>x[0]===id))id="base";cur=id;SECS.forEach(x=>{const e=document.getElementById(x[0]);if(e)e.hidden=x[0]!==id});renderSide();if(scroll)window.scrollTo({top:0});if(innerWidth<900){const c=document.querySelector(".ph a[aria-current]");if(c)c.parentElement.parentElement.scrollLeft=c.offsetLeft-20}try{if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}catch(e){}}
+ migrate();SECS.forEach(s=>renderSec(s[0]));renderSec("cal");renderSide();derive()}
+function migrate(){const B=blank();if(!S.cont.redes)S.cont.redes=["Instagram"];["cpauta","notas","prodModo","prodArchivo","lanz","reglas","noTomamos"].forEach(k=>{if(S[k]==null)S[k]=B[k]});
+ ["pilCfg","prodMes","jornadas","funMeta"].forEach(k=>{if(S.cont[k]==null)S.cont[k]=B.cont[k]});FMTS.forEach(f=>{if(!S.cont.tot[f])S.cont.tot[f]=[0,0,0]});
+ if(S.crea.brief==null)S.crea.brief=BRIEF_DEF;if(S.crea.criterios==null)S.crea.criterios="";S.crea.creadores.forEach(c=>{if(CRE_OLD[c.tipo])c.tipo=CRE_OLD[c.tipo]});
+ S.obj.meses.forEach(m=>{if(ETAPA_OLD[m.etapa])m.etapa=ETAPA_OLD[m.etapa]});S.eventos.forEach(e=>{e.tipo=e.tipo||"Efeméride";e.prio=e.prio||"Media";e.pieza=e.pieza||"Reel"});S.cont.pil.forEach(pilCfg)}
+function go(id,scroll=true){if(id!=="cal"&&!SECS.some(x=>x[0]===id))id="base";cur=id;[...SECS.map(x=>x[0]),"cal"].forEach(x=>{const e=document.getElementById(x);if(e)e.hidden=x!==id});if(id==="cal")renderSec("cal");renderSide();if(scroll)window.scrollTo({top:0});if(innerWidth<900){const c=document.querySelector(".ph a[aria-current]");if(c)c.parentElement.parentElement.scrollLeft=c.offsetLeft-20}try{if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}catch(e){}}
 addEventListener("hashchange",()=>go(location.hash.slice(1)));
-$("#bPrev").onclick=()=>{const i=SECS.findIndex(x=>x[0]===cur);if(i>0)go(SECS[i-1][0])};
-$("#bNext").onclick=()=>{const i=SECS.findIndex(x=>x[0]===cur);go(SECS[(i+1)%SECS.length][0])};
+$("#bPrev").onclick=()=>{if(cur==="cal")return go("gen");const i=SECS.findIndex(x=>x[0]===cur);if(i>0)go(SECS[i-1][0])};
+$("#bNext").onclick=()=>{if(cur==="cal")return go("base");const i=SECS.findIndex(x=>x[0]===cur);go(i===SECS.length-1?"cal":SECS[i+1][0])};
+document.querySelectorAll("[data-mod]").forEach(b=>b.addEventListener("click",()=>{if(b.disabled)return;go(b.dataset.mod==="cal"?"cal":(cur==="cal"?"base":cur))}));
 $("#bOk").onclick=()=>{S.ok[cur]=!S.ok[cur];renderSec(cur);renderSide();derive();dirty();if(S.ok[cur]){const i=SECS.findIndex(x=>x[0]===cur);if(i<SECS.length-1){toast(SECS[i][1]+" quedó lista.");go(SECS[i+1][0])}}};
 
 /* ---------- Excel de productos ---------- */
@@ -398,9 +511,14 @@ document.addEventListener("drop",e=>{const d=e.target.closest&&e.target.closest(
 
 /* ---------- derivados ---------- */
 function derive(){const t=TIPOS[S.tipo],m=meses();
- const feed=j=>["Reel","Carrusel","Estático"].reduce((a,f)=>a+n(S.cont.tot[f][j]),0);
+ const feed=j=>FEED.reduce((a,f)=>a+n(S.cont.tot[f][j]),0);
  [0,1,2].forEach(j=>{const e=$("#feed"+j);if(e)e.textContent=feed(j)});
- const al=S.cont.alloc[mesSel]||{};FMTS.forEach(f=>{const e=$("#as_"+f);if(!e)return;const a=S.cont.pil.reduce((s,p)=>s+n(al[p]?.[f]),0),pl=n(S.cont.tot[f][mesSel]);e.textContent=a+" / "+pl;e.className="sum "+(a===pl?"okk":"bad")});
+ const al=S.cont.alloc[mesSel]||{};FMTS.forEach(f=>{const e=$("#as_"+f.replace(/\s/g,"_"));if(!e)return;const a=S.cont.pil.reduce((s,p)=>s+n(al[p]?.[f]),0),pl=n(S.cont.tot[f][mesSel]);e.textContent=a+" / "+pl;e.className="sum "+(a===pl?"okk":"bad")});
+ S.cont.pil.forEach(p=>{const e=document.getElementById("pangSum_"+p.replace(/[^a-z0-9]/gi,""));if(!e)return;const c=pilCfg(p),a=Object.values(c.ang).reduce((x,v)=>x+n(v),0),avg=Math.round([0,1,2].reduce((x,j)=>x+FEED.reduce((y,f)=>y+n(S.cont.alloc[j]?.[p]?.[f]),0),0)/3);e.textContent=`Ángulos: ${a} piezas por mes · el reparto le da a este pilar ${avg} de feed por mes en promedio.`;e.className="hint "+(a===avg?"okc":"warn")});
+ const fb=$("#funBox");if(fb){const mx=[0,1,2].map(funMix);fb.innerHTML=`<div class="scroll"><table><thead><tr><th>Etapa</th><th class="num">Meta</th>${meses().map(x=>`<th class="num">${x}</th>`).join("")}</tr></thead><tbody>${FUN.map(f=>`<tr><td>${f}</td><td class="num">${esc(S.cont.funMeta?.[f]??"–")}%</td>${mx.map(o=>{const v=o[f]||0,d=v-n(S.cont.funMeta?.[f]);return `<td class="num"><span class="fbar"><i style="width:${Math.min(100,v)}%"></i></span> <b class="${Math.abs(d)>15?"warn":"okc"}">${v}%</b></td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
+ [0,1,2].forEach(j=>{const e=$("#prodSum"+j);if(!e)return;const a=Object.values(S.cont.prodMes||{}).reduce((x,v)=>x+n((v||[])[j]),0),pl=FEED.reduce((x,f)=>x+n(S.cont.tot[f][j]),0)+n(S.cont.tot["Coautoría"][j]);e.textContent=a+" / "+pl;e.className="sum "+(a===pl?"okk":"bad")});
+ const ls=$("#lanzSeq");if(ls){const L=lanzPieces();ls.innerHTML=L.length?S.lanz.filter(l=>l.nombre).map((l,li)=>{const ps=L.filter(x=>x.lanz===l);return `<h4 style="margin:16px 0 6px;font-size:15px">${esc(l.nombre)} · ${esc((SEQ[l.tipo]||SEQ.CAP).l)}${l.fecha?"":" <span class='warn'>(falta el día 0)</span>"}</h4><div class="scroll"><table><thead><tr><th>Etapa</th><th>Fecha</th><th>Pieza</th><th>Formato</th><th>Pilar · ángulo</th><th>Producción</th></tr></thead><tbody>${ps.map(p=>`<tr><td>${esc(p.etapa)}</td><td class="num">${esc(p.fechaTxt)}</td><td>${esc(p.titulo)}</td><td>${esc(p.formato)}</td><td>${esc(p.pilar)} · ${esc(p.angulo)}</td><td><span class="dot2" style="background:${PRODS[p.produccion]?.c||"#ccc"}"></span>${esc(p.produccion)}</td></tr>`).join("")}</tbody></table></div>`}).join(""):`<p class="hint">Cargá un lanzamiento con su día 0 para ver la secuencia.</p>`}
+ const cb=$("#cobBox");if(cb){const E=S.eventos.filter(e=>/E1|E2/.test(e.tipo)&&e.nombre);cb.innerHTML=E.length?`<p class="f" style="margin:14px 0 6px;font-size:13px;color:var(--ink2);font-weight:500">Cobertura de eventos</p><div class="scroll"><table><thead><tr><th>Evento</th><th>Antes</th><th>Durante</th><th>Después</th></tr></thead><tbody>${E.map(e=>{const c=cobertura(e);return `<tr><td><b>${esc(e.nombre)}</b><br><small>${esc(e.tipo)}</small></td><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`}).join("")}</tbody></table></div>`:""}
  const as=$("#angSum");if(as){const a=Object.values(S.cont.ang).reduce((s,v)=>s+n(v),0),avg=Math.round((feed(0)+feed(1)+feed(2))/3);as.textContent=a+" / "+avg;as.className="sum "+(a===avg?"okk":"bad")}
  const ue=$("#ue");if(ue){const tk=n(S.pauta.ticket),mg=nf(S.pauta.margen);ue.innerHTML=mg&&tk?`<div class="kpi"><small>CPA máximo (ticket × margen)</small><b>${money(tk*mg/100)}</b></div><div class="kpi"><small>ROAS de equilibrio (1 ÷ margen)</small><b>${fmt(100/mg,2)}</b></div>`:mg?`<div class="kpi"><small>ROAS de equilibrio</small><b>${fmt(100/mg,2)}</b></div>`:""}
  const E=estim();let w=[];E.forEach((e,i)=>{const r=$("#er"+i),v=$("#ev"+i),o=$("#eo"+i);if(!r)return;r.textContent=e.res?fmt(e.res):"–";v.textContent=e.ventas?money(e.ventas):"–";o.textContent=e.roas?fmt(e.roas,2):"–";
@@ -412,7 +530,47 @@ function derive(){const t=TIPOS[S.tipo],m=meses();
  (S.proto.sem||[]).forEach((r,i)=>{const o=$("#obs"+i);if(o)o.textContent=semObs(r);const d=$("#dot"+i);if(d){const st=semSt(r,r.hoy);d.className="dot "+st;d.title=st==="r"?"Cortar":st==="a"?"Observar":st==="v"?"Graduar":"Sin dato"}});
  const rg=$("#reglas");if(rg)rg.innerHTML=reglas().map(r=>`<li>${esc(r)}</li>`).join("");
  const oo=$("#onoff");if(oo){const L=onoff();oo.innerHTML=L.length?L.map(r=>`<tr><td><b>${esc(r.nombre)}</b><br><small>${esc(r.fecha)}</small></td><td>${r.d3}</td><td>${r.d1}</td><td>${r.p1}</td><td>${r.p7}</td></tr>`).join(""):`<tr><td colspan="5" class="hint">Cargá eventos con fecha.</td></tr>`}
+ if(cur==="cal")renderCal();
  const ck=$("#checks");if(ck){const c=checks();ck.innerHTML=c.length?`<div class="tip"><b>Antes de generar, revisá:</b><ul style="margin:6px 0 0;padding-left:18px">${c.map(x=>`<li class="${x[0]}">${esc(x[1])}</li>`).join("")}</ul></div>`:`<div class="tip okc"><b>Todo completo.</b> Listo para redactar.</div>`}}
+function funMix(j){const al=S.cont.alloc[j]||{},acc={};let tot=0;S.cont.pil.forEach(p=>{const c=pilCfg(p),fs=c.funnel.length?c.funnel:["Atracción"],q=[...FEED,"Coautoría"].reduce((x,f)=>x+n(al[p]?.[f]),0);fs.forEach(f=>acc[f]=(acc[f]||0)+q/fs.length);tot+=q});const o={};FUN.forEach(f=>o[f]=tot?Math.round((acc[f]||0)/tot*100):0);return o}
+const addDays=(d,k)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+k);return x};
+const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+function lanzPieces(){const out=[];S.lanz.filter(l=>l.nombre).forEach(l=>{const q=SEQ[l.tipo]||SEQ.CAP;q.p.forEach(([etapa,off,formato,pilar,angulo,titulo,produccion])=>{const d=l.fecha?addDays(l.fecha,off):null;out.push({lanz:l,etapa,off,formato,pilar,angulo,titulo:`${titulo} · ${l.nombre}`,produccion,fecha:d?ymd(d):"",fechaTxt:d?d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit"})+` (${off<0?"T"+off:off===0?"Día 0":"D+"+off})`:(off<0?"T"+off:off===0?"Día 0":"D+"+off),origen:"Lanzamiento"})})});return out}
+function cobertura(e){return /E1/.test(e.tipo)?["Pieza de preaviso en el feed e historias con cuenta regresiva y link","Historias en vivo del stand y el producto; fotógrafo y filmmaker registran","Reel recap y coautoría con un creador que estuvo"]:["Convocatoria por historias a la comunidad","Historias en vivo de la gente y el producto","Una pieza posterior con lo mejor del evento"]}
+function qMonths(){const q={Q1:0,Q2:3,Q3:6,Q4:9}[S.trimestre];return [0,1,2].map(j=>({y:+S.anio,m:q+j}))}
+function calGen(j){const {y,m}=qMonths()[j],days=new Date(y,m+1,0).getDate(),pref=`${y}-${String(m+1).padStart(2,"0")}`;const al=S.cont.alloc[j]||{};
+ const bucket={};S.cont.pil.forEach(p=>FMTS.forEach(f=>{const q=n(al[p]?.[f]);if(q)bucket[p+"|"+f]=q}));
+ const take=(p,f)=>{const k=p+"|"+f;if(bucket[k]>0){bucket[k]--;return true}const alt=Object.keys(bucket).find(x=>x.endsWith("|"+f)&&bucket[x]>0);if(alt){bucket[alt]--;return true}return false};
+ const items=[];
+ lanzPieces().filter(p=>p.fecha.startsWith(pref)).forEach(p=>{take(p.pilar,p.formato);items.push({...p,dia:+p.fecha.slice(8)})});
+ S.eventos.filter(e=>e.fecha&&e.fecha.startsWith(pref)&&e.nombre&&e.prio!=="Baja").forEach(e=>{const f=e.pieza||"Reel";const p=S.cont.pil.find(x=>/conversi|venta/i.test(x)&&/E1|E2|comercial/i.test(e.tipo))||S.cont.pil.find(x=>/comunidad|social/i.test(x))||S.cont.pil[0]||"";take(p,f);items.push({dia:+e.fecha.slice(8),formato:f,pilar:p,angulo:e.accion||"",titulo:e.nombre,produccion:PROD_DEF[f]||"Formato corto",origen:"Fecha",etapa:e.prio})});
+ const pc={};S.cont.pil.forEach(p=>{const c=pilCfg(p);pc[p]=Object.entries(c.ang).flatMap(([a,q])=>Array(Math.max(1,n(q))).fill(a))});const pi={};
+ const prodQ=[];Object.entries(S.cont.prodMes||{}).forEach(([k,v])=>{for(let x=0;x<n((v||[])[j]);x++)prodQ.push(k)});
+ const fixedProd={};items.forEach(it=>{const k=prodQ.indexOf(it.produccion);if(k>=0)prodQ.splice(k,1)});
+ const rest=[];const keys=Object.keys(bucket);let any=true;while(any){any=false;S.cont.pil.forEach(p=>FMTS.forEach(f=>{const k=p+"|"+f;if(bucket[k]>0){bucket[k]--;any=true;rest.push({p,f})}}))}
+ const feedRest=rest.filter(r=>r.f!=="Historia"),hist=rest.filter(r=>r.f==="Historia");
+ const busy=new Set(items.filter(i=>i.formato!=="Historia").map(i=>i.dia));
+ const cand=[];for(let d=1;d<=days;d++){const wd=new Date(y,m,d).getDay();if(wd!==0&&!busy.has(d))cand.push(d)}
+ feedRest.forEach((r,k)=>{const d=cand.length?cand[Math.min(cand.length-1,Math.floor((k+.5)*cand.length/feedRest.length))]:1;pi[r.p]=(pi[r.p]||0);const angs=pc[r.p]||[];const a=angs.length?angs[pi[r.p]++%angs.length]:"";
+  let prod;if(r.f==="Coautoría"){prod="UGC";const q=prodQ.indexOf("UGC");if(q>=0)prodQ.splice(q,1)}else{const q=prodQ.indexOf(PROD_DEF[r.f]);prod=q>=0?prodQ.splice(q,1)[0]:(prodQ.find(x=>x!=="UGC")?prodQ.splice(prodQ.findIndex(x=>x!=="UGC"),1)[0]:PROD_DEF[r.f])}items.push({dia:d,formato:r.f,pilar:r.p,angulo:a,titulo:"Idea a definir",produccion:prod,origen:"Plan"})});
+ hist.forEach((r,k)=>{const d=Math.min(days,1+Math.floor((k+.5)*days/hist.length));const angs=pc[r.p]||[];pi[r.p]=(pi[r.p]||0);items.push({dia:d,formato:"Historia",pilar:r.p,angulo:angs.length?angs[pi[r.p]++%angs.length]:"",titulo:"Secuencia de historias",produccion:"Formato corto",origen:"Plan"})});
+ const efem=S.eventos.filter(e=>e.fecha&&e.fecha.startsWith(pref)&&e.nombre).map(e=>({dia:+e.fecha.slice(8),nombre:e.nombre,prio:e.prio}));
+ items.forEach(it=>{const c=S.cont.pilCfg?.[it.pilar];it.funnel=(c&&c.funnel[0])||"";it.fecha=`${pref}-${String(it.dia).padStart(2,"0")}`});
+ items.sort((a,b)=>a.dia-b.dia||(a.formato==="Historia")-(b.formato==="Historia"));return {y,m,days,items,efem}}
+function renderCal(){const g=$("#calGrid");if(!g)return;const C=calGen(calMes),first=(new Date(C.y,C.m,1).getDay()+6)%7;
+ const feedI=C.items.filter(i=>i.formato!=="Historia"),hist=C.items.filter(i=>i.formato==="Historia");
+ const byP={};feedI.forEach(i=>byP[i.pilar]=(byP[i.pilar]||0)+1);
+ $("#calSum").innerHTML=`<div class="kpi"><small>Piezas de feed</small><b>${feedI.length}</b></div><div class="kpi"><small>Secuencias de historias</small><b>${hist.length}</b></div><div class="kpi"><small>De lanzamientos</small><b>${C.items.filter(i=>i.origen==="Lanzamiento").length}</b></div><div class="kpi"><small>Fechas marcadas</small><b>${C.efem.length}</b></div>`;
+ let cells="";for(let k=0;k<first;k++)cells+=`<div class="cc out"></div>`;
+ for(let d=1;d<=C.days;d++){const its=C.items.filter(i=>i.dia===d),ef=C.efem.filter(e=>e.dia===d),h=its.filter(i=>i.formato==="Historia").length;
+  cells+=`<div class="cc"><span class="dn">${d}</span>${ef.map(e=>`<span class="cef${e.prio==="Alta"?" hi":""}">${esc(e.nombre)}</span>`).join("")}${its.filter(i=>i.formato!=="Historia").map(i=>`<span class="cchip" style="border-left-color:${PRODS[i.produccion]?.c||"#9966FF"}" title="${esc(i.pilar+" · "+i.angulo)}"><b>${esc(i.formato)}</b>${esc(i.origen==="Plan"?i.pilar:i.titulo)}</span>`).join("")}${h?`<span class="chist">Historias × ${h}</span>`:""}</div>`}
+ g.innerHTML=`<div class="cgrid">${["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].map(x=>`<div class="dh">${x}</div>`).join("")}${cells}</div><p class="hint">El color de cada pieza es su tipo de producción: ${Object.entries(PRODS).map(([k,v])=>`<span class="dot2" style="background:${v.c}"></span>${k}`).join(" · ")}.</p>`;
+ $("#calList").innerHTML=`<div class="scroll"><table><thead><tr><th>Día</th><th>Formato</th><th>Pieza</th><th>Pilar · ángulo</th><th>Funnel</th><th>Producción</th></tr></thead><tbody>${feedI.map(i=>`<tr><td class="num">${i.dia}</td><td>${esc(i.formato)}</td><td>${esc(i.titulo)}${i.origen!=="Plan"?` <span class="own">${esc(i.origen)}</span>`:""}</td><td>${esc(i.pilar)}${i.angulo?" · "+esc(i.angulo):""}</td><td>${esc(i.funnel)}</td><td><span class="dot2" style="background:${PRODS[i.produccion]?.c||"#ccc"}"></span>${esc(i.produccion)}</td></tr>`).join("")}</tbody></table></div>`}
+async function calCsv(){const rows=[["Fecha","Formato","Pieza","Pilar","Ángulo","Funnel","Producción","Origen"]];[0,1,2].forEach(j=>calGen(j).items.forEach(i=>rows.push([i.fecha,i.formato,i.titulo,i.pilar,i.angulo,i.funnel,i.produccion,i.origen])));
+ const csv="\ufeff"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+ if(!dl){toast("La descarga no está disponible en esta vista.");return}try{await dl.save({filename:`Calendario ${S.trimestre} ${S.anio} - ${S.cliente||"cliente"}.csv`,data:csv});toast("Calendario descargado.")}catch(e){toast(e.code==="declined"?"Descarga cancelada.":"No se pudo descargar.")}}
+function prohibHits(){if(!S.ai)return[];const txt=JSON.stringify(S.ai),hits=[];const comp=S.research.competencia.map(c=>c.nombre).filter(x=>x&&!/^marca [a-z]$/i.test(x));
+ (S.reglas.prohib||[]).forEach(k=>{const d=PROHIB.find(x=>x[0]===k);if(!d)return;let re=d[2];if(k==="comp"){if(!comp.length)return;re=new RegExp("\\b("+comp.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\\b","i")}if(re.test(txt))hits.push(d[1])});return hits}
 function estim(){const mg=nf(S.pauta.margen);return [0,1,2].map(i=>{const inv=n(S.pauta.inv[i]),c=n(S.pauta.cpr[i]),res=c?inv/c:0,conv=nf(S.pauta.conv),tk=n(S.pauta.ticket),ventas=res*conv/100*tk;return{inv,c,res,ventas,roas:inv&&ventas?ventas/inv:0,be:mg?100/mg:0}})}
 function reglas(){const t=TIPOS[S.tipo],u=S.proto.u,M=v=>v===""||v==null?"(a definir)":money(n(v));return [
  `Estructura: Testing ABO ${S.pauta.split.tst}% · Escalado CBO ${S.pauta.split.esc}% · Promos ABO ${S.pauta.split.prm}% de la inversión.`,
@@ -426,7 +584,7 @@ function reglas(){const t=TIPOS[S.tipo],u=S.proto.u,M=v=>v===""||v==null?"(a def
  `Sin descuentos apilados entre campañas de promo y campañas siempre activas.`,
  `Nomenclatura TST/ESC/PRM y UTMs en todos los anuncios. Cruce mensual de resultados de Meta contra ${S.tipo==="ecommerce"?"la tienda online":"el CRM o registro de ventas del cliente"}.`]}
 function onoff(){const add=(d,k)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+k);return x.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit"})};
- return S.eventos.filter(e=>e.fecha&&e.nombre).sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(e=>({nombre:e.nombre,fecha:new Date(e.fecha+"T12:00:00").toLocaleDateString("es-AR",{day:"2-digit",month:"long"}),
+ return S.eventos.filter(e=>e.fecha&&e.nombre&&(e.descuento||/comercial|E1/.test(e.tipo||"Fecha comercial"))).sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(e=>({nombre:e.nombre,fecha:new Date(e.fecha+"T12:00:00").toLocaleDateString("es-AR",{day:"2-digit",month:"long"}),
   d3:`${add(e.fecha,-3)} · anuncios aprobados y en pausa`,d1:`${add(e.fecha,-1)} · encender promo, rampa ≤20%/día`,p1:`${add(e.fecha,1)} · apagar promo, volver a base`,p7:`${add(e.fecha,7)} · medir piso de ventas post evento`}))}
 function checks(){const c=[],t=S.tipo;
  if(!S.cliente)c.push(["err","Falta el nombre del cliente."]);
@@ -436,7 +594,13 @@ function checks(){const c=[],t=S.tipo;
  if(t==="ecommerce"&&!S.pauta.margen)c.push(["err","E-commerce sin margen bruto: no se puede calcular CPA máximo ni ROAS de equilibrio."]);
  if(!S.pend.some(p=>p.tarea&&p.fecha))c.push(["err","Faltan pendientes del cliente con fecha."]);
  [0,1,2].forEach(j=>{const al=S.cont.alloc[j]||{};FMTS.forEach(f=>{const a=S.cont.pil.reduce((s,p)=>s+n(al[p]?.[f]),0);if(a!==n(S.cont.tot[f][j]))c.push(["warn",`${meses()[j]}: ${f} tiene ${a} asignados a pilares y el plan dice ${n(S.cont.tot[f][j])}.`])})});
- if(!Object.keys(S.cont.ang).length)c.push(["warn","No hay ángulos elegidos."]);
+ if(!Object.keys(S.cont.ang).length)c.push(["warn","No hay narrativas creativas elegidas."]);
+ S.cont.pil.forEach(p=>{if(!Object.keys(pilCfg(p).ang).length)c.push(["warn",`El pilar ${p} no tiene ángulos.`])});
+ const mx=funMix(0);FUN.forEach(f=>{if(Math.abs((mx[f]||0)-n(S.cont.funMeta?.[f]))>15)c.push(["warn",`Mix del funnel de ${meses()[0]}: ${f} queda en ${mx[f]}% y la meta es ${n(S.cont.funMeta?.[f])}%.`])});
+ [0,1,2].forEach(j=>{const a=Object.values(S.cont.prodMes||{}).reduce((x,v)=>x+n((v||[])[j]),0),pl=FEED.reduce((x,f)=>x+n(S.cont.tot[f][j]),0)+n(S.cont.tot["Coautoría"][j]);if(a&&a!==pl)c.push(["warn",`${meses()[j]}: los tipos de producción suman ${a} y el feed más coautorías da ${pl}.`])});
+ S.lanz.filter(l=>l.nombre&&!l.fecha).forEach(l=>c.push(["warn",`El lanzamiento ${l.nombre} no tiene día 0.`]));
+ S.eventos.filter(e=>e.nombre&&!e.fecha).forEach(e=>c.push(["warn",`La fecha ${e.nombre} no tiene día.`]));
+ prohibHits().forEach(h=>c.push(["err",`El borrador de IA tiene algo prohibido por las reglas de la cuenta: ${h.toLowerCase()}.`]));
  if(!S.crea.matriz.length)c.push(["warn","La matriz de diversidad creativa está vacía."]);
  if(!S.cpauta.rows.some(r=>n(r.cant)))c.push(["warn","No hay creativos para pauta cargados."]);
  const sp=n(S.pauta.split.tst)+n(S.pauta.split.esc)+n(S.pauta.split.prm);if(sp!==100)c.push(["warn","La estructura de campañas no suma 100%."]);
@@ -452,17 +616,23 @@ document.addEventListener("input",e=>{const el=e.target;
   if(el.dataset.k.startsWith("crea.creadores")&&el.dataset.k.endsWith("nombre")){}
  }else if(el.dataset.al){const [p,f]=el.dataset.al.split("|");const al=S.cont.alloc[mesSel];al[p]=al[p]||{};al[p][f]=el.value===""?"":n(el.value)}
  else if(el.dataset.pd!=null){S.cont.pilDesc[el.dataset.pd]=el.value}
+ else if(el.dataset.pangn!=null){const [p,a]=el.dataset.pangn.split("|");pilCfg(p).ang[a]=n(el.value)}
+ else if(el.dataset.prod!=null){const [k,j]=el.dataset.prod.split("|");S.cont.prodMes[k]=S.cont.prodMes[k]||["","",""];S.cont.prodMes[k][+j]=el.value===""?"":n(el.value)}
  else if(el.dataset.an!=null){S.cont.ang[el.dataset.an]=n(el.value)}
  else if(el.dataset.ok){S.ok[el.dataset.ok]=el.checked;renderSide()}
  else if(el.dataset.ai){setAI(el.dataset.ai,el.value,el.dataset.lines)}
  else return;
  derive();dirty();clearTimeout(window._rs);window._rs=setTimeout(renderSide,400)});
-document.addEventListener("change",e=>{const k=e.target.dataset.k||"";if(/^proto\.sem\.\d+\.(dir|u)$/.test(k)){renderSec("proto");derive()}if(k.startsWith("crea.creadores"))renderSec("crea")});
+document.addEventListener("change",e=>{const k=e.target.dataset.k||"";if(e.target.dataset.newang!=null){const v=e.target.value.trim(),p=e.target.dataset.newang;if(v){pilCfg(p).ang[v]=1;renderSec("cont");derive();dirty()}return}if(/^(lanz|eventos)\./.test(k)){derive()}if(/^proto\.sem\.\d+\.(dir|u)$/.test(k)){renderSec("proto");derive()}if(k.startsWith("crea.creadores"))renderSec("crea")});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.add){const arr=get(S,d.add);arr.push(JSON.parse(d.new));rerender(d.add)}
  else if(d.del){get(S,d.del).splice(+d.i,1);rerender(d.del)}
  else if(d.tipo){S.tipo=d.tipo;if(S.tipo2===d.tipo)S.tipo2="";applyPreset();renderAll()}
- else if(d.pil){const i=S.cont.pil.indexOf(d.pil);i<0?S.cont.pil.push(d.pil):S.cont.pil.splice(i,1);renderSec("cont")}
+ else if(d.pil){const i=S.cont.pil.indexOf(d.pil);if(i<0){S.cont.pil.push(d.pil);pilCfg(d.pil)}else S.cont.pil.splice(i,1);renderSec("cont")}
+ else if(d.fun){const [p,f]=d.fun.split("|");const c=pilCfg(p);const k=c.funnel.indexOf(f);k<0?c.funnel.push(f):c.funnel.splice(k,1);b.setAttribute("aria-pressed",k<0)}
+ else if(d.pang){const [p,a]=d.pang.split("|");const c=pilCfg(p);a in c.ang?delete c.ang[a]:c.ang[a]=1;renderSec("cont")}
+ else if(d.prohib){const r=S.reglas.prohib;const k=r.indexOf(d.prohib);k<0?r.push(d.prohib):r.splice(k,1);b.setAttribute("aria-pressed",k<0)}
+ else if(d.calmes){calMes=+d.calmes;renderSec("cal")}
  else if(d.ang){d.ang in S.cont.ang?delete S.cont.ang[d.ang]:S.cont.ang[d.ang]=1;renderSec("cont");renderSec("crea")}
  else if(d.obj){S.pauta.objs=S.pauta.objs||[];const i=S.pauta.objs.indexOf(d.obj);i<0?S.pauta.objs.push(d.obj):S.pauta.objs.splice(i,1);b.setAttribute("aria-pressed",i<0)}
  else if(d.red){S.cont.redes=S.cont.redes||[];const i=S.cont.redes.indexOf(d.red);i<0?S.cont.redes.push(d.red):S.cont.redes.splice(i,1);b.setAttribute("aria-pressed",i<0)}
@@ -472,6 +642,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(b.id==="addPil"){const v=$("#newPil").value.trim();if(v&&!S.cont.pil.includes(v))S.cont.pil.push(v);renderSec("cont")}
  else if(b.id==="addAng"){const v=$("#newAng").value.trim();if(v&&!(v in S.cont.ang))S.cont.ang[v]=1;renderSec("cont");renderSec("crea")}
  else if(b.id==="xlImp"){importXL();return}
+ else if(b.id==="calCsv"){calCsv();return}
  else if(b.id==="semReset"){S.proto.sem=semPreset(S.tipo,S.moneda);syncU();renderSec("proto")}
  else if(b.id==="sugMat"){sugerirMatriz();renderSec("crea")}
  else if(b.id==="bNew"){S=blank();applyPreset();mesSel=0;cur="base";renderAll();go("base");toast("Estrategia nueva en blanco.");return}
@@ -483,11 +654,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(b.id==="rLinkGo"){researchLink();return}
  else return;
  derive();dirty()});
-function rerender(key){const top=key.split(".")[0];const map={research:"research",productos:"prod",eventos:"prod",crea:"crea",pend:"pend",cpauta:"cpauta"};renderSec(map[top]||top);if(key==="crea.creadores")renderSec("crea")}
+function rerender(key){const top=key.split(".")[0];const map={research:"research",productos:"prod",eventos:"prod",crea:"crea",pend:"pend",cpauta:"cpauta",lanz:"lanz",cont:"cont"};renderSec(map[top]||top);if(key==="crea.creadores")renderSec("crea")}
 function syncU(){const r=(S.proto.sem||[])[0];if(r){S.proto.u.corte=r.rojo;S.proto.u.graduar=r.verde}}
 function applyPreset(){S.proto.sem=semPreset(S.tipo,S.moneda);const p=TIPOS[S.tipo].u[S.moneda]||{};const u=S.proto.u;Object.keys(p).forEach(k=>{if(u[k]===""||u[k]==null||!S._userU)u[k]=p[k]});if(!Object.keys(p).length){["corte","graduar","aprendMonto","aprendEventos"].forEach(k=>u[k]="")}S.pauta.evento=TIPOS[S.tipo].evento;syncU()}
-function sugerirMatriz(){const angs=Object.entries(S.cont.ang).sort((a,b)=>n(b[1])-n(a[1]));const cr=S.crea.creadores.filter(c=>c.nombre||c.tipo);if(!angs.length||!cr.length){toast("Elegí ángulos y cargá al menos un creador.");return}
- const pref={"Founder a cámara":"Founder / dueño","Pedido real / unboxing":"Founder / dueño","Prueba social real":"Cliente real (testimonio)","Demostración de uso":"UGC pago","Lifestyle":"Influencer canje","Detrás de escena":"Equipo del cliente","Oferta de producto":"Sin persona (producto)"};
+function sugerirMatriz(){const angs=Object.entries(S.cont.ang).sort((a,b)=>n(b[1])-n(a[1]));const cr=S.crea.creadores.filter(c=>c.nombre||c.tipo);if(!angs.length||!cr.length){toast("Elegí narrativas y cargá al menos un creador.");return}
+ const pref={"Founder a cámara":"Founder / dueño","Pedido real / unboxing":"Founder / dueño","Prueba social real":"UGC orgánico (clientes)","Demostración de uso":"UGC pago","Lifestyle":"Periférica (nicho)","Objeciones y comparativas":"Medios y expertos","Detrás de escena":"Equipo del cliente","Oferta de producto":"Sin persona (producto)"};
  let k=0;S.crea.matriz=angs.map(([a],i)=>{let c=cr.find(x=>x.tipo===pref[a]);if(!c){c=cr[k%cr.length];k++}return{creador:c.nombre||c.tipo,angulo:a,formato:ANG_FMT[a]||"Reel",prio:i<3?"P1":i<6?"P2":"P3",hook:""}});toast("Matriz sugerida. Ajustala si hace falta.")}
 
 /* ---------- guardado ---------- */
@@ -510,9 +681,10 @@ function aiEditor(o,p=""){if(typeof o==="string")return `<textarea data-ai="${p}
  if(o&&typeof o==="object")return Object.entries(o).map(([k,v])=>`<label class="f" style="margin-bottom:8px"><span>${esc(k.replace(/_/g," "))}</span>${aiEditor(v,p?p+"."+k:k)}</label>`).join("");return ""}
 function renderAI(){const b=$("#aiBox");if(!b)return;b.innerHTML=S.ai?`<h3>Borrador redactado</h3><p class="hint">Editá directo. Lo que quede acá es lo que va al PPTX.</p>${aiEditor(S.ai)}`:""}
 async function redactar(){const st=$("#aiSt");if(!sample){st.textContent="La redacción con IA no está disponible en esta vista. El PPTX igual se arma con los inputs.";return}
- const inp=JSON.parse(JSON.stringify(S));delete inp.ai;delete inp.ok;delete inp.slides;if(inp.research.texto)inp.research.texto=inp.research.texto.slice(0,12000);inp.tipoLabel=TIPOS[S.tipo].l;inp.meses=meses();inp.estimaciones=estim();inp.reglasProtocolo=reglas();inp.encendidoApagado=onoff();
+ const inp=JSON.parse(JSON.stringify(S));delete inp.ai;delete inp.ok;delete inp.slides;if(inp.research.texto)inp.research.texto=inp.research.texto.slice(0,12000);inp.tipoLabel=TIPOS[S.tipo].l;inp.lanzamientosPiezas=lanzPieces().map(p=>({fecha:p.fechaTxt,pieza:p.titulo,formato:p.formato,pilar:p.pilar}));inp.mixFunnel=[0,1,2].map(funMix);inp.meses=meses();inp.estimaciones=estim();inp.reglasProtocolo=reglas();inp.encendidoApagado=onoff();
  const prompt=`Sos estratega senior de Emisarios, agencia de marketing argentina. Redactá el borrador de una estrategia trimestral de redes y pauta para el cliente, a partir de los inputs que cargó el equipo (JSON abajo).
 Las "notas" son aclaraciones de la PM por sección: mandan sobre el resto de los inputs y tenés que respetarlas. "cpauta" son los creativos que necesita la pauta además del feed.
+Respetá las "reglas" de la cuenta (prohibiciones, qué es convertir, cómo se escriben los productos): ninguna pieza ni texto puede romperlas. Toda pieza se cuenta con gancho, desarrollo y cierre.
 Reglas: español rioplatense con voseo, primera del plural para la agencia ("vamos a"), dato antes que adjetivo, sin superlativos, sin emojis, sin signos de exclamación. No inventes números: usá solo los del JSON. Sé concreto y específico al cliente: nada de frases genéricas que sirvan para cualquier marca. Cada texto corto (una slide de PPT): narrativas de 2 a 3 oraciones, ítems de una línea.
 Devolvé SOLO un JSON con esta forma exacta:
 {"resumen":{"titular":"la conclusión del plan en una oración","puntos":["3 a 5 ideas clave con números"]},
@@ -521,7 +693,7 @@ Devolvé SOLO un JSON con esta forma exacta:
 "posicionamiento":{"propuesta":"","tono":"","no_decimos":["..."]},
 "competencia":{"insight":"","oportunidades":["2 a 3"]},
 "meses":[{"titulo":"","foco":"","narrativa":""}],
-"pilares":[{"nombre":"","rol":"qué cuenta y para qué","ejemplos":["2 ideas de pieza concretas"]}],
+"pilares":[{"nombre":"","rol":"qué cuenta y para qué","ejemplos":["2 ideas de pieza concretas, una por ángulo elegido"]}],
 "angulos":[{"nombre":"","hook":"primera frase del video","idea":"una línea"}],
 "pauta":{"enfoque":"2 oraciones sobre cómo vamos a usar la inversión","riesgos":["2 a 3 riesgos y cómo los cubrimos"]},
 "conexion":"cómo se conecta contenido orgánico y pauta, 2 oraciones",
@@ -591,6 +763,12 @@ function buildPptx(){
  const comp=S.research.competencia.filter(c=>c.nombre);if(comp.length){s=sl("Contra quién competimos.","Research · Competencia");tbl(s,["Marca","Instagram","Qué hace bien","Dónde es débil"],comp.map(c=>[c.nombre,c.ig,c.fuerte,c.debil]),{fs:12,h:2.8});
   if(A.competencia)bul(s,[A.competencia.insight,...(A.competencia.oportunidades||[])],{x:.6,y:4.6,w:12.1,h:2.2})}
 
+ // reglas de la cuenta
+ const RG=S.reglas||{};const proh=(RG.prohib||[]).map(k=>(PROHIB.find(x=>x[0]===k)||[])[1]).filter(Boolean);
+ if(proh.length||RG.convertir||RG.nombres||RG.otras||RG.categoria){s=sl("Las reglas de la cuenta.","Research · Reglas");
+  box(s,.6,1.55,3.9,2.55,"Qué es convertir",RG.convertir||"–");box(s,4.7,1.55,3.9,2.55,"Cómo se escribe",RG.nombres||"–");box(s,8.8,1.55,3.9,2.55,"Lo que ninguna pieza hace",[...proh.map(x=>"· "+x),RG.otras].filter(Boolean).join("\n")||"–");
+  if(RG.categoria){txt(s,"Qué funciona en la categoría",{x:.6,y:4.35,w:12.1,h:.4,fontSize:14,bold:true});txt(s,RG.categoria,{x:.6,y:4.8,w:12.1,h:1.9,fontSize:13,color:"4A4A53"})}}
+
  // 7 roadmap
  s=sl("El trimestre, mes a mes.","Roadmap");const cw=3.95;
  m.forEach((mm,i)=>{const x=.6+i*(cw+.12),om=S.obj.meses[i],am=(A.meses||[])[i]||{};s.addShape(P.ShapeType.roundRect,{x,y:1.55,w:cw,h:5.25,fill:{color:i===1?LIL:"FFFFFF"},line:{color:BD},rectRadius:.08});
@@ -608,29 +786,48 @@ function buildPptx(){
  const prods=S.productos.filter(p=>p.nombre),evs=S.eventos.filter(e=>e.nombre);
  if(prods.length||evs.length){s=sl("Qué empujamos y cuándo.","Productos y calendario");
   if(prods.length)tbl(s,["Mes","Producto","Precio","Oferta",""],prods.map(p=>[p.mes,p.nombre,p.precio?M(p.precio):"–",p.oferta,p.estrella?"★ Estrella":""]),{w:6.9,fs:11,right:[2]});
-  if(evs.length)tbl(s,["Fecha","Evento","Acción","Desc."],evs.sort((a,b)=>(a.fecha||"").localeCompare(b.fecha||"")).map(e=>[e.fecha?new Date(e.fecha+"T12:00:00").toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit"}):"",e.nombre,e.accion,e.descuento]),{x:prods.length?7.7:.6,w:prods.length?5:12.1,fs:11})}
+  if(prods.length)txt(s,"Las fechas del trimestre, en la slide siguiente.",{x:.6,y:6.3,w:12.1,h:.4,fontSize:11,color:MUT})}
+ if(evs.length){s=sl("Las fechas que tomamos.","Efemérides y eventos");
+  tbl(s,["Fecha","Momento","Tipo","Prioridad","Cómo lo toma la marca","Pieza"],evs.sort((a,b)=>(a.fecha||"").localeCompare(b.fecha||"")).map(e=>[e.fecha?new Date(e.fecha+"T12:00:00").toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit"}):"",e.nombre,e.tipo||"",e.prio||"",e.accion+(e.descuento?" ("+e.descuento+")":""),e.pieza||""]),{fs:11,colW:[1,2.2,2,1.1,4.6,1.2]});
+  if(S.noTomamos)txt(s,"Lo que no tomamos: "+S.noTomamos,{x:.6,y:5.9,w:12.1,h:.8,fontSize:12,color:"4A4A53"})}
+ const cobE=S.eventos.filter(e=>/E1|E2/.test(e.tipo)&&e.nombre);if(cobE.length){s=sl("Cómo cubrimos los eventos.","Efemérides y eventos");
+  tbl(s,["Evento","Antes","Durante","Después"],cobE.map(e=>{const c=cobertura(e);return [e.nombre+"\n"+(e.tipo||""),...c]}),{fs:11,colW:[2.5,3.2,3.2,3.2]})}
+ // lanzamientos
+ const LP=lanzPieces();if(LP.length){S.lanz.filter(l=>l.nombre).forEach(l=>{s=sl(`Lanzamiento: ${l.nombre}.`,"Lanzamientos");const q=SEQ[l.tipo]||SEQ.CAP;
+  txt(s,`${q.l} · ${q.d}${l.frase?" · Frase de campaña: "+l.frase:""}`,{x:.6,y:1.35,w:12.1,h:.4,fontSize:13,color:"4A4A53"});
+  tbl(s,["Etapa","Fecha","Pieza","Formato","Pilar · ángulo","Producción"],LP.filter(p=>p.lanz===l).map(p=>[p.etapa,p.fechaTxt,p.titulo.replace(" · "+l.nombre,""),p.formato,p.pilar+" · "+p.angulo,p.produccion]),{y:1.9,fs:10.5,colW:[1.2,1.7,3.6,1.5,2.6,1.5]})})}
 
  // 10 pilares
- s=sl("Pilares de contenido.","Contenido");const pils=A.pilares?.length?A.pilares:S.cont.pil.map(p=>({nombre:p,rol:S.cont.pilDesc[p]||"",ejemplos:[]}));
+ s=sl("Pilares de contenido.","Contenido");const AP=A.pilares||[];
+ const pils=S.cont.pil.map(p=>{const c=pilCfg(p),a=AP.find(x=>x.nombre===p)||{};return {nombre:p,fun:c.funnel.join(" + "),preg:c.pregunta,rol:a.rol||S.cont.pilDesc[p]||"",ang:Object.entries(c.ang).map(([k,v])=>k+(n(v)?" ("+v+")":"")),met:c.metrica,ej:a.ejemplos||[]}});
  const pc=Math.min(3,pils.length)||1,pw=(12.1-(pc-1)*.15)/pc,rowsN=Math.ceil(pils.length/pc),ph=Math.min(2.6,(5.3-(rowsN-1)*.15)/rowsN);
- pils.forEach((p,i)=>{const x=.6+(i%pc)*(pw+.15),y=1.55+Math.floor(i/pc)*(ph+.15);box(s,x,y,pw,ph,p.nombre,[p.rol,...(p.ejemplos||[]).map(e=>"· "+e)].filter(Boolean).join("\n"))});
+ pils.forEach((p,i)=>{const x=.6+(i%pc)*(pw+.15),y=1.55+Math.floor(i/pc)*(ph+.15);s.addShape(P.ShapeType.roundRect,{x,y,w:pw,h:ph,fill:{color:LIL},line:{color:LIL},rectRadius:.08});
+  s.addText(p.fun.toUpperCase(),{x:x+.2,y:y+.12,w:pw-.4,h:.25,fontFace:F,fontSize:8.5,bold:true,color:VIOT,charSpacing:1.5,margin:0});
+  s.addText(p.nombre,{x:x+.2,y:y+.38,w:pw-.4,h:.35,fontFace:F,fontSize:14,bold:true,color:INK,margin:0});
+  s.addText([p.preg&&{text:p.preg+"\n",options:{italic:true}},p.rol&&{text:p.rol+"\n"},p.ang.length&&{text:"Ángulos: ",options:{bold:true}},p.ang.length&&{text:p.ang.join(" · ")+"\n"},p.met&&{text:"Se mide: ",options:{bold:true}},p.met&&{text:p.met}].filter(Boolean),{x:x+.2,y:y+.78,w:pw-.4,h:ph-.88,fontFace:F,fontSize:10,color:INK,valign:"top",margin:0,paraSpaceAfter:3})});
 
  // 11 plan por mes: una slide por mes
  m.forEach((mm,j)=>{const al=S.cont.alloc[j]||{};const s2=sl(`${mm}: cuántas piezas y de qué.`,"Plan de contenido");
-  const body=S.cont.pil.map(p=>[p,...FMTS.map(f=>al[p]?.[f]||""),S.cont.pilDesc[p]||((A.pilares||[]).find(x=>x.nombre===p)||{}).rol||""]);
+  const body=S.cont.pil.map(p=>[p,...FMTS.map(f=>al[p]?.[f]||""),Object.keys(pilCfg(p).ang).join(" · ")]);
   body.push(["Total",...FMTS.map(f=>String(n(S.cont.tot[f][j]))),""]);
-  tbl(s2,["Pilar",...FMTS,"Qué cuenta"],body,{fs:12,right:[1,2,3,4],colW:[2.6,1,1.1,1,1,5.4]});
-  const ang=Object.entries(S.cont.ang).filter(a=>n(a[1]));const rd=(S.cont.redes||[]).join(" · ");if(rd)txt(s2,"Redes: "+rd+(S.cont.redesNota?". "+S.cont.redesNota:""),{x:.6,y:5.55,w:12.1,h:.5,fontSize:12,color:"4A4A53"});if(ang.length)txt(s2,"Ángulos del mes: "+ang.map(a=>a[0]+" ("+a[1]+")").join(" · ")+".",{x:.6,y:6.1,w:12.1,h:.7,fontSize:12,color:"4A4A53"})});
+  tbl(s2,["Pilar",...FMTS.map(f=>f==="Historia"?"Historias":f),"Ángulos"],body,{fs:11,right:[1,2,3,4,5,6],colW:[2.3,.8,1,1.2,.9,1.1,1,3.8]});
+  const fm=funMix(j);txt(s2,"Mix del funnel: "+FUN.map(f=>`${f} ${fm[f]}%`).join(" · ")+" · Producción: "+Object.entries(S.cont.prodMes||{}).filter(([k,v])=>n((v||[])[j])).map(([k,v])=>`${k} ${n(v[j])}`).join(" · "),{x:.6,y:5.05,w:12.1,h:.45,fontSize:11.5,color:VIOT,bold:true});
+  const ang=Object.entries(S.cont.ang).filter(a=>n(a[1]));const rd=(S.cont.redes||[]).join(" · ");if(rd)txt(s2,"Redes: "+rd+(S.cont.redesNota?". "+S.cont.redesNota:""),{x:.6,y:5.55,w:12.1,h:.5,fontSize:12,color:"4A4A53"});if(ang.length)txt(s2,"Narrativas creativas: "+ang.map(a=>a[0]+" ("+a[1]+")").join(" · ")+".",{x:.6,y:6.1,w:12.1,h:.7,fontSize:12,color:"4A4A53"})});
+
+ // producciones
+ const jor=(S.cont.jornadas||[]).filter(x=>x.resuelve);s=sl("Cómo lo producimos.","Contenido · Producción");
+ tbl(s,["Producción","Para qué",...m],Object.entries(PRODS).map(([k,v])=>[k,v.d,...[0,1,2].map(j=>String(n((S.cont.prodMes[k]||[])[j])||"–"))]),{fs:11,colW:[2.4,6.1,1.2,1.2,1.2],right:[2,3,4]});
+ if(jor.length){txt(s,"Jornadas de rodaje",{x:.6,y:4.55,w:12.1,h:.35,fontSize:13,bold:true});bul(s,jor.map(x=>`${x.mes} · ${x.tipo}: ${x.resuelve}${x.piezas?" ("+x.piezas+" piezas)":""}`),{x:.6,y:4.95,w:12.1,h:1.8,fontSize:12})}
 
  // 12 ángulos
- const angK=Object.keys(S.cont.ang);if(angK.length){s=sl("Cómo lo contamos: ángulos.","Diversidad creativa");
+ const angK=Object.keys(S.cont.ang);if(angK.length){s=sl("Narrativas creativas.","Diversidad creativa");
   const aa=A.angulos?.length?A.angulos:angK.map(a=>({nombre:a,hook:"",idea:""}));
-  tbl(s,["Ángulo","Piezas / mes","Hook","Idea"],aa.map(a=>[a.nombre,S.cont.ang[a.nombre]??"",a.hook,a.idea]),{fs:11,right:[1]});}
+  tbl(s,["Narrativa","Piezas / mes","Hook","Idea"],aa.map(a=>[a.nombre,S.cont.ang[a.nombre]??"",a.hook,a.idea]),{fs:11,right:[1]});}
 
  // 13 generadores
  const crs=S.crea.creadores.filter(c=>c.nombre||c.rol);if(crs.length){s=sl("Quién aparece en el contenido.","Diversidad creativa");
-  tbl(s,["Generador","Tipo","Rol","Piezas / mes"],crs.map(c=>[c.nombre,c.tipo,c.rol,c.cant]),{fs:12,right:[3],h:3.2});
-  txt(s,"Una persona a cámara en el primer segundo retiene más. Rotamos caras y ángulos para que la pauta no se fatigue con un solo mensaje."+(S.cont.creSemana?` Meta: ${S.cont.creSemana} creativos nuevos por semana para pauta.`:""),{x:.6,y:5.6,w:12.1,h:1,fontSize:13,color:"4A4A53"})}
+  tbl(s,["Generador","Nivel","Rol","Piezas / mes","Cómo se mide"],crs.map(c=>[c.nombre,c.tipo,c.rol,c.cant,c.metrica||""]),{fs:11,right:[3],colW:[2.3,2.2,3.6,1.1,2.9]});
+  const br=String(S.crea.brief||"").split("\n").filter(x=>x.trim());if(br.length){txt(s,"Reglas del brief",{x:.6,y:4.6,w:12.1,h:.35,fontSize:13,bold:true});bul(s,br.slice(0,5),{x:.6,y:5,w:12.1,h:1.8,fontSize:11.5})}}
 
  // 14 matriz
  if(S.crea.matriz.length){s=sl("Matriz de diversidad creativa.","Diversidad creativa");tbl(s,["Prioridad","Creador","Ángulo","Formato","Hook / idea"],[...S.crea.matriz].sort((a,b)=>a.prio.localeCompare(b.prio)).map(r=>[r.prio,r.creador,r.angulo,r.formato,r.hook]),{fs:11})}
@@ -666,6 +863,11 @@ function buildPptx(){
  // 18 encendido apagado
  const oo=onoff();if(oo.length){s=sl("Encendido y apagado por evento.","Protocolo de pauta");tbl(s,["Evento","D-3 · cargar en pausa","D-1 · encender","D+1 · apagar","D+7 · medir piso"],oo.map(r=>[r.nombre+"\n"+r.fecha,r.d3,r.d1,r.p1,r.p7]),{fs:11});
   txt(s,"Los anuncios de cada evento quedan aprobados y en pausa tres días antes, así no dependemos de la revisión de Meta el día del evento. Después de cada evento medimos cuánto vendemos sin promo: ese piso nos dice si el evento sumó o solo adelantó compras.",{x:.6,y:5.3,w:12.1,h:1.2,fontSize:12,color:"4A4A53"})}
+
+ // calendario generado
+ [0,1,2].forEach(j=>{const C=calGen(j),fi=C.items.filter(i=>i.formato!=="Historia");if(!fi.length)return;const sc=sl(`Calendario de ${m[j].toLowerCase()}.`,"Calendario (borrador)");
+  tbl(sc,["Día","Formato","Pieza","Pilar · ángulo","Producción"],fi.slice(0,18).map(i=>[String(i.dia),i.formato,i.titulo,i.pilar+(i.angulo?" · "+i.angulo:""),i.produccion]),{fs:fi.length>14?9:10,colW:[.6,1.6,4,4.2,1.7],margin:[2,6,2,6]});
+  txt(sc,`Más ${C.items.length-fi.length} secuencias de historias en el mes. Borrador generado desde la estrategia: social le pone las ideas.`,{x:.6,y:6.62,w:12.1,h:.3,fontSize:10,color:MUT})});
 
  // 19 conexión, email, influencers
  if(S.extra.email||S.extra.influencers||S.extra.conexion||A.conexion){s=sl("Contenido, pauta, email e influencers.","Conexión");

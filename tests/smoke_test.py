@@ -10,7 +10,7 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist" / "index.html"
-STEPS = ["base", "prev", "research", "obj", "prod", "cont", "crea", "pauta", "cpauta", "proto", "extra", "pend", "gen"]
+STEPS = ["base", "prev", "research", "obj", "prod", "lanz", "cont", "crea", "pauta", "cpauta", "proto", "extra", "pend", "gen", "cal"]
 
 
 def make_xlsx(path):
@@ -59,7 +59,7 @@ async def main():
 
     if errors:
         print("Errores de JavaScript:", *errors, sep="\n  "); sys.exit(1)
-    print(f"OK · 13 pasos, Excel importado, PPTX de {size // 1024} KB")
+    print(f"OK · 14 pasos + calendario, Excel importado, PPTX de {size // 1024} KB")
 
 
 asyncio.run(main())

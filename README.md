@@ -9,23 +9,26 @@ Herramienta interna para armar las **estrategias trimestrales** de los clientes.
 
 ## Cómo funciona
 
-13 pasos agrupados en 5 etapas. Cada paso tiene responsable y se marca como "lista".
+14 pasos agrupados en 5 etapas, más el calendario que se genera desde la estrategia. Cada paso tiene responsable y se marca como "lista".
 
 | Etapa | Paso | Responsable | Qué se carga |
 |---|---|---|---|
 | Cliente | Datos base | PM | Cliente, trimestre, moneda, tipo de marca, equipo, carpeta de Drive |
 | | Trimestre anterior | PM + Paid | Resultados reales, qué funcionó y qué no (obligatorio) |
-| | Research | PM | Se adjunta el research armado (PDF, Word, PPT o link de Drive) y la IA completa los campos |
+| | Research | PM | Se adjunta el research armado y la IA completa los campos. Qué funciona en la categoría y reglas de la cuenta (prohibiciones, qué es convertir, cómo se escriben los productos) |
 | Plan | Objetivos | PM | Objetivo de negocio y foco y meta por mes |
-| | Productos y eventos | PM | Excel de productos del cliente o carga a mano, efemérides con fecha |
-| Contenido | Plan de contenido | Social | Redes, piezas por formato y mes, reparto por pilar (en cantidades), ángulos |
-| | Diversidad creativa | Social + Paid | Generadores de contenido y matriz creador × ángulo × formato |
+| | Productos y fechas | PM | Excel de productos del cliente o carga a mano; efemérides y eventos con tipo, prioridad y pieza; fechas que no tomamos; cobertura de eventos E1/E2 |
+| | Lanzamientos | PM + Social | Tipo (N1 modelo nuevo, N2 nueva versión, cápsula) y día 0: arma la secuencia Sombra → Revelación → Ruta → Respaldo con fechas |
+| Contenido | Plan de contenido | Social | Redes, piezas por formato (incluye carrusel dinámico, coautorías e historias en secuencias), pilares con sus ángulos, pregunta, etapa de funnel y métrica, reparto en cantidades, mix del funnel contra meta, tipo de producción y jornadas de rodaje |
+| | Diversidad creativa | Social + Paid | Creadores por nivel (directa, periférica, medios, embajador, UGC), criterios y reglas del brief, narrativas creativas y matriz |
 | Pauta | Inversión | Paid | Objetivos de campaña, evento de optimización, margen, inversión y estimación por mes |
 | | Creativos para pauta | Paid + Diseño | Volumen, tipo, formato y origen de los creativos exclusivos de pauta |
 | | Protocolo | Paid | Semáforo cortar / observar / graduar por KPI, aprendizaje mínimo, encendido y apagado por evento |
 | Cierre | Email e influencers | PM | Email marketing, influencers, conexión contenido–pauta |
 | | Pendientes | PM | Pendientes del cliente con responsable y fecha (obligatorio) |
 | | Borrador y presentación | PM | Redactar con IA, crear en Google Slides, traer comentarios del cliente |
+
+**Calendario (módulo aparte):** se genera solo con el reparto por pilar y formato, los ángulos, los tipos de producción, los lanzamientos y las fechas. Se descarga en CSV y sale en la presentación. Es el primer módulo pensado para Ops.
 
 Cada paso tiene un bloque de **aclaraciones de la PM**. La IA lo toma como prioridad al redactar. Si la PM marca "mostrar al cliente", sale en la presentación.
 
@@ -69,7 +72,13 @@ python3 build.py
 |---|---|
 | Tipos de marca, KPIs sugeridos, evento por defecto | `const TIPOS` |
 | KPIs y valores del semáforo por tipo | `const SEM` |
-| Pilares, ángulos, tipos de creador | `PILARES`, `ANGULOS`, `CRE_TIPOS` |
+| Pilares con sus ángulos, funnel, pregunta y métrica | `PIL_LIB` |
+| Narrativas creativas de pauta | `ANGULOS` |
+| Niveles de creadores | `CRE_TIPOS`, `CRE_NIV` |
+| Tipos de producción | `PRODS` |
+| Secuencias de lanzamiento | `SEQ` |
+| Reglas prohibidas que se chequean | `PROHIB` |
+| Generación del calendario | `function calGen()` |
 | Redes, plataformas, objetivos y eventos de pauta | `REDES`, `PLATS`, `OBJS`, `EVENTOS` |
 | Tipos y orígenes de creativos para pauta | `CP_TIPOS`, `CP_ORIG` |
 | Orden y agrupación de pasos | `PHASES`, `SECS` |
