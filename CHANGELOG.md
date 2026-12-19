@@ -1,5 +1,11 @@
 # Cambios
 
+
+## v0.9 · 19/12/2026
+- Calendario: las piezas se arrastran y se sueltan en otro día del mes. La pieza queda con día fijo, pasa de mes si hace falta y se marca con un borde violeta.
+- Agenda: cada pieza tiene "Mover al" con selector de fecha (sirve también en celular, donde no hay arrastre).
+- Si la fecha cae fuera del trimestre, avisa y no mueve nada.
+
 ## 0.8 · 19/12/2026
 Con los comentarios de Gonzalo y la mirada de Ops:
 - Datos base en bloques: cliente y período, carpeta de Drive obligatoria, tipo de marca, plataformas contratadas, equipo con roles extra, personalidad y tono.
