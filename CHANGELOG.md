@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.8 · 19/12/2026
+Con los comentarios de Gonzalo y la mirada de Ops:
+- Datos base en bloques: cliente y período, carpeta de Drive obligatoria, tipo de marca, plataformas contratadas, equipo con roles extra, personalidad y tono.
+- Productos y fechas cambia según el tipo de marca (verticales de servicio, locales, servicios).
+- Modelos comparables en Research; objetivos de redes por plataforma; información y moodboard por lanzamiento.
+- Plan: ajustes de publicación dentro del módulo, vista Publicaciones / Historias, objetivo de cada historia, agrupar por campaña, pilar, formato o producción, filtros por producción y plataforma, estado de cada proyecto, plataformas por pieza, referencias e imágenes, pieza final, desarrollada, quién aprobó, mejorar redacción con IA y Chequear plan.
+- Calendario: vista Mes y Agenda, filtro por plataforma, feriados nacionales, mix del funnel y de pilares, Chequear calendario, descarga para Google Calendar (.ics) y fichas que se abren desde el calendario.
+- Comunidad: muro público con comentarios de piezas, feedback de la herramienta y publicaciones para el equipo, con me gusta y respuestas. Pedido de feedback al cerrar cada etapa y botón Dejar feedback.
+
 ## 0.7 · 16/12/2026
 - Objetivos de redes sociales (seguidores, alcance, reproducciones, interacción, guardados, clics, mensajes) con base y meta por mes.
 - Números del negocio: contribución por venta, CPA máximo, ROAS de equilibrio, facturación de equilibrio y para ganar, y resultado con las ventas estimadas.
