@@ -1,6 +1,16 @@
 # Cambios
 
 
+
+## v1.0 · 19/12/2026 · Metodología Emisarios de calendarización
+- Plan base por tipo de marca (e-commerce, servicios/B2B, local físico, marca personal) en tres niveles: Base, Estándar e Intensivo. Carga volumen por formato, ráfagas, pilares con peso, reparto pilar × formato por afinidad, ángulos, mix del funnel, días, horario, semana tipo y una serie fija.
+- Al elegir el tipo de marca en una estrategia nueva, el plan base se carga solo. Si ya hay contenido, se aplica desde Plan de contenido con confirmación.
+- Pilares nuevos: Casos y resultados, El local y la experiencia, Autoridad / opinión, Vida y proceso.
+- Semana tipo editable (rol de cada día) en los ajustes del plan.
+- El calendario ubica las piezas con las reglas de la metodología (rol del día, sin pilar ni venta seguidos, semanas parejas, semana de cobro, ráfagas junto a la venta) y muestra el motivo de cada día en la agenda.
+- Chequear calendario suma: pilares seguidos, ventas seguidas, huecos sin feed y piezas fuera de su rol.
+- docs/metodologia-calendario.md: la metodología completa (también como skill).
+
 ## v0.9 · 19/12/2026
 - Calendario: las piezas se arrastran y se sueltan en otro día del mes. La pieza queda con día fijo, pasa de mes si hace falta y se marca con un borde violeta.
 - Agenda: cada pieza tiene "Mover al" con selector de fecha (sirve también en celular, donde no hay arrastre).
