@@ -1,0 +1,12 @@
+(()=>{const KEY="__mockdb";const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}};let store=load();const subs=[];window.__store=()=>store;
+const persist=()=>{localStorage.setItem(KEY,JSON.stringify(store))};
+const kids=(col)=>Object.entries(store).filter(([k])=>k.startsWith(col+"/")&&k.slice(col.length+1).indexOf("/")<0);
+const snap=(col,flt)=>({metadata:{fromCache:false},docs:kids(col).filter(([k,v])=>!flt||v[flt[0]]===flt[2]).map(([k,v])=>({id:k.slice(col.length+1),data:()=>JSON.parse(JSON.stringify(v)),exists:true}))});
+const fire=()=>setTimeout(()=>subs.forEach(s=>s.cb(snap(s.col,s.flt))),0);
+addEventListener("storage",e=>{if(e.key===KEY){store=load();fire()}});
+const chk=(p,even)=>{const n=p.split("/").filter(Boolean).length;if(p.split("/").some(x=>!x)||(even?n%2:!(n%2)))throw new Error("ruta inválida: "+p)};
+const coll=(col,flt)=>{chk(col,false);return {where:(a,op,b)=>coll(col,[a,op,b]),get:async()=>snap(col,flt),onSnapshot:(cb)=>{const s={col,flt,cb};subs.push(s);setTimeout(()=>cb(snap(col,flt)),0);return()=>{const i=subs.indexOf(s);if(i>=0)subs.splice(i,1)}},add:async v=>{const id="c"+Math.random().toString(36).slice(2,7);store[col+"/"+id]=JSON.parse(JSON.stringify(v));persist();fire();return{id}}}};
+const db={collection:c=>coll(c),doc:p=>{chk(p,true);return {set:async v=>{store[p]=JSON.parse(JSON.stringify(v));persist();fire()},update:async v=>{Object.assign(store[p],JSON.parse(JSON.stringify(v)));persist();fire()},delete:async()=>{delete store[p];persist();fire()},get:async()=>({exists:!!store[p],data:()=>store[p]&&JSON.parse(JSON.stringify(store[p]))})}}};
+const uid=sessionStorage.getItem("uid")||"u1";
+const user={id:async()=>uid,profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{name:i==="u1"?"Nacho":i==="u2"?"Gonza":"Partner"}]))};
+const assets={upload:async f=>({id:"img"+Math.random().toString(36).slice(2,6),url:"",contentType:f.type})};window.claude={use:async n=>n==="db"?db:n==="user"?user:n==="assets"?assets:null};})();

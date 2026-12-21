@@ -4,6 +4,16 @@
 
 
 
+
+## v1.2.1 · 21/12/2026 · Correcciones de la verificación
+- Crítico: las piezas con "/" en el pilar se perdían al guardar. Ahora cada pieza se guarda con una clave segura y su ID real adentro.
+- La copia del navegador ya no se pisa al abrir el ejemplo, y "Recuperar mis cambios" suma solo lo que cambiaste vos, sin borrar lo de otros partners.
+- Dos partners en la misma sección o en la misma pieza: se fusiona campo por campo; solo si tocan el mismo campo queda la versión de quien guarda y se avisa.
+- La serie del plan base se reemplaza al cambiar de tipo de marca.
+- Abrir una versión nueva pide ser la PM; al aprobar se guarda una copia de la versión.
+- Lineamientos figura completo recién cuando alguien lo revisa; el año se puede escribir con contenido armado; un solo selector de mes; estado de guardado visible en celular; el feedback del equipo se lee en el mismo diálogo.
+- Test nuevo tests/sync_test.py: guardado, recarga y fusión entre dos partners con una base simulada que valida rutas como la real.
+
 ## v1.2 · 21/12/2026 · Auditoría: guardado, ciclo mensual, áreas y metodología
 Cambios a partir de la auditoría independiente (38 hallazgos).
 - **Guardado entre partners**: una ficha por sección y una por pieza, con autor y hora; cambios de otros en vivo; aviso si dos editan lo mismo; ID fijo por estrategia; se abre desde la base y la copia del navegador solo se ofrece si quedó algo sin subir; confirmación antes de "Nueva" o de abrir otra.
