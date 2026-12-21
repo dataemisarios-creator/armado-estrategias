@@ -2,6 +2,14 @@
 
 
 
+
+## v1.1 · 21/12/2026 · Ciclo mensual y resultados
+- Módulo nuevo "Mes a mes": la estrategia sigue siendo trimestral y cada mes se arma, se cierra y alimenta al siguiente.
+- Cierre del mes: qué pasó en la cuenta (cambios y novedades), feedback del cliente, métricas de cada publicación traídas de Ops (o subidas en CSV o Excel), cruce automático de cada publicación con su pieza del plan, rendimiento por pilar, formato y día (100 = promedio de la cuenta), aprendizajes sugeridos y conclusiones del equipo.
+- Armado del mes siguiente: el cierre propone ajustes (mover piezas hacia el pilar y el formato que mejor rindieron, pasar las piezas que no salieron) y la PM elige cuáles aplicar. Se regenera solo ese mes y se conservan las piezas trabajadas.
+- La IA usa lo aprendido del mes anterior (novedades, feedback, aprendizajes y mejores publicaciones) al proponer ideas.
+- Escaneo del perfil: últimos 90 días de la cuenta en Ops, rendimiento por formato, día y horario, y las 6 publicaciones que más rindieron con su link.
+
 ## v1.0 · 19/12/2026 · Metodología Emisarios de calendarización
 - Plan base por tipo de marca (e-commerce, servicios/B2B, local físico, marca personal) en tres niveles: Base, Estándar e Intensivo. Carga volumen por formato, ráfagas, pilares con peso, reparto pilar × formato por afinidad, ángulos, mix del funnel, días, horario, semana tipo y una serie fija.
 - Al elegir el tipo de marca en una estrategia nueva, el plan base se carga solo. Si ya hay contenido, se aplica desde Plan de contenido con confirmación.
