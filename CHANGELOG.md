@@ -3,6 +3,22 @@
 
 
 
+
+## v1.2 · 21/12/2026 · Auditoría: guardado, ciclo mensual, áreas y metodología
+Cambios a partir de la auditoría independiente (38 hallazgos).
+- **Guardado entre partners**: una ficha por sección y una por pieza, con autor y hora; cambios de otros en vivo; aviso si dos editan lo mismo; ID fijo por estrategia; se abre desde la base y la copia del navegador solo se ofrece si quedó algo sin subir; confirmación antes de "Nueva" o de abrir otra.
+- **Navegación**: Estrategia (7 pasos), Contenido (Piezas, Calendario, Producción), Pauta y Resultados. Estado de pasos calculado (sin "Marcar como lista"). Barra lateral con meses en las áreas mensuales. Menú de áreas en celular.
+- **Ciclo mensual real**: se arma solo el mes que empieza; los otros muestran el volumen previsto. Los ajustes del cierre se aplican como capa del mes y no cambian la estrategia. Estrategia aprobada y congelada por versión.
+- **Roles**: solo la PM aprueba; el resto pide aprobación. Bandeja "Para revisar" y @menciones en comentarios.
+- **Pauta**: creativos exclusivos en su propia lista con estado, fuera del plan y del calendario; presupuesto por campaña y por anuncio; nombre de anuncio generado; CSV para Meta.
+- **Metodología**: planes base recalibrados para cumplir su meta de funnel; ángulos por tipo de marca; series que no superan el volumen; el calendario evita feriados; ejemplo con números que cierran; error si la estimación queda debajo del equilibrio.
+- **Resultados**: cruce por link, mínimo 3 publicaciones para sacar conclusiones, coautorías en CSV.
+- **Trimestre anterior desde Ops** (inversión, resultados, costo, ROAS, seguidores, alcance). Cambiar de trimestre con contenido armado duplica la estrategia con los aprendizajes.
+- **Presentación**: deck para el cliente sin lo interno y anexo interno aparte.
+- **Se sacó**: Comunidad, el modal automático de feedback, el paso Email e influencers (email pasó a Objetivos), datos de la cuenta de 90 días en Inversión, ticket y margen duplicados, la vista previa del calendario sin plan, los ajustes repetidos en el plan, el estado por proyecto, los botones Clientes y Reportes, la comparación de % de piezas contra % de inversión y los "me gusta".
+- **Accesibilidad y UI**: modo claro fijo, h1 por pantalla, etiquetas en campos de tablas, diálogos con Esc y foco, contraste en etiquetas de producción, agenda por defecto en celular.
+- Tests: 7 pasos y 5 vistas, presentaciones, y metodología por tipo (mix contra meta, volumen, días y feriados).
+
 ## v1.1 · 21/12/2026 · Ciclo mensual y resultados
 - Módulo nuevo "Mes a mes": la estrategia sigue siendo trimestral y cada mes se arma, se cierra y alimenta al siguiente.
 - Cierre del mes: qué pasó en la cuenta (cambios y novedades), feedback del cliente, métricas de cada publicación traídas de Ops (o subidas en CSV o Excel), cruce automático de cada publicación con su pieza del plan, rendimiento por pilar, formato y día (100 = promedio de la cuenta), aprendizajes sugeridos y conclusiones del equipo.

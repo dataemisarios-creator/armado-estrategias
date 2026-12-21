@@ -9,32 +9,42 @@ Herramienta interna para armar las **estrategias trimestrales** de los clientes.
 
 ## Cómo funciona
 
-14 pasos agrupados en 5 etapas, más el calendario que se genera desde la estrategia. Cada paso tiene responsable y se marca como "lista".
+Cuatro áreas, como en Ops: **Estrategia** (trimestral), **Contenido**, **Pauta** y **Resultados** (mensuales). La estrategia se aprueba y queda congelada; lo mensual se arma encima sin cambiarla.
 
-| Etapa | Paso | Responsable | Qué se carga |
-|---|---|---|---|
-| Cliente | Datos base | PM | Cliente, trimestre, moneda, tipo de marca, equipo, carpeta de Drive |
-| | Trimestre anterior | PM + Paid | Resultados reales, qué funcionó y qué no (obligatorio) |
-| | Research | PM | Se adjunta el research armado y la IA completa los campos. Qué funciona en la categoría y reglas de la cuenta (prohibiciones, qué es convertir, cómo se escriben los productos) |
-| Plan | Objetivos | PM | Objetivo de negocio y foco y meta por mes |
-| | Productos y fechas | PM | Excel de productos del cliente o carga a mano; efemérides y eventos con tipo, prioridad y pieza; fechas que no tomamos; cobertura de eventos E1/E2 |
-| | Lanzamientos | PM + Social | Tipo (N1 modelo nuevo, N2 nueva versión, cápsula) y día 0: arma la secuencia Sombra → Revelación → Ruta → Respaldo con fechas |
-| Contenido | Plan de contenido | Social | Redes, piezas por formato (incluye carrusel dinámico, coautorías e historias en secuencias), pilares con sus ángulos, pregunta, etapa de funnel y métrica, reparto en cantidades, mix del funnel contra meta, tipo de producción y jornadas de rodaje |
-| | Diversidad creativa | Social + Paid | Creadores por nivel (directa, periférica, medios, embajador, UGC), criterios y reglas del brief, narrativas creativas y matriz |
-| Pauta | Inversión | Paid | Objetivos de campaña, evento de optimización, margen, inversión y estimación por mes |
-| | Creativos para pauta | Paid + Diseño | Volumen, tipo, formato y origen de los creativos exclusivos de pauta |
-| | Protocolo | Paid | Semáforo cortar / observar / graduar por KPI, aprendizaje mínimo, encendido y apagado por evento |
-| Cierre | Email e influencers | PM | Email marketing, influencers, conexión contenido–pauta |
-| | Pendientes | PM | Pendientes del cliente con responsable y fecha (obligatorio) |
-| | Borrador y presentación | PM | Redactar con IA, crear en Google Slides, traer comentarios del cliente |
+### Estrategia: 7 pasos
 
-**Plan de contenido (módulo):** convierte el reparto de la estrategia en piezas concretas (lanzamientos, fechas, series fijas y el resto por pilar), con pilar, ángulo, formato, producción y destino. La IA propone ideas; el equipo edita, comenta (comentarios públicos en la colección `comentarios`) y la PM aprueba. "Aplicar comentarios con IA" propone cambios campo por campo y la persona elige cuáles usar. "Actualizar desde la estrategia" regenera solo lo que no se trabajó.
+El estado de cada paso se calcula solo (completo, en curso o sin empezar). No hay que marcarlos a mano.
 
-**Pauta (módulo):** paid elige qué piezas del calendario o del plan van a pauta y suma los creativos pedidos en Creativos para pauta, con campaña (TST, ESC, PRM), ubicación, narrativa y botón.
+| Paso | Responsable | Qué se carga |
+|---|---|---|
+| 1. Punto de partida | PM + Paid | Datos base (cliente, tipo de marca, equipo, redes, Drive), trimestre anterior (los números se traen de Ops; se escribe la lectura) y research (se adjunta y la IA completa) |
+| 2. Objetivos y números | PM | Objetivo de negocio, foco y meta por mes, email (opcional), objetivos de redes por mes, números del negocio (ticket y margen se cargan solo acá) |
+| 3. Qué empujamos | PM + Social | Productos o servicios (Excel o a mano), fechas comerciales y lanzamientos con su secuencia Sombra → Revelación → Ruta → Respaldo |
+| 4. Lineamientos de contenido | Social | Plan base del tipo de marca, redes, días de publicación, semana tipo, series, pilares y ángulos, mix del funnel. Cantidades, reparto y producción quedan plegados en "Ajuste fino" |
+| 5. Diversidad creativa | Social + Paid | Creadores por nivel, criterios, brief y narrativas (una sola biblioteca con los ángulos de los pilares). Matriz opcional |
+| 6. Pauta del trimestre | Paid | Inversión y estimación por mes, estructura de campañas, creativos para pauta y protocolo |
+| 7. Pendientes y presentación | PM | Pendientes, borrador con IA, presentación para el cliente (Google Slides o PPTX) y anexo interno aparte, y aprobación de la estrategia |
 
-**Calendario (módulo):** se arma solo con las piezas aprobadas del plan (sin plan, muestra una vista previa) con el reparto por pilar y formato, los ángulos, los tipos de producción, los lanzamientos y las fechas. Se descarga en CSV y sale en la presentación. Es el primer módulo pensado para Ops.
+### Contenido (mensual)
 
-Cada paso tiene un bloque de **aclaraciones de la PM**. La IA lo toma como prioridad al redactar. Si la PM marca "mostrar al cliente", sale en la presentación.
+Selector de mes con estado (Por armar, Armado, Cerrado) y tres vistas:
+- **Piezas**: cada mes se arma cuando está por empezar, con el volumen de la estrategia y los ajustes que propuso el cierre del mes anterior. Social ajusta, el equipo comenta (con @menciones) y la PM aprueba; el resto pide aprobación. La bandeja "Para revisar" junta pedidos de aprobación, menciones y cambios pedidos.
+- **Calendario**: se arma solo con las piezas aprobadas, con la metodología Emisarios (semana tipo, sin pilar ni venta seguidos, evita feriados). Se arrastran piezas a otro día. Descarga .ics y CSV.
+- **Producción**: cola de producción por semana, con tipo de producción y si ya tiene pieza final. Descarga CSV para importar en Trello.
+
+### Pauta (mensual)
+
+Plan de pauta del mes: piezas aprobadas que van a pauta y creativos exclusivos (con su propio estado, fuera del plan orgánico), campaña, ubicación, narrativa, botón, presupuesto estimado por anuncio y nombre de anuncio generado. Descarga CSV para Meta y encendido y apagado de promos.
+
+### Resultados (mensual)
+
+Cierre del mes: novedades, feedback del cliente, métricas de cada publicación traídas de Ops (o CSV), cruce con las piezas del plan (por link cuando existe), rendimiento por pilar, formato y día, aprendizajes y ajustes propuestos para el mes siguiente. Escaneo del perfil: últimos 90 días por formato, día y horario.
+
+### Guardado entre partners
+
+Cada sección de la estrategia y cada pieza se guardan como documentos separados (`estrategias/{id}/s/{sección}` y `estrategias/{id}/piezas/{pieza}`), con quién y cuándo. Los cambios de otros partners llegan en vivo; si dos personas cambian la misma sección, queda la versión de quien guardó último y se avisa. El ID de la estrategia es fijo (no depende del nombre del cliente). Al abrir, se lee siempre la base; la copia del navegador solo se ofrece si quedaron cambios sin subir.
+
+Cada paso tiene un bloque plegado de **aclaraciones de la PM**. La IA lo toma como prioridad al redactar. Si la PM marca "mostrar al cliente", sale en la presentación.
 
 ### Tipos de marca
 

@@ -42,10 +42,16 @@ Volumen por mes en nivel **Estándar**. Base = ×0,6 y Intensivo = ×1,5, redond
 
 ### Pilares y peso
 
-- **E-commerce**: Producto/servicio 30 · Conversión/venta 25 · Prueba social 20 · Educativo 15 · Institucional 10.
-- **Servicios/B2B**: Educativo 30 · Casos y resultados 25 · Producto/servicio 20 · Institucional 15 · Conversión 10.
-- **Local físico**: El local y la experiencia 25 · Producto/servicio 25 · Conversión 20 · Comunidad/entretenimiento 15 · Prueba social 15.
-- **Marca personal**: Autoridad/opinión 30 · Educativo 25 · Vida y proceso 20 · Comunidad/entretenimiento 15 · Conversión 10.
+- **E-commerce**: Producto/servicio 30 · Prueba social 20 · Conversión/venta 15 · Institucional 15 · Educativo 10 · Comunidad/entretenimiento 10.
+- **Servicios/B2B**: Educativo 20 · Casos y resultados 20 · Producto/servicio 20 · Institucional 20 · Conversión 10 · Comunidad/entretenimiento 10.
+- **Local físico**: El local y la experiencia 30 · Conversión 20 · Institucional 15 · Comunidad/entretenimiento 15 · Producto/servicio 10 · Prueba social 10.
+- **Marca personal**: Autoridad/opinión 35 · Educativo 30 · Vida y proceso 20 · Conversión 10 · Comunidad/entretenimiento 5.
+
+Los pesos están calibrados para que el mix del funnel cierre con la meta de cada tipo: cada pilar suma, en partes iguales, a las etapas que empuja (por ejemplo, Prueba social reparte entre Consideración y Conversión). Todo pilar con peso de 10 o más tiene al menos una pieza de feed por mes.
+
+Los ángulos también cambian según el tipo. Un estudio de servicios no recibe "Ofertas y promos" sino "Agendá una consulta" o "Diagnóstico sin cargo", y el ángulo "Lanzamientos" solo aparece si hay lanzamientos cargados.
+
+Series fijas de cada plan base: e-commerce, "Producto destacado" (carrusel dinámico quincenal); servicios, "Caso del mes" (carrusel mensual); local, "Agenda del finde" (ráfaga de historias semanal); marca personal, "Pregunta de la semana" (reel semanal). Una serie descuenta del volumen del mes: si pide más piezas de las que hay, se avisa y no se pasa.
 
 ### Qué formato le va a cada pilar
 
@@ -79,14 +85,14 @@ Solo cuentan los días en que se publica. La PM puede cambiar el rol de cada dí
 
 Se aplican en este orden:
 
-1. **Lo fijo va primero.** Lanzamientos (con su secuencia sombra → revelación → sostén), fechas comerciales, series recurrentes y los días que la PM fijó a mano no se mueven.
+1. **Lo fijo va primero.** Lanzamientos (con su secuencia sombra → revelación → ruta → respaldo), fechas comerciales, series recurrentes y los días que la PM fijó a mano no se mueven.
 2. **Cada pieza va al día cuyo rol coincide con la etapa de su pilar** (semana tipo).
 3. **Nunca dos piezas seguidas del mismo pilar.** Nunca dos piezas de venta seguidas: entre una y otra va algo de valor (producto, prueba social, educativo). Si se puede, tampoco dos del mismo formato.
 4. **Semanas parejas.** Ninguna semana carga más piezas de las que le tocan por sus días de publicación. Máximo de piezas por día = total del mes ÷ días de publicación, redondeado para arriba.
 5. **Semana de cobro** (e-commerce y local): la venta se concentra entre el día 1 y el 10 y de jueves a viernes.
 6. **Historias.** Las ráfagas acompañan a las piezas de venta y a los lanzamientos, el mismo día. Las convencionales se reparten en todo el mes. En local y marca personal, historias todos los días.
 7. **Fechas de prioridad alta** siempre tienen una pieza a un día o menos de distancia.
-8. **Feriados.** Se revisan uno por uno: publicar o no depende del rubro.
+8. **Feriados.** El calendario evita ubicar piezas en feriados; si una pieza fija cae en uno, se revisa: publicar o no depende del rubro.
 9. **Capacidad.** Si una semana pide más piezas de las que el equipo produce, se avisa antes de aprobar.
 
 Cada pieza ubicada lleva su motivo (ej. "Jueves: día de conversión en la semana tipo · semana de cobro"), así la PM y el cliente entienden por qué está ahí.
@@ -125,6 +131,16 @@ Estas reglas salen de lo que mejor funciona en las cuentas y en la industria:
 - **Plan de contenido**: una ficha por pieza con pilar, ángulo, formato, producción, idea, cómo se hace, red, estado y aprobador.
 - **Calendario**: vista mes y agenda; descarga .ics para Google Calendar y CSV.
 - **Para el cliente**: se presenta en Google Slides con la marca Emisarios (aplicar la skill emisarios-brand) para que el cliente comente.
+
+## 9. Ciclo mensual
+
+La estrategia se aprueba una vez por trimestre y queda congelada. El contenido se arma mes a mes, encima de ella:
+
+1. **Armar el mes (Contenido)**: cuando el mes está por empezar, Social lo arma con el volumen de la estrategia y los ajustes que propuso el cierre del mes anterior. Los ajustes se aplican solo a ese mes.
+2. **Aprobar (PM)**: la PM aprueba las piezas; el resto del equipo pide aprobación. Lo aprobado baja al calendario y a la cola de producción.
+3. **Pauta (Paid)**: elige qué piezas aprobadas van a pauta y suma los creativos exclusivos, que tienen su propio estado y no entran al plan orgánico.
+4. **Cerrar el mes (Resultados)**: novedades, feedback del cliente y métricas de cada publicación. Con al menos 3 publicaciones por grupo, el cierre propone mover piezas hacia el pilar y el formato que mejor rindieron, y pasar lo que no salió.
+5. **Trimestre siguiente**: se duplica la estrategia y trae los aprendizajes de los cierres como punto de partida.
 
 ## Fuentes que se tomaron y adaptaron
 
