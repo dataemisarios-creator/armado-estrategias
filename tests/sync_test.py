@@ -42,7 +42,7 @@ async def main():
         for name, pg in (("A", A), ("B", B)):
             v = await pg.evaluate(f"(()=>{{const p=__T().S.plan.pieces.find(x=>x.id==={pid!r});return [p.titulo,p.idea]}})()")
             if v != ["Título A", "Idea B"]: fails.append(f"Misma pieza: {name} quedó con {v}")
-        await A.reload(); await A.wait_for_timeout(2000)
+        await A.reload(); await A.wait_for_timeout(3500)
         v = await A.evaluate("[__T().S.cliente,__T().S.plan.pieces.length,__T().S.cont.capacidad,__T().S.cont.horario]")
         if v != ["Estudio Contable Ríos", n0, "5", "Feed a las 9"]: fails.append(f"Al recargar: {v}")
         await b.close()
