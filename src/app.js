@@ -1148,11 +1148,11 @@ async function save(manual){if(!db){$("#saveSt").textContent="Sin conexión: gua
  if(!S.cliente){if(manual)toast("Poné el nombre del cliente para guardar.");return}
  if(S.ejemplo){if(!manual)return;S.ejemplo=false;S.id=rid();saved={};savedP={};renderSec("base")}
  if(saving){clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(manual),800);return}saving=true;
- const id=docId(),base="estrategias/"+id;$("#saveSt").textContent="Guardando…";
+ const id=docId(),base="estrategias/"+id;$("#saveSt").textContent="Guardando…";try{localStorage.setItem("em-last",id)}catch(e){}
  try{await myId().catch(()=>{});const por=meName||"",ts=Date.now();
-  for(const k of pendKeys()){const v=JSON.parse(J(S[k]));await db.doc(`${base}/s/${k}`).set({v,por,ts});saved[k]=J(v)}
+  for(const k of pendKeys()){const ref=db.doc(`${base}/s/${k}`);try{const cu=await ref.get();if(cu.exists){const rv=(cu.data()||{}).v;if(saved[k]!==undefined&&J(rv)!==saved[k]){S[k]=merge3(JSON.parse(saved[k]),S[k],rv,k,[])}}}catch(e){}const v=JSON.parse(J(S[k]));await ref.set({v,por,ts});saved[k]=J(v)}
   const pm=J(planMeta());if(S.plan&&pm!==saved.__plan){await db.doc(`${base}/s/__plan`).set({v:planMeta(),por,ts});saved.__plan=pm}
-  const {up,del}=pendPieces();for(const p of up){const v=JSON.parse(J(p));await db.doc(`${base}/piezas/${dk(p.id)}`).set({v,por,ts});savedP[p.id]=J(v)}
+  const {up,del}=pendPieces();for(let p of up){const ref=db.doc(`${base}/piezas/${dk(p.id)}`);try{const cu=await ref.get();if(cu.exists){const rv=(cu.data()||{}).v;if(rv&&savedP[p.id]!==undefined&&J(rv)!==savedP[p.id]){const m=merge3(JSON.parse(savedP[p.id]),p,rv,"pieza",[]);const L=S.plan.pieces,ix=L.findIndex(x=>x.id===p.id);if(ix>=0)L[ix]=m;p=m}}}catch(e){}const v=JSON.parse(J(p));await ref.set({v,por,ts});savedP[p.id]=J(v)}
   for(const pid of del){await db.doc(`${base}/piezas/${dk(pid)}`).delete();delete savedP[pid]}
   const meta={fmt:2,id,cliente:S.cliente,trimestre:S.trimestre,anio:S.anio,tipo:S.tipo,por,ts};const mj=J({...meta,ts:0,por:""});if(mj!==savedMeta||up.length||del.length){await db.doc(base).set(meta);savedMeta=mj}
   S.actualizado=new Date(ts).toLocaleString("es-AR");syncId=id;try{localStorage.setItem("em-last",id);if(!pendKeys().length&&!pendPieces().up.length)localStorage.removeItem("em-backup")}catch(e){}if(!syncUnsub.length)subscribe(id);
