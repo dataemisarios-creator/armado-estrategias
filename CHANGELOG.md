@@ -5,6 +5,17 @@
 
 
 
+
+## v1.3 · 21/12/2026 · Menos redundancia, IA generativa y Diseño
+- **Formato nuevo: IA generativa** (imagen o video hecho con IA a partir de fotos reales). Cuenta como feed, entra en los planes base (e-commerce 2, servicios 1, local 1 por mes), lo hace Diseño y la IA de ideas sabe cómo proponerlo.
+- **"Quién la hace" reemplaza a "Producción"**: Social, Diseño, Audiovisual, Cliente y Creador. Sale solo del formato (estáticos, carruseles e IA los hace Diseño; reels, Social; coautorías, el creador) y las jornadas de rodaje pasan piezas a Audiovisual. Se sacó la tabla de producción por mes, que repetía el reparto. Equipo con Diseño y Audiovisual; la vista Producción filtra por quién la hace, muestra a la persona y la suma al CSV de Trello.
+- **Piezas más simples**: una línea de resumen en lugar de 5 tarjetas, tarjetas que se abren con un clic y muestran solo formato, fecha, quién la hace, pilar, ángulo e idea; agrupadas por quién la hace. La ficha tiene arriba formato, quién la hace, pilar y ángulo, y pliega mes, día fijo, plataformas, campaña y destino. Estado con acciones claras (aprobar, pedir cambios, descartar). Un solo chequeo del mes (piezas y calendario).
+- **Estrategia en 6 pasos**: Creadores y diversidad pasó a Lineamientos de contenido.
+- **Se sacó lo repetido**: el bloque Redes de Lineamientos (las plataformas y cómo se adapta el contenido quedan en Datos base); "Lo que no decimos" (pasa a Reglas de la cuenta); "Qué cuenta en este trimestre" de cada pilar; las metas del funnel duplicadas (se editan en la tabla del mix); las barras de pilares y la semana tipo repetidas en el plan base; las narrativas creativas por mes (los ángulos salen de los pilares y de los creativos de pauta); el volumen semanal de creativos; "Qué reutilizamos del orgánico" (se decide cada mes en Pauta); una sola caja de aclaraciones por paso.
+- Personalidad y tono pasaron a Marca y posicionamiento. Las reglas fijas de pauta y los tipos de lanzamiento quedan plegados.
+- Pilares: la pregunta y cómo se mide quedan plegados en una línea.
+- Reparto del plan base por necesidad de cada pilar, para que los formatos con una sola pieza no se acumulen en el mismo pilar.
+
 ## v1.2.1 · 21/12/2026 · Correcciones de la verificación
 - Crítico: las piezas con "/" en el pilar se perdían al guardar. Ahora cada pieza se guarda con una clave segura y su ID real adentro.
 - La copia del navegador ya no se pisa al abrir el ejemplo, y "Recuperar mis cambios" suma solo lo que cambiaste vos, sin borrar lo de otros partners.

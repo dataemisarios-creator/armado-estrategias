@@ -19,8 +19,8 @@ No se arma un calendario sin esto. Si falta algo, preguntalo o marcalo como supu
 
 - **Pilar**: la pregunta del público que respondemos. Cada pilar empuja una etapa del funnel (Atracción, Consideración, Conversión, Comunidad) y tiene una métrica propia.
 - **Ángulo**: la forma de contar el pilar (ej. pilar Educativo → ángulo "Mitos y verdades").
-- **Formato**: Reel, Carrusel, Carrusel dinámico, Estático, Coautoría, Historia (convencional o ráfaga de 3 o más placas).
-- **Producción**: Formato corto, Producción audiovisual, IA, Material del cliente, UGC.
+- **Formato**: Reel, Carrusel, Carrusel dinámico, Estático, IA generativa (imagen o video hecho con IA a partir de fotos reales), Coautoría, Historia (convencional o ráfaga de 3 o más placas).
+- **Quién la hace**: Social (formato corto), Diseño (estáticos, carruseles, placas y piezas con IA), Audiovisual (jornadas de rodaje), Cliente (material de la marca, adaptado) y Creador (UGC y coautorías). Sale del formato y se puede cambiar pieza por pieza.
 - **Semana tipo**: el rol (etapa del funnel) que cumple cada día de la semana.
 
 ## 3. Plan base por tipo de marca
@@ -32,7 +32,8 @@ Volumen por mes en nivel **Estándar**. Base = ×0,6 y Intensivo = ×1,5, redond
 | Reels | 6 | 4 | 6 | 8 |
 | Carruseles | 3 | 4 | 2 | 4 |
 | Carruseles dinámicos | 2 | 1 | 1 | 0 |
-| Estáticos | 3 | 2 | 3 | 1 |
+| Estáticos | 1 | 1 | 2 | 1 |
+| IA generativa | 2 | 1 | 1 | 0 |
 | Coautorías | 2 | 1 | 2 | 2 |
 | **Feed por mes** | **16** | **12** | **14** | **15** |
 | Historias | 40 | 20 | 45 | 50 |

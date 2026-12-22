@@ -11,26 +11,25 @@ Herramienta interna para armar las **estrategias trimestrales** de los clientes.
 
 Cuatro áreas, como en Ops: **Estrategia** (trimestral), **Contenido**, **Pauta** y **Resultados** (mensuales). La estrategia se aprueba y queda congelada; lo mensual se arma encima sin cambiarla.
 
-### Estrategia: 7 pasos
+### Estrategia: 6 pasos
 
 El estado de cada paso se calcula solo (completo, en curso o sin empezar). No hay que marcarlos a mano.
 
 | Paso | Responsable | Qué se carga |
 |---|---|---|
-| 1. Punto de partida | PM + Paid | Datos base (cliente, tipo de marca, equipo, redes, Drive), trimestre anterior (los números se traen de Ops; se escribe la lectura) y research (se adjunta y la IA completa) |
+| 1. Punto de partida | PM + Paid | Datos base (cliente, tipo de marca, equipo con Diseño y Audiovisual, redes y cómo se adapta el contenido, Drive), trimestre anterior (los números se traen de Ops; se escribe la lectura) y research (se adjunta y la IA completa) |
 | 2. Objetivos y números | PM | Objetivo de negocio, foco y meta por mes, email (opcional), objetivos de redes por mes, números del negocio (ticket y margen se cargan solo acá) |
 | 3. Qué empujamos | PM + Social | Productos o servicios (Excel o a mano), fechas comerciales y lanzamientos con su secuencia Sombra → Revelación → Ruta → Respaldo |
-| 4. Lineamientos de contenido | Social | Plan base del tipo de marca, redes, días de publicación, semana tipo, series, pilares y ángulos, mix del funnel. Cantidades, reparto y producción quedan plegados en "Ajuste fino" |
-| 5. Diversidad creativa | Social + Paid | Creadores por nivel, criterios, brief y narrativas (una sola biblioteca con los ángulos de los pilares). Matriz opcional |
-| 6. Pauta del trimestre | Paid | Inversión y estimación por mes, estructura de campañas, creativos para pauta y protocolo |
-| 7. Pendientes y presentación | PM | Pendientes, borrador con IA, presentación para el cliente (Google Slides o PPTX) y anexo interno aparte, y aprobación de la estrategia |
+| 4. Lineamientos de contenido | Social | Plan base del tipo de marca, días de publicación, semana tipo, series, pilares y ángulos, mix del funnel, y creadores por nivel (matriz opcional). Cantidades, reparto y quién hace cada pieza quedan plegados en "Ajuste fino" |
+| 5. Pauta del trimestre | Paid | Inversión y estimación por mes, estructura de campañas, creativos para pauta y protocolo |
+| 6. Pendientes y presentación | PM | Pendientes, borrador con IA, presentación para el cliente (Google Slides o PPTX) y anexo interno aparte, y aprobación de la estrategia |
 
 ### Contenido (mensual)
 
 Selector de mes con estado (Por armar, Armado, Cerrado) y tres vistas:
 - **Piezas**: cada mes se arma cuando está por empezar, con el volumen de la estrategia y los ajustes que propuso el cierre del mes anterior. Social ajusta, el equipo comenta (con @menciones) y la PM aprueba; el resto pide aprobación. La bandeja "Para revisar" junta pedidos de aprobación, menciones y cambios pedidos.
 - **Calendario**: se arma solo con las piezas aprobadas, con la metodología Emisarios (semana tipo, sin pilar ni venta seguidos, evita feriados). Se arrastran piezas a otro día. Descarga .ics y CSV.
-- **Producción**: cola de producción por semana, con tipo de producción y si ya tiene pieza final. Descarga CSV para importar en Trello.
+- **Producción**: cola de producción por semana, filtrable por quién la hace (Social, Diseño, Audiovisual, Cliente, Creador) con la persona del equipo y si ya tiene pieza final. Descarga CSV para importar en Trello.
 
 ### Pauta (mensual)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pruebas de dist/index.html con Chromium (Playwright).
 
-1. Recorre los 7 pasos de la estrategia y las vistas de Contenido, Pauta y Resultados.
+1. Recorre los 6 pasos de la estrategia y las vistas de Contenido, Pauta y Resultados.
 2. Importa un Excel de productos y arma las dos presentaciones (cliente y anexo interno).
 3. Verifica la metodología para cada tipo de marca:
    - el mix del funnel del plan base queda a ±8 puntos de su meta;
@@ -16,7 +16,7 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist" / "index.html"
-STEPS = ["partida", "objetivos", "empujamos", "lineamientos", "diversidad", "pautaq", "cierre"]
+STEPS = ["partida", "objetivos", "empujamos", "lineamientos", "pautaq", "cierre"]
 MODS = ["plan", "cal", "prodq", "ads", "mes"]
 HOOK = "window.__T=()=>({S,calGen,funMix,volMes,feriados,PLANES,setMes,armarMes,checks,go});"
 
@@ -90,7 +90,7 @@ async def main():
             await pg.click(f"[data-tipo={tipo}]"); await pg.wait_for_timeout(300)
             r = await pg.evaluate("""(()=>{const T=__T(),S=T.S,mix=T.funMix(0),meta=PLANES_META=T.PLANES[S.tipo].fun;
               T.setMes(0);T.armarMes(0);const ps=S.plan.pieces.filter(p=>p.j===0);ps.forEach(p=>p.estado='aprobada');
-              const v=T.volMes(0),feedVol=['Reel','Carrusel','Carrusel dinámico','Estático','Coautoría'].reduce((a,f)=>a+v[f],0);
+              const v=T.volMes(0),feedVol=['Reel','Carrusel','Carrusel dinámico','Estático','IA generativa','Coautoría'].reduce((a,f)=>a+v[f],0);
               const feedP=ps.filter(p=>p.formato!=='Historia').length;
               const C=T.calGen(0),fer=new Set(T.feriados(C.y).map(f=>f[0]));
               const bad=C.items.filter(i=>i.formato!=='Historia'&&!['Lanzamiento','Fecha','Serie'].includes(i.origen)&&!i.movida&&(!S.cont.dias.includes(new Date(C.y,C.m,i.dia).getDay())||fer.has(i.fecha))).map(i=>i.fecha);
@@ -108,7 +108,7 @@ async def main():
         print("Fallas:", *fails, sep="\n  ")
     if errors or fails:
         sys.exit(1)
-    print(f"OK · 7 pasos y 5 vistas, Excel importado, PPTX cliente {size_c // 1024} KB y anexo {size_i // 1024} KB, metodología verificada en 4 tipos")
+    print(f"OK · 6 pasos y 5 vistas, Excel importado, PPTX cliente {size_c // 1024} KB y anexo {size_i // 1024} KB, metodología verificada en 4 tipos")
 
 
 asyncio.run(main())
