@@ -34,6 +34,7 @@ async def main():
         if nb != n0: fails.append(f"El segundo partner ve {nb} piezas de {n0}")
         for pg in (A, B): await pg.evaluate("__T().go('lineamientos')")
         await A.wait_for_timeout(300)
+        for pg in (A, B): await pg.evaluate("document.querySelectorAll('[data-k=\"cont.capacidad\"]').forEach(x=>{const d=x.closest('details');if(d)d.open=true})")
         await A.fill('[data-k="cont.capacidad"]', "5"); await B.fill('[data-k="cont.horario"]', "Feed a las 9")
         for pg in (A, B): await pg.evaluate("document.activeElement.blur()")
         await A.wait_for_timeout(5000)

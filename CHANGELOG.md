@@ -6,6 +6,16 @@
 
 
 
+## v1.4 · Comentarios de Gonza y Nacho (25/12)
+
+- **Planes de contenido por proyecto.** "Lanzamientos" pasa a "Proyectos y lanzamientos": tipos nuevos Campaña, Serie y Evento, además de N1, N2 y cápsula. Cada proyecto tiene estado (en desarrollo, terminado, archivado), su curva de piezas por etapa con qué significa cada etapa, y los botones "Sumar al plan del mes" y "Ver sus piezas". En Piezas, el agrupado por defecto es por proyecto, cada grupo cambia de estado ahí mismo, los archivados se ocultan y hay "+ Proyecto nuevo".
+- **Chequear la instancia anterior.** En Punto de partida se elige la estrategia del trimestre anterior del mismo cliente y se compara: objetivo, foco, inversión, volumen, pilares, proyectos, meses cerrados y aprendizajes de cada cierre, que se pueden traer a la lectura. En Contenido, cada mes avisa si el anterior no está cerrado o dejó piezas sin aprobar. "Duplicar al siguiente trimestre" guarda de dónde sale.
+- Punto de partida lo edita solo la PM. Feedback opcional y no invasivo al pasar de paso.
+- Objetivos: sin columna Etapa ni email marketing. Números del negocio: solo ticket, margen e inversión publicitaria por mes (sin fee ni costos variables).
+- Pauta: varios eventos de optimización (el primero es el principal); el costo objetivo y la columna de resultados cambian con el evento; las ventas se estiman desde la inversión; sin "Detalle del objetivo" ni tasa carrito → compra.
+- Plan base: la PM define el volumen de feed por mes y los pilares se eligen ahí con chips (sugeridos por tipo). Días, horarios y series quedan plegados con un resumen.
+- "Narrativa" pasa a "ángulo" en toda la herramienta. Se sacan los tips con nombres de clientes.
+
 ## v1.3 · 21/12/2026 · Menos redundancia, IA generativa y Diseño
 - **Formato nuevo: IA generativa** (imagen o video hecho con IA a partir de fotos reales). Cuenta como feed, entra en los planes base (e-commerce 2, servicios 1, local 1 por mes), lo hace Diseño y la IA de ideas sabe cómo proponerlo.
 - **"Quién la hace" reemplaza a "Producción"**: Social, Diseño, Audiovisual, Cliente y Creador. Sale solo del formato (estáticos, carruseles e IA los hace Diseño; reels, Social; coautorías, el creador) y las jornadas de rodaje pasan piezas a Audiovisual. Se sacó la tabla de producción por mes, que repetía el reparto. Equipo con Diseño y Audiovisual; la vista Producción filtra por quién la hace, muestra a la persona y la suma al CSV de Trello.
