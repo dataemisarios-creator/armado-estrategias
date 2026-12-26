@@ -472,13 +472,14 @@ const AREAS={inicio:["inicio"],marca:["mapa",...MARCA_IDS],plan:["planq",...PLAN
 const areaOf=id=>Object.keys(AREAS).find(a=>AREAS[a].includes(id))||"marca";
 function setMes(j){planMes=calMes=adsMes=mesV=j}
 function subHead(id){const html=R[id]();const [hd,rest]=html.split("<!--/head-->");const lead=(hd.match(/<p class="lead">([\s\S]*?)<\/p>/)||[])[1]||"";return {lead,rest:rest||""}}
+const reqChip=sid=>{const ms=reqMiss(sid);return ms.length?`<span class="own miss">${ms.length===1?"Falta 1 dato obligatorio":`Faltan ${ms.length} datos obligatorios`}</span>`:`<span class="own ok">✓ Obligatorios completos</span>`};
 function renderStep(sid){const s=STEPS.find(x=>x[0]===sid),i=STEP_IDS.indexOf(sid),one=s[3].length===1;const first=subHead(s[3][0]);
  const G=MARCA_IDS.includes(sid)?MARCA_IDS:PLAN_IDS,gi=G.indexOf(sid),I=stepInfo(sid);
- const lead=s[4]||first.lead;const chip=I.rq.length?(I.ms.length?`<span class="own miss">${I.ms.length===1?"Falta 1 dato obligatorio":`Faltan ${I.ms.length} datos obligatorios`}</span>`:`<span class="own ok">✓ Obligatorios completos</span>`):"";
+ const lead=s[4]||first.lead;const chip=I.rq.length?`<span class="reqchip" data-step="${sid}">${reqChip(sid)}</span>`:"";
  let html=`<div class="shd"><p class="ov">${G===MARCA_IDS?`<a href="#mapa">Marca</a>`:`<a href="#planq">Plan del trimestre</a>`} · paso ${gi+1} de ${G.length}</p><h1>${esc(s[1])}.</h1>${lead?`<p class="lead">${lead}</p>`:""}<div class="meta"><span class="who">Lo completa: <b>${s[2]}</b></span>${chip}${S.aprobada?`<span class="own ok">Aprobada · versión ${S.version||1}</span>`:""}${I.rq.length?`<span class="legend"><abbr class="rq" aria-hidden="true">*</abbr> necesario para presentar</span>`:""}</div></div>`;
  const fr=S.aprobada&&sid!=="cierre";
  if(S.aprobada)html+=`<div class="frozenbar">Estrategia aprobada el ${new Date(S.aprobada.ts).toLocaleDateString("es-AR")}${S.aprobada.por?` por ${esc(S.aprobada.por)}`:""}: queda de solo lectura. <button type="button" class="sm" id="nuevaVer">Abrir una nueva versión para cambiarla</button></div>${fr?'<fieldset class="frozen" disabled>':""}`;
- const apr=()=>{if(S.aprobada)return "";const er=checks().filter(x=>x[0]==="err");return `<div class="blk paso"><h3>Aprobar la estrategia.</h3><p class="lead">Cuando el cliente la aprueba, queda congelada como versión ${S.version||1}: lo mensual se arma encima sin cambiarla. Si después hace falta cambiar algo, se abre una versión nueva.</p><button type="button" class="pri" id="aprEst"${isPM()&&!er.length?"":" disabled"}>Aprobar la estrategia</button>${!isPM()?`<p class="hint">Solo ${esc(S.equipo.pm)} aprueba la estrategia.</p>`:er.length?`<p class="hint">Para aprobar ${er.length===1?"falta 1 dato":`faltan ${er.length} datos`}: están arriba, en “Antes de presentar”.</p>`:""}</div>`};
+ const apr=()=>{if(S.aprobada)return "";const er=checks().filter(x=>x[0]==="err");return `<div class="blk paso"><h3>Aprobar la estrategia.</h3><p class="lead">Cuando el cliente la aprueba, queda congelada como versión ${S.version||1}: lo mensual se arma encima sin cambiarla. Si después hace falta cambiar algo, se abre una versión nueva.</p><button type="button" class="pri" id="aprEst"${isPM()&&!er.length?"":" disabled"}>Aprobar la estrategia</button><p class="hint" id="aprHint" aria-live="polite">${aprTxt(er)}</p></div>`};
  if(sid==="cierre"){html+=`<div class="blk ready"><h3>Antes de presentar.</h3><div id="checks"></div></div><div class="pasos">`+s[3].map((sub,k)=>wrapBlocks("<!--/head-->"+(k===0?first:subHead(sub)).rest)).join("")+(fr?"":apr())+`</div>`+noteBlk("pend")}
  else{s[3].forEach((sub,k)=>{const p=k===0?first:subHead(sub);const sx=SECS.find(x=>x[0]===sub);html+=(one?"":`<div class="subhd"><h2>${esc(sx[1])}.</h2>${k>0&&p.lead?`<p class="lead">${p.lead}</p>`:""}</div>`)+wrapBlocks("<!--/head-->"+p.rest)+(k>0&&(S.notas[sub]||{}).txt?noteBlk(sub):"")});html+=noteBlk(s[3][0])}
  if(fr)html+=`</fieldset>`;
@@ -492,9 +493,12 @@ function labelInputs(root){root.querySelectorAll("input:not([type=hidden]):not([
  lab=lab||el.placeholder||el.dataset.k||"";if(lab)el.setAttribute("aria-label",lab.slice(0,80))})}
 function renderAll(){if(!S.proto.sem){S.proto.sem=semPreset(S.tipo,S.moneda);if(S.proto.u.corte!==""&&S.proto.u.corte!=null){S.proto.sem[0].rojo=S.proto.u.corte;S.proto.sem[0].verde=S.proto.u.graduar}}
  migrate();STEP_IDS.forEach(renderSec);["inicio","mapa","planq","plan","cal","prodq","ads","mes"].forEach(renderSec);renderSide();derive()}
+const aprTxt=er=>!isPM()?`Solo ${esc(S.equipo.pm)} aprueba la estrategia.`:er.length?`Para aprobar ${er.length===1?"falta 1 dato":`faltan ${er.length} datos`}: están arriba, en “Antes de presentar”.`:"";
 function renderSide(){const area=areaOf(cur);
  document.querySelectorAll(".mods [data-mod]").forEach(b=>b.setAttribute("aria-current",b.dataset.mod===area?"page":"false"));const ms=$("#modSel");if(ms)ms.value=area;
- const err=(typeof checks==="function"?checks():[]).filter(x=>x[0]==="err").length,A=reqAll(),extra=Math.max(0,err-A.miss.length);
+ const erL=(typeof checks==="function"?checks():[]).filter(x=>x[0]==="err"),err=erL.length,A=reqAll(),extra=Math.max(0,err-A.miss.length);
+ document.querySelectorAll(".reqchip").forEach(x=>x.innerHTML=reqChip(x.dataset.step));
+ const ab=$("#aprEst");if(ab){ab.disabled=!(isPM()&&!err);const h=$("#aprHint");if(h)h.textContent=aprTxt(erL)}
  const segs=`<div class="segbar" role="img" aria-label="${A.ok} de ${A.tot} datos obligatorios">${REQ.filter(reqOn).map(r=>`<i class="${r.ok()?"on":""}"></i>`).join("")}</div>`;
  $("#ctx").innerHTML=`<b>${esc(S.cliente||"Estrategia sin nombre")}</b><span>${S.trimestre} ${esc(S.anio)} · ${TIPOS[S.tipo].l}${S.version>1?` · v${S.version}`:""}</span>${area==="marca"||area==="plan"?`${segs}<span class="ctx-st${A.miss.length||extra?" miss":" ok"}">${A.miss.length?`Faltan ${falta(A.miss.length)} para presentar`:extra?`${extra} ${extra===1?"aviso frena":"avisos frenan"} la aprobación`:"✓ Lista para presentar"}</span>`:""}`;
  document.querySelector(".app").classList.toggle("noside",area==="inicio");
