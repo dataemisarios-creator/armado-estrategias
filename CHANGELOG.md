@@ -6,6 +6,14 @@
 
 
 
+## v2.1 prueba · Jornadas, inspiraciones y estrategia del mes
+
+- Sale Inicio: la herramienta arranca en Marca.
+- **Jornadas y quién aparece** (Marca): jornadas de contenido por mes con quién las hace, generadores, qué resuelven y cuántas piezas dejan, con resumen por mes. Las jornadas de Audiovisual siguen pasando reels y carruseles a Audiovisual.
+- **Inspiraciones** (Marca): cuentas y publicaciones de Instagram por mes o para todo el trimestre, con "qué tomamos". Se leen con el conector de Instagram (Apify) y quedan las publicaciones que más rindieron.
+- **Estrategia del mes** (Mes, primera pestaña): la bajada como en las estrategias de Emisarios: contenidos e historias del mes, fuentes (jornadas, proyectos, productos, fechas, inspiraciones) y una tabla por etapa del funnel con %, formatos y temas por pilar y ángulo. Los temas se cargan a mano o los propone la IA a partir de las jornadas y las inspiraciones leídas. "Bajar a piezas y calendario" es opcional y pasa cada tema a la idea de una pieza.
+- "Hacé otra así" con el mes siguiente sin armar suma un tema a su estrategia.
+
 ## v2.0 prueba · Más simple y más visual (rama v2-dinamica)
 
 Inspirada en la referencia de Instagram y en la auditoría de UX (informe en la conversación).
