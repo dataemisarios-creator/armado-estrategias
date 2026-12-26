@@ -552,3 +552,8 @@ body:not(.isstep) .toast{bottom:24px}
 #main:focus{outline:none}
 
 @media(max-width:700px){.top svg{height:14px;max-width:none;width:auto;flex:none}.top .modsel{max-width:104px}.top #drafts{max-width:96px;flex:1}}
+.blk>label.f+.scroll,.blk>.hint+.scroll,.blk>label.f+.fl.sub{margin-top:16px}
+.blk>.scroll+.hint{margin-top:8px}
+.blk>label.f+label.f{margin-top:14px}
+@media(max-width:700px){.top #drafts{max-width:none;min-width:92px;width:auto;flex:0 1 auto;font-size:13px}}
+@media(max-width:700px){.top .modsel{max-width:96px;min-width:0}.top #drafts{min-width:84px}.top #bNew{padding:6px 10px}}
