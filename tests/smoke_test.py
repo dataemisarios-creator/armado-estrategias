@@ -16,8 +16,8 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist" / "index.html"
-STEPS = ["base","prev","research","prod","lanz","crea","obj","cont","pauta","cpauta","proto","cierre"]
-MODS = ["inicio","mapa","planq","plan","cal","prodq","ads","mes"]
+STEPS = ["base","prev","research","prod","lanz","crea","insp","obj","cont","pauta","cpauta","proto","cierre"]
+MODS = ["mapa","planq","estr","plan","cal","prodq","ads","mes"]
 HOOK = "window.__T=()=>({S,calGen,funMix,volMes,feriados,PLANES,setMes,armarMes,checks,go});"
 
 
@@ -110,7 +110,7 @@ async def main():
         print("Fallas:", *fails, sep="\n  ")
     if errors or fails:
         sys.exit(1)
-    print(f"OK · 12 temas de marca y plan, 8 vistas, Excel importado, PPTX cliente {size_c // 1024} KB y anexo {size_i // 1024} KB, metodología verificada en 4 tipos")
+    print(f"OK · 13 temas de marca y plan, 8 vistas, Excel importado, PPTX cliente {size_c // 1024} KB y anexo {size_i // 1024} KB, metodología verificada en 4 tipos")
 
 
 asyncio.run(main())
