@@ -6,6 +6,18 @@
 
 
 
+## v2.0 prueba · Más simple y más visual (rama v2-dinamica)
+
+Inspirada en la referencia de Instagram y en la auditoría de UX (informe en la conversación).
+- **5 pantallas:** Inicio, Marca, Plan, Mes y Resultados, en lugar de 4 áreas, 6 pasos y 13 subsecciones. Cada tema de la estrategia es una página corta con una línea de explicación.
+- **Inicio:** saludo, caja para guardar ideas o links (banco de ideas), accesos rápidos, números grandes, "Lo que sigue" según el estado y el rol (Diseño y Audiovisual ven su semana, con los creativos de pauta), y las próximas publicaciones.
+- **Marca:** mapa con el % de lo que sabemos en cada tema y un panel para completarlo.
+- **Plan:** objetivo y números en una tabla por mes (meta, estimado por pauta y equilibrio, con aviso si no cierra), contenido con funnel en una barra, pauta con reparto en una barra, y la barra "Lista para presentar".
+- **Mes:** calendario con panel "Este mes" y siguiente paso; la tabla repetida debajo del calendario se fue; los mixes quedan plegados; Pauta pasa a ser una pestaña del mes.
+- **Resultados:** contra la meta (seguidores, alcance, publicadas) y tablero Repetir / Seguir probando / No repetir con "Hacé otra así" y "¿Por qué no funcionó?".
+- **Reglas nuevas:** no se aprueban piezas de feed sin idea; la ficha arranca por la idea; "Proponer ideas con IA" pasa al frente; "Nueva" pide cliente y tipo de marca; la estrategia no se aprueba con datos obligatorios faltantes; funnel con tolerancia ±8.
+- Estilo con los degradados de marca, vidrio, números grandes y animaciones suaves; contraste corregido en modo oscuro.
+
 ## v1.4 · Comentarios de Gonza y Nacho (25/12)
 
 - **Planes de contenido por proyecto.** "Lanzamientos" pasa a "Proyectos y lanzamientos": tipos nuevos Campaña, Serie y Evento, además de N1, N2 y cápsula. Cada proyecto tiene estado (en desarrollo, terminado, archivado), su curva de piezas por etapa con qué significa cada etapa, y los botones "Sumar al plan del mes" y "Ver sus piezas". En Piezas, el agrupado por defecto es por proyecto, cada grupo cambia de estado ahí mismo, los archivados se ocultan y hay "+ Proyecto nuevo".

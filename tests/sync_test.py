@@ -23,7 +23,7 @@ async def main():
         A = await ctx.new_page(); A.on("pageerror", lambda e: errs.append(str(e)))
         await A.goto(url + "#partida"); await A.wait_for_timeout(1200)
         await A.click("#bNew"); await A.wait_for_timeout(200)
-        await A.fill("[data-k=cliente]", "Estudio Contable Ríos"); await A.click("[data-tipo=servicios]"); await A.wait_for_timeout(200)
+        await A.fill("#nvC", "Estudio Contable Ríos"); await A.click("[data-nvt=servicios]"); await A.click("#nvOk"); await A.wait_for_timeout(300)
         await A.evaluate("__T().go('plan')"); await A.click('[data-armar="0"]'); await A.wait_for_timeout(3500)
         n0 = await A.evaluate("__T().S.plan.pieces.length")
         await A.wait_for_function("document.getElementById('saveSt').textContent.startsWith('Guardado')", timeout=30000)

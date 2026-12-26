@@ -16,8 +16,8 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist" / "index.html"
-STEPS = ["partida", "objetivos", "empujamos", "lineamientos", "pautaq", "cierre"]
-MODS = ["plan", "cal", "prodq", "ads", "mes"]
+STEPS = ["base","prev","research","prod","lanz","crea","obj","cont","pauta","cpauta","proto","cierre"]
+MODS = ["inicio","mapa","planq","plan","cal","prodq","ads","mes"]
 HOOK = "window.__T=()=>({S,calGen,funMix,volMes,feriados,PLANES,setMes,armarMes,checks,go});"
 
 
@@ -61,7 +61,7 @@ async def main():
 
         # Excel
         await pg.evaluate("location.hash='empujamos'"); await pg.wait_for_timeout(150)
-        cnt = "document.querySelector('#s-empujamos table.rows').querySelectorAll('tbody tr').length"
+        cnt = "document.querySelector('#s-prod table.rows').querySelectorAll('tbody tr').length"
         before = await pg.evaluate(cnt)
         await pg.set_input_files("#xlFile", str(xlsx)); await pg.wait_for_timeout(800)
         await pg.click("#xlImp"); await pg.wait_for_timeout(300)
@@ -82,12 +82,14 @@ async def main():
             await pg.evaluate("location.hash='partida'"); await pg.wait_for_timeout(100)
             await pg.click("#bNew"); await pg.wait_for_timeout(300)
             if await pg.is_visible("#cfYes"): await pg.click("#cfYes"); await pg.wait_for_timeout(300)
+            await pg.fill("#nvC", f"Prueba {tipo}"); await pg.click(f"[data-nvt={tipo}]"); await pg.click("#nvOk"); await pg.wait_for_timeout(300)
+            check(await pg.evaluate("__T().S.tipo") == tipo, "Nueva no tomó el tipo elegido")
+            await pg.evaluate("__T().go('base')"); await pg.wait_for_timeout(200)
             await pg.fill("[data-k=cliente]", f"Prueba {tipo}")
             id1 = await pg.evaluate("__T().S.id")
             await pg.fill("[data-k=cliente]", f"Prueba {tipo} renombrada")
             id2 = await pg.evaluate("__T().S.id")
             check(id1 == id2, "El ID cambió al renombrar")
-            await pg.click(f"[data-tipo={tipo}]"); await pg.wait_for_timeout(300)
             r = await pg.evaluate("""(()=>{const T=__T(),S=T.S,mix=T.funMix(0),meta=PLANES_META=T.PLANES[S.tipo].fun;
               T.setMes(0);T.armarMes(0);const ps=S.plan.pieces.filter(p=>p.j===0);ps.forEach(p=>p.estado='aprobada');
               const v=T.volMes(0),feedVol=['Reel','Carrusel','Carrusel dinámico','Estático','IA generativa','Coautoría'].reduce((a,f)=>a+v[f],0);
@@ -108,7 +110,7 @@ async def main():
         print("Fallas:", *fails, sep="\n  ")
     if errors or fails:
         sys.exit(1)
-    print(f"OK · 6 pasos y 5 vistas, Excel importado, PPTX cliente {size_c // 1024} KB y anexo {size_i // 1024} KB, metodología verificada en 4 tipos")
+    print(f"OK · 12 temas de marca y plan, 8 vistas, Excel importado, PPTX cliente {size_c // 1024} KB y anexo {size_i // 1024} KB, metodología verificada en 4 tipos")
 
 
 asyncio.run(main())
