@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Armado de estrategias · v2 prueba</title>
+<title>Armado de estrategias · Emisarios</title>
 <meta name="claude:search" content="Herramienta interna para armar estrategias trimestrales de marketing. La project manager y el equipo de social y paid completan research, objetivos, pilares, ángulos, generadores de contenido y pauta con su protocolo; una IA redacta el borrador y se descarga un PPTX para compartir. Formulario por secciones con marca Emisarios, negro, blanco y violeta.">
+<meta name="theme-color" content="#161616">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&display=swap">
 <style>
 :root{color-scheme:light;--bg:light-dark(#FAFAFB,#0F0F10);--card:light-dark(#FFFFFF,#1C1C1E);--ink:light-dark(#161616,#F4F4F6);--ink2:light-dark(#4A4A53,#C4C4CC);--mut:light-dark(#6E6E79,#9A9AA5);--link:light-dark(#6B32D6,#B294FF);--vio:#9966FF;--acc:light-dark(#F3EDFF,#2A2140);--bd:light-dark(#E4E4E8,#2E2E33);--ok:light-dark(#0E7C3E,#4CC37E);--warn:light-dark(#8A5300,#F5A524);--err:light-dark(#C0272C,#F07A7E);--sh:0 1px 2px rgba(51,29,117,.06),0 4px 16px rgba(51,29,117,.06)}
@@ -422,9 +425,174 @@ table.estr td{vertical-align:top;padding:12px 8px}table.estr td small{display:bl
 .warn{color:var(--warn)}
 @media(max-width:800px){.jres,.estr-h{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* =========================================================
+   v3 · UX de Marca y Plan
+   Una sola fuente de obligatorios (REQ), formularios con ritmo,
+   resumen legible en 10 segundos y Presentación como cierre.
+   ========================================================= */
+:root{--warnbg:light-dark(#FFF4E0,#3a2e15);--okbg:light-dark(#E6F6EC,#16301f);--errbg:light-dark(#FDECEC,#3a1d1f)}
+body{background:var(--bg)}
+html{scroll-padding-top:90px}
+button,a,summary,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:root[data-theme=dark] select option{background:#1C1C1E;color:#F4F4F6}
+
+/* tipografía de la sección */
+.shd h1{text-wrap:balance}
+.shd .lead{font-size:15px;max-width:68ch}
+.shd .ov a{color:inherit;text-decoration:none}.shd .ov a:hover{text-decoration:underline}
+.shd .meta{gap:10px 14px}
+.shd .who{font-size:13px;color:var(--mut)}.shd .who b{color:var(--ink2);font-weight:600}
+.own.miss{background:var(--warnbg);color:var(--warn)}
+.own.ok{background:var(--okbg);color:var(--ok)}
+.legend{font-size:12.5px;color:var(--mut);margin-left:auto}
+.blk>h3:first-child{font-size:18px;margin:0 0 4px}
+.blk>h3:first-child+.lead{margin:0 0 14px}
+.blk .lead{font-size:14px;margin:0 0 12px}
+
+/* campos */
+label.f{gap:6px}
+.fl{display:flex;align-items:baseline;gap:0;font-size:13.5px;font-weight:600;color:var(--ink)}
+.fl.sub{margin:16px 0 6px}
+abbr.rq{text-decoration:none;color:var(--err);font-weight:700;margin-left:1px}
+label.f.req>span::after{content:none}
+em.op{margin-left:6px;font-style:normal;font-weight:400;font-size:12px;color:var(--mut)}
+label.f .hint{margin:0}
+.ferr{font-size:12.5px;font-weight:600;color:var(--err)}.ferr:empty{display:none}
+.ferr::before{content:"▲ ";font-size:10px}
+label.f.bad input,label.f.bad textarea{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+input:hover,textarea:hover,select:hover{border-color:light-dark(#C9C9D0,#4A4A53)}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--vio);outline-offset:0;border-color:var(--vio)}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:1}
+.fgroup{margin:4px 0 6px}.fgroup .chips{margin-top:8px}
+.g2+label.f,.g+label.f{margin-top:2px}
+.blk>label.f+label.f,.blk>label.f+.g,.blk>.g2+label.f{margin-top:12px}
+.cbx{width:22px;min-height:22px;height:22px;accent-color:#9966FF}
+.drop-row{display:flex;gap:6px;width:100%}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 6px}
+.reglas-l{margin:0;padding-left:20px;color:var(--ink2);display:grid;gap:4px;font-size:14px}
+
+/* lo opcional, plegado */
+details.mas{margin:12px 0 2px;border-top:1px dashed var(--bd);padding-top:10px}
+details.mas>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;font-weight:600;color:var(--link);border-radius:8px}
+details.mas>summary::-webkit-details-marker{display:none}
+details.mas>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none;margin:0 4px 0 2px}
+details.mas[open]>summary::before{transform:rotate(45deg)}
+details.mas>summary:hover{text-decoration:underline;text-underline-offset:3px}
+.mas-b{padding-top:10px}
+
+/* lateral: contexto y pasos */
+.segbar{display:flex;gap:3px;margin:12px 0 6px}.segbar i{flex:1;height:6px;border-radius:3px;background:var(--acc)}.segbar i.on{background:var(--vio)}
+.ctx-st{display:block;font-size:13px;font-weight:600}.ctx .ctx-st.miss{color:var(--warn)}.ctx .ctx-st.ok{color:var(--ok)}
+.ph a .pt{flex:1}
+.ph a.miss i{border-color:var(--warn);color:var(--warn)}
+.ph a.miss small{color:var(--warn);font-weight:600}
+.ph a[aria-current=step].miss small{color:#F5C77A}
+.ph a.ov{font-weight:500}
+.ph a:focus-visible{outline-offset:-2px}
+
+/* Marca: resumen */
+.mk-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:var(--g2);border-radius:28px;padding:28px 32px;position:relative;overflow:hidden;box-shadow:var(--shv);margin-bottom:18px}
+.mk-hero::before{content:"";position:absolute;inset:0;background:var(--glow);pointer-events:none}.mk-hero>*{position:relative}
+.mk-ring{--p:0;width:148px;height:148px;border-radius:50%;background:conic-gradient(var(--vio) calc(var(--p)*1%),rgba(153,102,255,.2) 0);display:grid;place-items:center}
+.mk-ring span{width:118px;height:118px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.mk-ring b{font-size:44px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.mk-ring small{font-size:13px;color:var(--mut);margin-top:4px}
+.mk-ht h2{font-size:clamp(22px,2.4vw,28px);margin:0 0 6px}.mk-ht p{margin:0 0 16px;color:var(--ink2);max-width:60ch}
+.mk-ha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mk-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mk-i{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;transition:border-color .15s}
+.mk-i:hover{border-color:var(--vio)}
+.mk-row{width:100%;display:grid;grid-template-columns:32px minmax(0,1fr) 120px 96px;gap:16px;align-items:center;text-align:left;border:0;border-radius:0;background:none;padding:14px 18px;min-height:64px}
+.mk-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;border:1.5px solid var(--bd);color:var(--mut)}
+.mk-i.ok .mk-n{background:var(--vio);border-color:var(--vio);color:#161616}
+.mk-i.miss .mk-n{border-color:var(--warn);color:var(--warn)}
+.mk-t{display:flex;flex-direction:column;gap:2px}.mk-t b{font-size:16px;font-weight:600}.mk-t small{font-size:13px;color:var(--mut)}
+.mk-bar{height:6px;border-radius:3px;background:var(--acc);overflow:hidden}.mk-bar i{display:block;height:100%;background:var(--vio);border-radius:3px}
+.mk-st{font-size:12.5px;font-weight:600;color:var(--mut);text-align:right;white-space:nowrap}.mk-st.ok{color:var(--ok)}.mk-st.miss{color:var(--warn)}
+.mk-f{margin:0;padding:0 18px 14px 66px;font-size:13.5px;color:var(--ink2)}
+.mk-f .lnk{font-size:13.5px;margin:0}
+@media(max-width:700px){.mk-hero{grid-template-columns:1fr;justify-items:start;padding:22px;gap:16px}.mk-ring{width:112px;height:112px}.mk-ring span{width:88px;height:88px}.mk-ring b{font-size:32px}
+ .mk-row{grid-template-columns:30px minmax(0,1fr) auto;gap:12px;padding:12px 14px}.mk-bar{display:none}.mk-f{padding:0 14px 12px 56px}}
+
+/* Plan: resumen en 10 segundos */
+.pq-h h1{font-size:clamp(26px,3.2vw,38px);max-width:30ch}
+.pq-st{display:flex;justify-content:space-between;align-items:center;gap:16px;border-radius:18px;padding:14px 18px;margin:0 0 18px;border:1px solid var(--bd);background:var(--card);border-left:5px solid var(--bd)}
+.pq-st>div:first-child{display:flex;flex-direction:column;gap:2px}.pq-st b{font-size:16px}.pq-st small{font-size:13.5px;color:var(--ink2)}
+.pq-st.ok{border-left-color:#12A150}.pq-st.ok b::before{content:"✓ ";color:var(--ok)}
+.pq-st.aviso{border-left-color:#F5A524}.pq-st.aviso b::before{content:"▲ ";color:var(--warn);font-size:13px}
+.pq-st.miss{border-left-color:#E5484D}
+.pq-sta{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pq-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:20px;overflow:hidden;margin-bottom:14px}
+.pq-nums>div{background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.pq-nums small{font-size:13px;color:var(--mut)}
+.pq-nums b{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.pq-nums em{font-style:normal;font-size:12.5px;color:var(--mut)}.pq-nums em.up{color:var(--ok);font-weight:600}.pq-nums em.dn{color:var(--err);font-weight:600}
+.pq-ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.pqm{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.pqm header{display:flex;justify-content:space-between;align-items:center;gap:8px}.pqm h3{font-size:18px;margin:0}
+.pqtag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mut);white-space:nowrap}.pqtag.si{background:var(--okbg);color:var(--ok)}.pqtag.no{background:var(--errbg);color:var(--err)}
+.pqm-f{margin:0;font-size:14px;color:var(--ink2);min-height:2.9em}
+.pqm-n{display:flex;gap:18px}.pqm-n div{display:flex;flex-direction:column}.pqm-n small{font-size:12px;color:var(--mut)}.pqm-n b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.pqm-bar{height:8px;border-radius:4px;background:var(--acc);overflow:hidden}.pqm-bar i{display:block;height:100%;background:var(--vio);border-radius:4px}
+.pqm.no .pqm-bar i{background:#E5484D}
+.pqm-u{font-size:12px;color:var(--mut)}
+.pq-line{margin:0 0 10px;font-size:15px;color:var(--ink2)}.pq-line b{color:var(--ink);font-variant-numeric:tabular-nums}.pq-line small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.pqc{border-radius:20px}.pqc:hover{box-shadow:var(--sh)}
+@media(max-width:900px){.pq-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.pq-ms{grid-template-columns:1fr}.pqm-f{min-height:0}}
+@media(max-width:600px){.pq-st{flex-direction:column;align-items:stretch}.pq-sta{justify-content:stretch}.pq-sta button{flex:1}}
+
+/* Presentación: un cierre con pasos */
+.blk.ready{border-left:5px solid var(--vio)}
+.rd-h{margin:0 0 10px;font-weight:600;font-size:15px}.rd-h.ok{color:var(--ok)}.rd-h.err{color:var(--err)}
+.chkl li .lnk{font-size:14px;margin:0;text-align:left;font-weight:500;color:var(--ink);text-decoration-color:var(--mut)}
+.pasos{counter-reset:paso}
+.pasos>.blk{position:relative;padding-left:72px}
+.pasos>.blk::before{counter-increment:paso;content:counter(paso);position:absolute;left:22px;top:18px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#161616;color:#fff;font-weight:700;font-size:14px}
+:root[data-theme=dark] .pasos>.blk::before{background:#fff;color:#161616}
+.pasos>.blk.paso::before{background:var(--vio);color:#161616}
+@media(max-width:600px){.pasos>.blk{padding-left:20px;padding-top:60px}.pasos>.blk::before{left:20px;top:18px}}
+
+/* barra de abajo y avisos */
+#bNext .nx{font-weight:500}
+@media(max-width:900px){#bNext .nx{display:none}}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#161616;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;display:none;z-index:50;max-width:min(560px,90vw);box-shadow:0 12px 32px rgba(51,29,117,.3)}
+:root[data-theme=dark] .toast{background:#F4F4F6;color:#161616}
+body:not(.isstep) .toast{bottom:24px}
+@media(max-width:700px){.foot .in{padding:8px 12px;gap:8px}.foot #bFb{display:none}.foot #bPrev,.foot #bNext{flex:1}
+ .top .in{flex-wrap:wrap;row-gap:2px}.top .st{display:block;order:9;width:100%;max-width:none;font-size:11.5px;line-height:1.3;padding:0 2px}}
+
+/* protocolo en celular: cada KPI como tarjeta */
+@media(max-width:700px){
+ table.sem thead{display:none}
+ table.sem,table.sem tbody,table.sem tr,table.sem td{display:block;width:100%}
+ table.sem tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;border:1px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:10px}
+ table.sem td{border:0;padding:4px;border-radius:8px}
+ table.sem td:first-child{grid-column:1/-1}
+ table.sem td.x{position:absolute;right:8px;top:8px;width:auto}
+ table.sem tr{position:relative}
+ table.sem td:nth-child(7){grid-column:1/-1}
+ table.sem td.r::before{content:"Cortar";display:block;font-size:11px;font-weight:600;color:var(--err)}
+ table.sem td.a::before{content:"Observar";display:block;font-size:11px;font-weight:600}
+ table.sem td.v::before{content:"Graduar";display:block;font-size:11px;font-weight:600;color:var(--ok)}
+ table.sem td:nth-child(6)::before{content:"Cuenta hoy";display:block;font-size:11px;font-weight:600;color:var(--mut)}
+ table.sem td:nth-child(2)::before{content:"Mejor si";display:block;font-size:11px;font-weight:600;color:var(--mut)}
+ table.sem td:first-child{padding-right:44px}
+ table.sem td:first-child input{min-width:0!important}
+}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#fff;color:#161616;padding:10px 14px;border-radius:8px;font-weight:600}.skip:focus{top:10px}
+#main:focus{outline:none}
+
+@media(max-width:700px){.top svg{height:14px;max-width:none;width:auto;flex:none}.top .modsel{max-width:104px}.top #drafts{max-width:96px;flex:1}}
+.blk>label.f+.scroll,.blk>.hint+.scroll,.blk>label.f+.fl.sub{margin-top:16px}
+.blk>.scroll+.hint{margin-top:8px}
+.blk>label.f+label.f{margin-top:14px}
+@media(max-width:700px){.top #drafts{max-width:none;min-width:92px;width:auto;flex:0 1 auto;font-size:13px}}
+@media(max-width:700px){.top .modsel{max-width:96px;min-width:0}.top #drafts{min-width:84px}.top #bNew{padding:6px 10px}}
+.prim{margin:0 0 12px;padding:10px 14px;background:var(--acc);border-radius:12px;font-weight:500}
+
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="top">
   <div class="in">
@@ -462,21 +630,21 @@ table.estr td{vertical-align:top;padding:12px 8px}table.estr td small{display:bl
     <span class="ops">Ops</span>
     <nav class="mods" aria-label="Áreas"><button type="button" data-mod="marca" aria-current="page">Marca</button><button type="button" data-mod="plan">Plan</button><button type="button" data-mod="contenido">Mes</button><button type="button" data-mod="mes">Resultados</button></nav><select id="modSel" class="modsel" aria-label="Área"><option value="marca">Marca</option><option value="plan">Plan</option><option value="contenido">Mes</option><option value="mes">Resultados</option></select>
     <span class="t"></span>
-    <select id="drafts" aria-label="Abrir estrategia"><option value="">Abrir estrategia…</option></select>
+    <select id="drafts" aria-label="Abrir estrategia"><option value="">Abrir…</option></select>
     <button id="bNew" type="button">Nueva</button>
     <button id="bSave" type="button">Guardar</button>
-    <span class="st" id="saveSt">Sin guardar</span>
+    <span class="st" id="saveSt" role="status" aria-live="polite">Sin guardar</span>
   </div>
 </header>
 
 <div class="app">
   <aside class="steps"><div class="ctx" id="ctx"></div><nav class="phs" id="side" aria-label="Pasos"></nav></aside>
-  <main id="main"></main>
+  <main id="main" tabindex="-1"></main>
 </div>
 <div class="foot"><div class="in"><button type="button" id="bPrev">← Anterior</button><span class="sp" id="footInfo"></span><button type="button" id="bFb" class="sm">Dejar feedback</button><button type="button" class="pri" id="bNext">Siguiente →</button></div></div>
 
 <div id="fbM" class="mback" hidden role="presentation"></div><div id="dscrim" class="dscrim"></div><aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Pieza del plan"></aside>
-<div id="toast" role="status" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#161616;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90vw"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -713,25 +881,32 @@ const fmt=(x,d=0)=>isFinite(x)?x.toLocaleString("es-AR",{maximumFractionDigits:d
 const money=x=>(S.moneda==="USD"?"USD ":"$ ")+fmt(x,S.moneda==="USD"?2:0);
 const meses=()=>MESES[S.trimestre];
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3200)}
-const fi=(l,k,o={})=>`<label class="f${o.req?" req":""}"><span>${l}</span><input data-k="${k}" type="${o.t||"text"}" value="${esc(get(S,k))}" placeholder="${esc(o.ph||"")}"${o.t==="number"?' inputmode="decimal" step="any"':""}>${o.h?`<span class="hint">${o.h}</span>`:""}</label>`;
-const ta=(l,k,o={})=>`<label class="f${o.req?" req":""}"><span>${l}</span><textarea data-k="${k}" rows="${o.r||3}" placeholder="${esc(o.ph||"")}">${esc(get(S,k))}</textarea>${o.h?`<span class="hint">${o.h}</span>`:""}</label>`;
-const se=(l,k,opts,o={})=>`<label class="f"><span>${l}</span><select data-k="${k}">${opts.map(x=>{const [v,t]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}"${String(get(S,k))===String(v)?" selected":""}>${esc(t)}</option>`}).join("")}</select></label>`;
-function rows(key,cols,newRow){const arr=get(S,key)||[];return `<div class="scroll"><table class="rows"><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}<th></th></tr></thead><tbody>${arr.map((r,i)=>`<tr>${cols.map(c=>{const k=`${key}.${i}.${c[1]}`;if(c[2]==="sel")return `<td><select data-k="${k}">${c[3].map(o=>Array.isArray(o)?`<option value="${esc(o[0])}"${r[c[1]]===o[0]?" selected":""}>${esc(o[1])}</option>`:`<option${r[c[1]]===o?" selected":""}>${esc(o)}</option>`).join("")}</select></td>`;if(c[2]==="chk")return `<td><input type="checkbox" data-k="${k}" ${r[c[1]]?"checked":""} style="width:22px;min-height:22px;accent-color:#9966FF"></td>`;if(c[2]==="ta")return `<td><textarea data-k="${k}" rows="2">${esc(r[c[1]])}</textarea></td>`;return `<td><input data-k="${k}" type="${c[2]||"text"}" value="${esc(r[c[1]])}" placeholder="${esc(c[4]||"")}"></td>`}).join("")}<td class="x"><button type="button" class="sm" data-del="${key}" data-i="${i}" aria-label="Quitar fila">×</button></td></tr>`).join("")}</tbody></table></div><button type="button" class="sm add" data-add="${key}" data-new='${esc(JSON.stringify(newRow))}'>+ Agregar</button>`}
+/* Campos: lo obligatorio sale de REQ (una sola fuente); o.opt marca lo opcional; o.h es la ayuda en una línea. */
+const fattr=(k,o)=>{const rq=isReq(k),id="f-"+k.replace(/[^\w-]/g,"_");return {rq,id,cls:`f${rq?" req":""}${o.opt?" opt":""}`,aria:`name="${esc(k)}" autocomplete="off"${rq?' aria-required="true"':""} aria-describedby="${id}-e${o.h?" "+id+"-h":""}"`}};
+const flab=(l,o,a)=>`<span class="fl">${l}${a.rq?'<abbr class="rq" title="Necesario para presentar" aria-hidden="true">*</abbr>':""}${o.opt?'<em class="op">opcional</em>':""}</span>`;
+const fmsg=(o,a)=>`${o.h?`<span class="hint" id="${a.id}-h">${o.h}</span>`:""}<span class="ferr" id="${a.id}-e" aria-live="polite"></span>`;
+const fi=(l,k,o={})=>{const a=fattr(k,o);return `<label class="${a.cls}">${flab(l,o,a)}<input data-k="${k}" ${a.aria} type="${o.t||"text"}" value="${esc(get(S,k))}" placeholder="${esc(o.ph||"")}"${o.t==="number"?' inputmode="decimal" step="any"':""}${o.t==="url"?' inputmode="url" spellcheck="false"':""}>${fmsg(o,a)}</label>`};
+const ta=(l,k,o={})=>{const a=fattr(k,o);return `<label class="${a.cls}">${flab(l,o,a)}<textarea data-k="${k}" ${a.aria} rows="${o.r||3}" placeholder="${esc(o.ph||"")}">${esc(get(S,k))}</textarea>${fmsg(o,a)}</label>`};
+const se=(l,k,opts,o={})=>`<label class="f${o.opt?" opt":""}"><span class="fl">${l}${o.opt?'<em class="op">opcional</em>':""}</span><select data-k="${k}" name="${esc(k)}">${opts.map(x=>{const [v,t]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}"${String(get(S,k))===String(v)?" selected":""}>${esc(t)}</option>`}).join("")}</select>${o.h?`<span class="hint">${o.h}</span>`:""}</label>`;
+/* Bloque plegado para lo opcional: queda a mano sin competir con lo obligatorio. */
+const MAS_OPEN={};document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.mas)MAS_OPEN[d.dataset.mas]=d.open},true);
+const mas=(t,html,open,id)=>`<details class="mas"${id?` data-mas="${id}"`:""}${open||(id&&MAS_OPEN[id])?" open":""}><summary>${t}</summary><div class="mas-b">${html}</div></details>`;
+function rows(key,cols,newRow){const arr=get(S,key)||[];return `<div class="scroll"><table class="rows"><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}<th></th></tr></thead><tbody>${arr.map((r,i)=>`<tr>${cols.map(c=>{const k=`${key}.${i}.${c[1]}`;if(c[2]==="sel")return `<td><select data-k="${k}">${c[3].map(o=>Array.isArray(o)?`<option value="${esc(o[0])}"${r[c[1]]===o[0]?" selected":""}>${esc(o[1])}</option>`:`<option${r[c[1]]===o?" selected":""}>${esc(o)}</option>`).join("")}</select></td>`;if(c[2]==="chk")return `<td><input type="checkbox" class="cbx" data-k="${k}" ${r[c[1]]?"checked":""}></td>`;if(c[2]==="ta")return `<td><textarea data-k="${k}" rows="2">${esc(r[c[1]])}</textarea></td>`;return `<td><input data-k="${k}" type="${c[2]||"text"}" value="${esc(r[c[1]])}" placeholder="${esc(c[4]||"")}"></td>`}).join("")}<td class="x"><button type="button" class="sm" data-del="${key}" data-i="${i}" aria-label="Quitar fila">×</button></td></tr>`).join("")}</tbody></table></div><button type="button" class="sm add" data-add="${key}" data-new='${esc(JSON.stringify(newRow))}'>+ Agregar</button>`}
 const head=(id,t,own,lead)=>`<div class="shd">${lead?`<p class="lead">${lead}</p>`:""}</div><!--/head-->`;
 
 /* ---------- secciones ---------- */
 const R={};
-R.base=()=>`${head("base","Datos base","PM","Lo que define a la cuenta. En Ops esta información va a venir de la ficha del cliente: nombre, carpeta, project manager, alcances contratados y memoria.")}
+R.base=()=>{const nr=(S.roles||[]).filter(r=>r.rol||r.nombre).length;return `${head("base","Datos base","PM","")}
 ${S.ejemplo?`<p class="tip"><b>Datos de ejemplo.</b> Están cargados para que veas cómo funciona. Tocá “Nueva” para arrancar una estrategia real.</p>`:""}
-<h3>Cliente y período</h3><div class="g">${fi("Cliente","cliente",{req:1,ph:"Ej. Atletic Services"})}${se("Trimestre","trimestre",Object.keys(MESES).map(q=>[q,q+" · "+MESES[q].join(", ")]))}${fi("Año","anio",{t:"number"})}${se("Moneda","moneda",[["ARS","Pesos argentinos"],["USD","Dólares"]])}</div>
-${fi("Carpeta de Drive del cliente","drive",{req:1,ph:"https://drive.google.com/…",h:"Obligatoria: ahí se guarda la presentación y se leen los archivos del cliente."})}
-<h3>Tipo de marca</h3><p class="lead" style="margin:0 0 8px">Cambia los KPIs, el evento de optimización, el protocolo, cómo se cargan los productos o servicios y el plan base de contenido: pilares, volumen, días y semana tipo.</p><div class="types">${Object.entries(TIPOS).map(([k,t])=>`<button type="button" data-tipo="${k}" aria-pressed="${S.tipo===k}"><b>${t.l}</b><span>${t.d}</span></button>`).join("")}</div>
-${se("Tipo secundario (opcional)","tipo2",[["","Ninguno"],...Object.entries(TIPOS).filter(([k])=>k!==S.tipo).map(([k,t])=>[k,t.l])])}
-<h3>Plataformas contratadas</h3><p class="lead" style="margin:0 0 8px">Las redes que forman parte del alcance. Los objetivos, el plan y el calendario se separan por estas plataformas.</p>
-<div class="chips">${REDES.map(r=>`<button type="button" class="chip" data-red="${r}" aria-pressed="${(S.cont.redes||[]).includes(r)}">${r}</button>`).join("")}</div>
-${ta("Cómo se adapta el contenido a cada red (opcional)","cont.redesNota",{r:2,ph:"Ej. TikTok solo reels con tendencia; LinkedIn 2 posts institucionales por mes"})}
-<h3>Equipo de la cuenta</h3><div class="g">${fi("Project manager","equipo.pm")}${fi("Social media","equipo.social")}${fi("Paid media","equipo.paid")}${fi("Diseño","equipo.diseno")}${fi("Audiovisual","equipo.audiovisual")}</div>
-<p class="f" style="margin:8px 0 6px;font-size:13px;color:var(--ink2);font-weight:500">Otros roles de la cuenta</p>${rows("roles",[["Rol","rol","text","Ej. Planner, Filmmaker"],["Persona","nombre"]],{rol:"",nombre:""})}`;
+<h3>Cliente y período</h3><div class="g">${fi("Cliente","cliente",{ph:"Ej. Atletic Services…"})}${se("Trimestre","trimestre",Object.keys(MESES).map(q=>[q,q+" · "+MESES[q].join(", ")]))}${fi("Año","anio",{t:"number"})}${se("Moneda","moneda",[["ARS","Pesos argentinos"],["USD","Dólares"]])}</div>
+${fi("Carpeta de Drive del cliente","drive",{t:"url",ph:"https://drive.google.com/…",h:"Ahí se guarda la presentación y se leen los archivos del cliente."})}
+<h3>Tipo de marca</h3><p class="lead">Define los KPIs, el protocolo de pauta y el plan base de contenido.</p><div class="types" role="group" aria-label="Tipo de marca">${Object.entries(TIPOS).map(([k,t])=>`<button type="button" data-tipo="${k}" aria-pressed="${S.tipo===k}"><b>${t.l}</b><span>${t.d}</span></button>`).join("")}</div>
+${mas("Si la marca mezcla dos tipos"+(S.tipo2?` · ${esc(TIPOS[S.tipo2]?.l||"")}`:""),se("Tipo secundario","tipo2",[["","Ninguno"],...Object.entries(TIPOS).filter(([k])=>k!==S.tipo).map(([k,t])=>[k,t.l])],{opt:1}))}
+<h3>Redes del alcance</h3><p class="lead">Los objetivos, el plan y el calendario se separan por estas redes.</p>
+<div class="fgroup${isReq("__redes")?" req":""}"><span class="fl" id="redesL">Redes contratadas<abbr class="rq" title="Necesario para presentar" aria-hidden="true">*</abbr></span><div class="chips" role="group" aria-labelledby="redesL">${REDES.map(r=>`<button type="button" class="chip" data-red="${r}" aria-pressed="${(S.cont.redes||[]).includes(r)}">${r}</button>`).join("")}</div></div>
+${mas("Cómo se adapta el contenido a cada red"+(S.cont.redesNota?" · cargado":""),ta("Adaptación por red","cont.redesNota",{opt:1,r:2,ph:"Ej. TikTok solo reels con tendencia; LinkedIn 2 posts institucionales por mes…"}))}
+<h3>Equipo de la cuenta</h3><div class="g">${fi("Project manager","equipo.pm")}${fi("Social media","equipo.social")}${fi("Paid media","equipo.paid")}${fi("Diseño","equipo.diseno")}${fi("Audiovisual","equipo.audiovisual",{opt:1})}</div>
+${mas("Otros roles de la cuenta"+(nr?` · ${nr}`:""),rows("roles",[["Rol","rol","text","Ej. Planner, Filmmaker"],["Persona","nombre"]],{rol:"",nombre:""}))}`};
 let DRAFTS=[],prevEst=null;
 const qIdx=(q,a)=>(+a||0)*4+["Q1","Q2","Q3","Q4"].indexOf(q);
 const normCli=x=>(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
@@ -782,39 +957,43 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-proyplan],
  const ya=ms.filter(j=>armado(j)),no=ms.filter(j=>!armado(j)),hu=()=>(S.plan?.pieces||[]).filter(p=>p.huerfana&&p.estado!=="descartada").length,h0=hu();ya.forEach(j=>armarMes(j,true));const hx=hu()-h0;dirty();renderSec("lanz");derive();
  toast(ya.length?`Sumado al plan de ${ya.map(j=>meses()[j].toLowerCase()).join(" y ")}. Las piezas trabajadas se conservan.${hx>0?` El proyecto ocupa lugar de ${hx} ${hx===1?"pieza que ya estaba":"piezas que ya estaban"}: quedaron marcadas para que decidas si siguen o se descartan.`:""}${no.length?` ${no.map(j=>meses()[j]).join(" y ")} todavía no está armado: entra cuando lo armes.`:""}`:ms.length?`Entra al plan cuando armes ${ms.map(j=>meses()[j].toLowerCase()).join(" y ")}.`:"Las fechas del proyecto caen fuera del trimestre.")});
 document.addEventListener("click",e=>{const b=e.target.closest("#opsCliLoad,#prevOps");if(!b)return;if(b.id==="prevOps"){traerPrev();return}b.disabled=true;opsList().then(()=>{if(!S.opsCliente&&S.cliente){const w=S.cliente.toLowerCase().split(/\s+/).filter(x=>x.length>3);const h=(opsClientes||[]).find(c=>w.some(x=>c.name.toLowerCase().includes(x)));if(h)S.opsCliente=h}renderSec("prev")}).catch(err=>{b.disabled=false;toast("No pude leer los clientes de Ops.")})});
-document.addEventListener("change",e=>{if(e.target.dataset.proyest){setProjEst(e.target.dataset.proyest,e.target.value);renderPlan();if(S.lanz.some(x=>x.nombre===e.target.dataset.proyest)){renderSec("lanz");derive()}return}if(e.target.id==="pbFeed"){const v=Math.max(1,Math.round(+e.target.value||0));S.cont.feedPM=v;const pb=S.cont.planBase;if(pb&&pb.tipo===S.tipo){aplicarPlan(pbNivel||pb.nivel);toast(`Volumen cambiado a ${v} piezas de feed por mes. Regenerá los meses para bajarlo a piezas.`)}else{dirty();toast("Volumen guardado: se usa al aplicar el plan base.")}renderSec("cont");derive();return}if(e.target.id==="opsCli"){const c=(opsClientes||[]).find(x=>x.id===e.target.value);S.opsCliente=c||null;dirty();renderSec("prev")}});
-R.prev=()=>`${head("prev","Lectura del trimestre anterior","PM + Paid","Obligatoria. Las metas de este trimestre se fijan sobre estos números, no sobre supuestos. Los números se traen de Ops; lo que se escribe es la lectura.")}
-${prevOpsHTML()}<div class="g">${fi("Inversión total","prev.inversion",{t:"number",req:1})}${fi("Resultados ("+TIPOS[S.tipo].res+")","prev.resultados",{t:"number",req:1})}${fi("Costo por resultado","prev.cpr",{t:"number"})}${fi("ROAS","prev.roas",{t:"number"})}${fi("Ventas atribuidas","prev.ventas",{t:"number"})}${fi("Seguidores (variación)","prev.seguidores")}${fi("Alcance","prev.alcance")}</div>
-<h3>Chequear la instancia anterior</h3><p class="lead" style="margin:0 0 8px">Antes de fijar metas, mirá qué se prometió el trimestre pasado, qué se cumplió y qué se aprendió en cada cierre de mes.</p><div id="prevEstBox">${prevEstHTML()}</div>
-<div class="g2">${ta("Qué funcionó","prev.funciono",{req:1,ph:"Formatos, ángulos, productos, campañas"})}${ta("Qué no funcionó","prev.nofunciono",{req:1})}</div>${ta("Aprendizajes y qué cambia respecto del plan anterior","prev.aprendizajes",{r:2})}`;
-R.research=()=>`${head("research","Research","PM","La base de todo el contenido. Si el research ya está armado, adjuntalo y la IA completa los campos por vos. Después revisás y ajustás.")}
-<h3>¿Ya tenés el research armado?</h3>
+document.addEventListener("change",e=>{if(e.target.id==="prevPrim"){S.prev.primera=e.target.checked;dirty();renderSec("prev");renderSide();return}if(e.target.dataset.proyest){setProjEst(e.target.dataset.proyest,e.target.value);renderPlan();if(S.lanz.some(x=>x.nombre===e.target.dataset.proyest)){renderSec("lanz");derive()}return}if(e.target.id==="pbFeed"){const v=Math.max(1,Math.round(+e.target.value||0));S.cont.feedPM=v;const pb=S.cont.planBase;if(pb&&pb.tipo===S.tipo){aplicarPlan(pbNivel||pb.nivel);toast(`Volumen cambiado a ${v} piezas de feed por mes. Regenerá los meses para bajarlo a piezas.`)}else{dirty();toast("Volumen guardado: se usa al aplicar el plan base.")}renderSec("cont");derive();return}if(e.target.id==="opsCli"){const c=(opsClientes||[]).find(x=>x.id===e.target.value);S.opsCliente=c||null;dirty();renderSec("prev")}});
+R.prev=()=>{const extra=["cpr","roas","ventas","seguidores","alcance"].filter(k=>S.prev[k]).length;return `${head("prev","Lectura del trimestre anterior","PM + Paid","")}
+<label class="inl prim"><input type="checkbox" id="prevPrim"${S.prev.primera?" checked":""}> Es la primera estrategia de la cuenta (no hay trimestre anterior)</label>
+${S.prev.primera?"":prevOpsHTML()}
+<h3>Números del trimestre anterior</h3><p class="lead">Las metas de este trimestre se fijan sobre estos números, no sobre supuestos.</p><div class="g">${fi("Inversión total ("+S.moneda+")","prev.inversion",{t:"number"})}${fi("Resultados ("+TIPOS[S.tipo].res+")","prev.resultados",{t:"number"})}</div>
+${mas("Más números"+(extra?` · ${extra} cargados`:" (opcional)"),`<div class="g">${fi("Costo por resultado","prev.cpr",{t:"number"})}${fi("ROAS","prev.roas",{t:"number"})}${fi("Ventas atribuidas","prev.ventas",{t:"number"})}${fi("Seguidores (variación)","prev.seguidores")}${fi("Alcance","prev.alcance")}</div>`)}
+<h3>Qué se prometió</h3><p class="lead">Antes de escribir la lectura, mirá qué se prometió el trimestre pasado y qué dejó cada cierre de mes.</p><div id="prevEstBox">${prevEstHTML()}</div>
+<h3>Qué dejó el trimestre</h3><div class="g2">${ta("Qué funcionó","prev.funciono",{ph:"Formatos, ángulos, productos, campañas…"})}${ta("Qué no funcionó","prev.nofunciono",{ph:"Y por qué creés que no funcionó…"})}</div>${ta("Qué cambia respecto del plan anterior","prev.aprendizajes",{opt:1,r:2,ph:"Ej. menos placas con precio, más prueba social…"})}`};
+R.research=()=>{const nreg=["convertir","nombres","otras"].filter(k=>S.reglas[k]).length,ncomp=(S.research.comparables||[]).filter(c=>c.modelo).length;return `${head("research","Research","PM","")}
+<h3>¿Ya tenés el research armado?</h3><p class="lead">Subilo y la IA completa los campos de abajo. Después revisás y ajustás.</p>
 <div class="g2"><label class="drop" id="rDrop"><input type="file" id="rFile" accept=".pdf,.docx,.pptx,.txt,.md" hidden><b>Adjuntar archivo</b><span class="hint">PDF, Word, PowerPoint o texto</span></label>
-<div class="drop" style="cursor:default"><b>O pegá el link de Drive</b><div style="display:flex;gap:6px;width:100%"><input id="rLink" placeholder="https://docs.google.com/…"><button type="button" class="sm" id="rLinkGo">Leer</button></div><span class="hint">Google Docs, Slides, PDF o Word en Drive</span></div></div>
-<p class="hint" id="rSt">${S.research.adjunto?"Research leído: "+esc(S.research.adjunto)+". Los campos de abajo se completaron con ese archivo.":""}</p>
-<h3>Público y personas</h3>
-${ta("Público objetivo","research.publico",{req:1,r:2,ph:"Edad, zona, hábitos, nivel socioeconómico, qué compra y cómo"})}
-<p class="f" style="margin:14px 0 6px;font-size:13px;color:var(--ink2);font-weight:500">Personas</p>${rows("research.personas",[["Nombre","nombre"],["Quién es","quien"],["Dolor / problema","dolor"],["Qué lo mueve","motivacion"]],{nombre:"",quien:"",dolor:"",motivacion:""})}
-<h3>Marca y posicionamiento</h3><div class="g2">${ta("Personalidad de marca","research.personalidad",{r:3,ph:"Ej. cercana, enérgica, sin exagerar"})}${ta("Tono de voz","research.tono",{r:3,ph:"Ej. voseo, directo, frases cortas"})}${ta("Producto o servicio","research.producto",{req:1})}${ta("Propuesta de valor y posicionamiento","research.propuesta",{req:1})}${ta("Diferenciales","research.diferenciales",{r:2})}</div>
+<div class="drop" style="cursor:default"><b>O pegá el link de Drive</b><div class="drop-row"><input id="rLink" type="url" inputmode="url" spellcheck="false" autocomplete="off" aria-label="Link de Drive del research" placeholder="https://docs.google.com/…"><button type="button" class="sm" id="rLinkGo">Leer</button></div><span class="hint">Google Docs, Slides, PDF o Word en Drive</span></div></div>
+<p class="hint" id="rSt" aria-live="polite">${S.research.adjunto?"Research leído: "+esc(S.research.adjunto)+". Los campos de abajo se completaron con ese archivo.":""}</p>
+<h3>Público</h3>
+${ta("Público objetivo","research.publico",{r:2,ph:"Edad, zona, hábitos, nivel socioeconómico, qué compra y cómo…"})}
+<span class="fl sub">Personas</span>${rows("research.personas",[["Nombre","nombre"],["Quién es","quien"],["Dolor / problema","dolor"],["Qué lo mueve","motivacion"]],{nombre:"",quien:"",dolor:"",motivacion:""})}
+<h3>Marca y propuesta</h3><div class="g2">${ta("Producto o servicio","research.producto",{r:2})}${ta("Propuesta de valor y posicionamiento","research.propuesta",{r:2})}${ta("Personalidad de marca","research.personalidad",{r:2,ph:"Ej. cercana, enérgica, sin exagerar…"})}${ta("Tono de voz","research.tono",{r:2,ph:"Ej. voseo, directo, frases cortas…"})}</div>${ta("Diferenciales","research.diferenciales",{opt:1,r:2})}
 <h3>Competencia</h3>${rows("research.competencia",[["Marca","nombre"],["Instagram","ig","text","@"],["Qué hace bien","fuerte"],["Dónde es débil","debil"]],{nombre:"",ig:"",fuerte:"",debil:""})}
-<p class="f" style="margin:14px 0 6px;font-size:13px;color:var(--ink2);font-weight:500">Modelos o productos comparables</p>${rows("research.comparables",[["Producto del cliente","modelo"],["Comparable de","marca"],["Precio del comparable","precio","number"],["En qué se diferencia","diferencia"]],{modelo:"",marca:"",precio:"",diferencia:""})}
-<p class="hint">Los perfiles de Instagram de cliente y competencia son los mismos que se cargan en el Excel de referencias para el scraping con Apify.</p>
-${ta("Qué funciona en la categoría","reglas.categoria",{r:3,ph:"Formatos y ángulos que rinden en las cuentas del rubro, y por qué. Cada aprendizaje, una decisión para la cuenta."})}
-<h3>Reglas de la cuenta</h3><p class="lead" style="margin:0 0 8px">Lo que ninguna pieza puede hacer. La IA lo respeta al redactar y la herramienta revisa los textos antes de generar.</p>
-<label class="f"><span>Prohibido en las piezas</span></label><div class="chips">${PROHIB.map(([k,l])=>`<button type="button" class="chip" data-prohib="${k}" aria-pressed="${(S.reglas.prohib||[]).includes(k)}">${l}</button>`).join("")}</div>
-<div class="g2">${ta("Qué es convertir para esta cuenta","reglas.convertir",{r:2,ph:"Ej. vende el concesionario: convertir es llevar a la ficha o a una prueba de manejo"})}${ta("Cómo se escriben los productos y la marca","reglas.nombres",{r:2,ph:"Ej. siempre en femenino: la V150; el nombre completo, sin abreviar"})}</div>
-${ta("Otras reglas","reglas.otras",{r:2,ph:"Temas, palabras o imágenes que no van"})}`;
-R.obj=()=>{const m=meses();return `${head("obj","Objetivos del trimestre","PM","Un objetivo de negocio y un foco por mes. Los KPIs sugeridos salen del tipo de marca.")}
-${ta("Objetivo de negocio del trimestre","obj.negocio",{req:1,r:2,ph:"Ej. pasar de ROAS 1,1 a 2,0 sosteniendo la inversión"})}
-<div class="scroll"><table class="rows"><thead><tr><th>Mes</th><th>Foco / campaña del mes</th><th>Meta del mes</th></tr></thead><tbody>${m.map((mm,i)=>`<tr><td><b>${mm}</b></td><td><input data-k="obj.meses.${i}.foco" value="${esc(S.obj.meses[i].foco)}"></td><td><input data-k="obj.meses.${i}.meta" value="${esc(S.obj.meses[i].meta)}"></td></tr>`).join("")}</tbody></table></div>
-<p class="tip"><b>KPIs para ${TIPOS[S.tipo].l}:</b> ${TIPOS[S.tipo].kpis.join(" · ")}.</p>
-<h3>Objetivos de redes sociales</h3><p class="lead" style="margin:0 0 8px">Cuánto tiene que crecer la cuenta, además de lo que vende. Todos los valores son por mes, salvo seguidores totales: "Último mes" es el último mes cerrado, y la variación compara el promedio de las metas con ese dato.</p>
-<div class="mtabs">${(S.cont.redes||[]).map(r=>`<button type="button" class="sm" data-soctab="${esc(r)}" aria-pressed="${socRed()===r}">${esc(r)}</button>`).join("")}</div>
-<div class="scroll"><table class="rows"><thead><tr><th>KPI · ${esc(socRed())}</th><th class="num">Último mes</th>${m.map(x=>`<th class="num">${x}</th>`).join("")}<th class="num">Variación</th></tr></thead><tbody>${SOC.map(([k,l,u])=>{const o=socOf()[k]||{},pk=`obj.socialP.${socRed()}.${k}`;return `<tr><td>${l}${u?" ("+u+")":""}</td><td><input class="num" type="number" step="any" data-k="${pk}.base" value="${esc(o.base??"")}"></td>${[0,1,2].map(j=>`<td><input class="num" type="number" step="any" data-k="${pk}.m.${j}" value="${esc((o.m||[])[j]??"")}"></td>`).join("")}<td class="num" id="socv_${k}"></td></tr>`}).join("")}</tbody></table></div>
-<h3>Números del negocio</h3><p class="lead" style="margin:0 0 8px">Tres datos y la herramienta calcula cuánto tiene que vender la pauta para no perder plata.</p>
-<div class="g">${fi("Ticket promedio ("+S.moneda+")","pauta.ticket",{t:"number"})}${fi("Margen %","pauta.margen",{t:"number",h:"General: lo que le queda al cliente de cada venta después de todos sus costos."})}</div>
-<div class="scroll"><table class="rows"><thead><tr><th>Inversión publicitaria (${S.moneda}, va a las plataformas)</th>${m.map(x=>`<th class="num">${x}</th>`).join("")}</tr></thead><tbody><tr><td>Por mes</td>${[0,1,2].map(j=>`<td><input class="num" type="number" data-k="pauta.inv.${j}" value="${esc(S.pauta.inv[j])}"></td>`).join("")}</tr></tbody></table></div>
-<div id="negBox"></div>`};
+<p class="hint">Son los mismos perfiles que se cargan en el Excel de referencias para el scraping con Apify.</p>
+${ta("Qué funciona en la categoría","reglas.categoria",{opt:1,r:3,ph:"Formatos y ángulos que rinden en las cuentas del rubro, y por qué…"})}
+${mas("Productos comparables de la competencia"+(ncomp?` · ${ncomp}`:" (opcional)"),rows("research.comparables",[["Producto del cliente","modelo"],["Comparable de","marca"],["Precio del comparable","precio","number"],["En qué se diferencia","diferencia"]],{modelo:"",marca:"",precio:"",diferencia:""}))}
+<h3>Reglas de la cuenta</h3><p class="lead">Lo que ninguna pieza puede hacer. La IA lo respeta y la herramienta revisa los textos antes de generar.</p>
+<span class="fl" id="prohibL">Prohibido en las piezas</span><div class="chips" role="group" aria-labelledby="prohibL">${PROHIB.map(([k,l])=>`<button type="button" class="chip" data-prohib="${k}" aria-pressed="${(S.reglas.prohib||[]).includes(k)}">${l}</button>`).join("")}</div>
+${mas("Más reglas: qué es convertir, cómo se escriben los nombres y otras"+(nreg?` · ${nreg} cargadas`:""),`<div class="g2">${ta("Qué es convertir para esta cuenta","reglas.convertir",{r:2,ph:"Ej. vende el concesionario: convertir es llevar a la ficha o a una prueba de manejo…"})}${ta("Cómo se escriben los productos y la marca","reglas.nombres",{r:2,ph:"Ej. siempre en femenino: la V150…"})}</div>${ta("Otras reglas","reglas.otras",{r:2,ph:"Temas, palabras o imágenes que no van…"})}`)}`};
+R.obj=()=>{const m=meses();return `${head("obj","Objetivos del trimestre","PM","")}
+<h3>La meta del trimestre</h3>
+${ta("Objetivo de negocio del trimestre","obj.negocio",{r:2,ph:"Ej. pasar de ROAS 1,1 a 2,0 sosteniendo la inversión…",h:"Una frase con un número. Es el titular del plan y de la presentación."})}
+<div class="scroll"><table class="rows"><thead><tr><th>Mes</th><th>Foco o campaña del mes</th><th>Meta del mes</th></tr></thead><tbody>${m.map((mm,i)=>`<tr><td><b>${mm}</b></td><td><input data-k="obj.meses.${i}.foco" name="obj.meses.${i}.foco" autocomplete="off" value="${esc(S.obj.meses[i].foco)}" placeholder="Ej. vuelta al entrenamiento…"></td><td><input data-k="obj.meses.${i}.meta" name="obj.meses.${i}.meta" autocomplete="off" value="${esc(S.obj.meses[i].meta)}" placeholder="Ej. 60 ${esc(TIPOS[S.tipo].res)}…"></td></tr>`).join("")}</tbody></table></div>
+<p class="hint">KPIs para ${TIPOS[S.tipo].l.toLowerCase()}: ${TIPOS[S.tipo].kpis.join(", ")}.</p>
+<h3>Los números del negocio</h3><p class="lead">Con ticket, margen e inversión la herramienta calcula cuánto tiene que vender la pauta para no perder plata.</p>
+<div class="g">${fi("Ticket promedio ("+S.moneda+")","pauta.ticket",{t:"number"})}${fi("Margen %","pauta.margen",{t:"number",h:"Lo que le queda al cliente de cada venta después de sus costos."})}</div>
+<div class="scroll"><table class="rows"><thead><tr><th>Inversión en plataformas (${S.moneda})</th>${m.map(x=>`<th class="num">${x}</th>`).join("")}</tr></thead><tbody><tr><td>Por mes</td>${[0,1,2].map(j=>`<td><input class="num" type="number" inputmode="decimal" data-k="pauta.inv.${j}" name="pauta.inv.${j}" value="${esc(S.pauta.inv[j])}"></td>`).join("")}</tr></tbody></table></div>
+<div id="negBox"></div>
+<h3>Objetivos de redes</h3><p class="lead">Cuánto tiene que crecer la cuenta, además de lo que vende. Valores por mes, salvo seguidores totales.</p>
+<div class="mtabs" role="group" aria-label="Red">${(S.cont.redes||[]).map(r=>`<button type="button" class="sm" data-soctab="${esc(r)}" aria-pressed="${socRed()===r}">${esc(r)}</button>`).join("")}</div>
+<div class="scroll"><table class="rows soc"><thead><tr><th>KPI · ${esc(socRed())}</th><th class="num">Último mes cerrado</th>${m.map(x=>`<th class="num">${x}</th>`).join("")}<th class="num">Variación</th></tr></thead><tbody>${SOC.map(([k,l,u])=>{const o=socOf()[k]||{},pk=`obj.socialP.${socRed()}.${k}`;return `<tr><td>${l}${u?" ("+u+")":""}</td><td><input class="num" type="number" step="any" inputmode="decimal" data-k="${pk}.base" value="${esc(o.base??"")}"></td>${[0,1,2].map(j=>`<td><input class="num" type="number" step="any" inputmode="decimal" data-k="${pk}.m.${j}" value="${esc((o.m||[])[j]??"")}"></td>`).join("")}<td class="num" id="socv_${k}"></td></tr>`}).join("")}</tbody></table></div>
+<p class="hint">La variación compara el promedio de las metas con el último mes cerrado.</p>`};
 R.prod=()=>{const O=OFERTA[S.tipo]||OFERTA.ecommerce;return `${head("prod","Productos y fechas","PM","Qué se empuja cada mes y con qué condición. Los eventos con fecha arman solos el calendario de encendido y apagado de pauta.")}
 <h3>${O.xl}</h3><p class="lead" style="margin:0 0 10px">Si el cliente mandó un Excel o CSV con su lista y precios, subilo y elegí qué columna es cada dato. Si no hay archivo, cargalos a mano en la tabla de abajo.</p>
 <label class="drop" id="drop"><input type="file" id="xlFile" accept=".xlsx,.xls,.csv" hidden><b>${S.prodArchivo?"Archivo importado: "+esc(S.prodArchivo):"Arrastrá el Excel acá o tocá para elegirlo"}</b><span class="hint">.xlsx, .xls o .csv · se lee en tu navegador, no se sube a ningún lado</span></label>
@@ -868,20 +1047,20 @@ ${rows("cont.jornadas",[["Mes","mes","sel",meses()],["Jornada","nombre","text","
 <h3>Matriz creador × ángulo × formato (opcional)</h3><details class="fino"${(S.crea.matriz||[]).length?" open":""}><summary>Para cuentas con varios creadores: el sistema la sugiere con los ángulos y creadores cargados. P1 se produce primero.</summary>
 <button type="button" class="sm vio" id="sugMat">Sugerir matriz</button>
 <div style="margin-top:10px">${rows("crea.matriz",[["Creador","creador","sel",S.crea.creadores.map(c=>c.nombre||c.tipo)],["Ángulo","angulo","sel",narrList()],["Formato","formato","sel",FMTS],["Prioridad","prio","sel",["P1","P2","P3"]],["Hook / idea","hook"]],{creador:"",angulo:"",formato:"Reel",prio:"P2",hook:""})}</div></details>`;
-R.pauta=()=>{const t=TIPOS[S.tipo],m=meses(),cur=S.moneda;return `${head("pauta","Pauta e inversión","Paid","Las estimaciones se calculan solas a partir de la inversión y el costo objetivo, así no quedan números que no cierran.")}
-<label class="f"><span>Plataformas</span></label><div class="chips">${PLATS.map(p=>`<button type="button" class="chip" data-plat="${p}" aria-pressed="${S.pauta.plats.includes(p)}">${p}</button>`).join("")}</div>
-<label class="f"><span>Objetivos de campaña</span></label><div class="chips">${OBJS.map(o=>`<button type="button" class="chip" data-obj="${esc(o)}" aria-pressed="${(S.pauta.objs||[]).includes(o)}">${esc(o)}</button>`).join("")}</div>
-<label class="f"><span>Eventos de optimización (el primero es el principal)</span></label><div class="chips">${[...new Set([...(S.pauta.eventos||[]),...EVENTOS])].map(e=>`<button type="button" class="chip" data-evento="${esc(e)}" aria-pressed="${(S.pauta.eventos||[]).includes(e)}">${(S.pauta.eventos||[])[0]===e?"★ ":""}${esc(e)}</button>`).join("")}</div>
+R.pauta=()=>{const t=TIPOS[S.tipo],m=meses(),cur=S.moneda;return `${head("pauta","Pauta e inversión","Paid","")}
+<h3>Dónde y para qué</h3><span class="fl" id="platL">Plataformas</span><div class="chips" role="group" aria-labelledby="platL">${PLATS.map(p=>`<button type="button" class="chip" data-plat="${p}" aria-pressed="${S.pauta.plats.includes(p)}">${p}</button>`).join("")}</div>
+<span class="fl" id="objsL">Objetivos de campaña</span>${(()=>{const sel=S.pauta.objs||[],ch=o=>`<button type="button" class="chip" data-obj="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`,vis=OBJS.filter(o=>sel.includes(o)),rest=OBJS.filter(o=>!sel.includes(o));return `<div class="chips" role="group" aria-labelledby="objsL">${vis.map(ch).join("")||`<span class="hint">Ninguno elegido todavía.</span>`}</div>${mas(`Sumar otro objetivo (${rest.length})`,`<div class="chips" role="group" aria-label="Otros objetivos de campaña">${rest.map(ch).join("")}</div>`,!vis.length,"pobjs")}`})()}
+<span class="fl" id="evL">Eventos de optimización <em class="op">el primero que elegís es el principal ★</em></span>${(()=>{const sel=S.pauta.eventos||[],sug=TIPOS[S.tipo].evento,ch=e=>`<button type="button" class="chip" data-evento="${esc(e)}" aria-pressed="${sel.includes(e)}">${sel[0]===e?"★ ":""}${esc(e)}</button>`,vis=[...new Set([...sel,sug].filter(Boolean))],rest=EVENTOS.filter(e=>!vis.includes(e));return `<div class="chips" role="group" aria-labelledby="evL">${vis.map(ch).join("")}</div>${mas(`Ver otros eventos (${rest.length})`,`<div class="chips" role="group" aria-label="Otros eventos de optimización">${rest.map(ch).join("")}</div>`,false,"pev")}`})()}
 <p class="hint">Ticket (${S.pauta.ticket?cur+" "+nfm(n(S.pauta.ticket)):"sin cargar"}), margen (${S.pauta.margen?S.pauta.margen+"%":"sin cargar"}) e inversión por mes se cargan en Objetivos y números.</p>
-<h3>Inversión y estimación por mes</h3><div class="scroll"><table class="rows"><thead><tr><th>Mes</th><th class="num">Inversión</th><th class="num">${esc(evU()[0][0].toUpperCase()+evU()[0].slice(1))} objetivo</th><th class="num">${esc(evU()[1][0].toUpperCase()+evU()[1].slice(1))}</th><th class="num">Ventas estimadas</th><th class="num">ROAS</th></tr></thead><tbody>${m.map((mm,i)=>`<tr><td><b>${mm}</b></td><td class="num">${S.pauta.inv[i]?money(n(S.pauta.inv[i])):"–"}</td><td><input class="num" type="number" data-k="pauta.cpr.${i}" value="${esc(S.pauta.cpr[i])}"></td><td class="num" id="er${i}"></td><td class="num" id="ev${i}"></td><td class="num" id="eo${i}"></td></tr>`).join("")}</tbody></table></div><p class="hint" id="estWarn"></p>
+<h3>Inversión y estimación por mes</h3><p class="lead">Cargá el costo objetivo: las estimaciones se calculan solas para que no queden números que no cierran.</p><div class="scroll"><table class="rows"><thead><tr><th>Mes</th><th class="num">Inversión</th><th class="num">${esc(evU()[0][0].toUpperCase()+evU()[0].slice(1))} objetivo</th><th class="num">${esc(evU()[1][0].toUpperCase()+evU()[1].slice(1))}</th><th class="num">Ventas estimadas</th><th class="num">ROAS</th></tr></thead><tbody>${m.map((mm,i)=>`<tr><td><b>${mm}</b></td><td class="num">${S.pauta.inv[i]?money(n(S.pauta.inv[i])):"–"}</td><td><input class="num" type="number" data-k="pauta.cpr.${i}" value="${esc(S.pauta.cpr[i])}"></td><td class="num" id="er${i}"></td><td class="num" id="ev${i}"></td><td class="num" id="eo${i}"></td></tr>`).join("")}</tbody></table></div><p class="hint" id="estWarn"></p>
 <h3>Estructura de campañas</h3><div class="g">${fi("Testing (ABO) %","pauta.split.tst",{t:"number",h:"Creativos y audiencias nuevas"})}${fi("Escalado (CBO) %","pauta.split.esc",{t:"number",h:"Solo creativos graduados"})}${fi("Promos (ABO) %","pauta.split.prm",{t:"number",h:"Se encienden y apagan por evento"})}</div><p class="hint" id="splitSum"></p>`};
 const CP_TIPOS=["Video UGC","Video founder","Video testimonio","Reel editado","Estático producto + precio","Estático oferta","Carrusel","Catálogo dinámico","Story vertical","Video con voz en off","Reel orgánico"];
 const CP_ORIG=["Exclusivo pauta","Pedido a diseño","Productora / filmación","Creador externo","Hecho con IA"];
 R.cpauta=()=>`${head("cpauta","Creativos para pauta","Paid + Diseño","Qué creativos necesita la pauta además del contenido del feed: volumen, tipo, formato y de dónde salen. Lo que dice “pedido a diseño” o “productora” es trabajo extra que hay que pedir por fuera del calendario orgánico.")}
 <h3>Resumen</h3><div class="kpis" id="cpSum"></div>
 <h3>Creativos que necesitamos por mes</h3>${rows("cpauta.rows",[["Tipo","tipo","sel",CP_TIPOS],["Formato","formato","sel",["9:16","4:5","1:1","16:9"]],["Por mes","cant","number"],["De dónde sale","origen","sel",CP_ORIG],["Ángulo","angulo","sel",["",...new Set([...S.cont.pil.flatMap(p=>Object.keys(pilCfg(p).ang)),...ANGULOS])]],["Notas","nota"]],{tipo:"Estático producto + precio",formato:"4:5",cant:"",origen:"Pedido a diseño",angulo:"",nota:""})}`;
-R.proto=()=>{const t=TIPOS[S.tipo];return `${head("proto","Protocolo de pauta","Paid","Va completo en la estrategia del cliente: así sabe cómo optimizamos y cuándo prendemos y apagamos. Los valores de referencia cambian con el tipo de marca.")}
-<h3>Semáforo de optimización</h3><p class="lead" style="margin-bottom:8px">Se mira cuando el anuncio cumplió el aprendizaje mínimo. Rojo se corta, amarillo se observa 3 días más, verde pasa a escalado. Cargá el valor de hoy de la cuenta para ver dónde está parada.</p>
+R.proto=()=>{const t=TIPOS[S.tipo];return `${head("proto","Protocolo de pauta","Paid","")}
+<h3>Semáforo de optimización</h3><p class="lead">Rojo se corta, amarillo se observa 3 días más, verde pasa a escalado. Cargá el valor de hoy para ver dónde está parada la cuenta.</p>
 <div class="scroll"><table class="sem"><thead><tr><th>KPI</th><th>Mejor si</th><th class="hr">Cortar</th><th class="ha">Observar</th><th class="hv">Graduar</th><th>Cuenta hoy</th><th>Fuente</th><th></th></tr></thead><tbody>${S.proto.sem.map((r,i)=>{const k="proto.sem."+i,lt=r.dir==="menos";return `<tr><td><input data-k="${k}.kpi" value="${esc(r.kpi)}" style="min-width:150px"><select data-k="${k}.u" aria-label="Unidad" style="margin-top:4px;min-height:32px;padding:3px 6px;font-size:13px">${[["$","Monto"],["%","Porcentaje"],["","Número"]].map(o=>`<option value="${o[0]}"${r.u===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></td>
 <td><select data-k="${k}.dir" style="min-width:110px">${[["menos","Más bajo"],["mas","Más alto"]].map(o=>`<option value="${o[0]}"${r.dir===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></td>
 <td class="r"><div class="cell"><b>${lt?"&gt;":"&lt;"}</b><input type="number" step="any" data-k="${k}.rojo" value="${esc(r.rojo)}"></div></td>
@@ -892,9 +1071,9 @@ R.proto=()=>{const t=TIPOS[S.tipo];return `${head("proto","Protocolo de pauta","
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sm add" data-add="proto.sem" data-new='${esc(JSON.stringify({kpi:"",dir:"menos",u:"$",rojo:"",verde:"",hoy:"",nota:"Propio del cliente"}))}'>+ Agregar KPI</button><button type="button" class="sm add" id="semReset">Volver a los valores de referencia</button></div>
 <p class="hint">La primera fila es el KPI de decisión: define cuándo se corta y cuándo se gradúa. ${S.tipo==="ecommerce"?"Valores de referencia en ARS del protocolo Atletic.":S.tipo==="servicios"?"Valores de referencia en USD del protocolo NyM.":"Todavía no hay protocolo de referencia para este tipo: los montos se definen con el histórico de la cuenta."}</p>
 <h3>Aprendizaje mínimo</h3><div class="g">${fi("Inversión mínima antes de juzgar","proto.u.aprendMonto",{t:"number"})}${fi("O "+t.res+" mínimos","proto.u.aprendEventos",{t:"number"})}${fi("Y días mínimos","proto.u.dias",{t:"number"})}</div>
-<h3>Reglas fijas</h3><details class="fino"><summary>Las reglas que salen de lo cargado arriba (estructura, evento, aprendizaje y semáforo). Van a la presentación.</summary><ul id="reglas" style="margin:0 0 10px;padding-left:20px;color:var(--ink2)"></ul></details>
-${ta("Reglas propias del cliente (opcional)","proto.reglas",{r:2})}
-<h3>Encendido y apagado por evento</h3><p class="lead" style="margin-bottom:6px">Sale de los eventos con fecha de la sección de productos.</p><div class="scroll"><table><thead><tr><th>Evento</th><th>D-3 · cargar en pausa</th><th>D-1 · encender</th><th>D+1 · apagar</th><th>D+7 · medir piso</th></tr></thead><tbody id="onoff"></tbody></table></div>`};
+<h3>Reglas</h3><details class="mas"><summary>Ver las reglas que salen de lo cargado (van a la presentación)</summary><div class="mas-b"><ul id="reglas" class="reglas-l"></ul></div></details>
+${ta("Reglas propias del cliente","proto.reglas",{opt:1,r:2})}
+<h3>Encendido y apagado por evento</h3><p class="lead">Sale solo de las fechas cargadas en “Qué vendemos y fechas”.</p><div class="scroll"><table><thead><tr><th>Evento</th><th>D-3 · cargar en pausa</th><th>D-1 · encender</th><th>D+1 · apagar</th><th>D+7 · medir piso</th></tr></thead><tbody id="onoff"></tbody></table></div>`};
 R.cal=()=>{const m=meses(),i=calMes;return `<div class="shd"><p class="ov">Mes</p><h1>Calendario de ${esc(m[i].toLowerCase())}.</h1><div class="meta"><span class="own">Responsable: Social</span><span class="own" style="background:#E6F6EC;color:#0E7C3E">Se arma solo</span></div><p class="lead">Lo aprobado baja solo, en el día que le toca según la semana tipo. Arrastrá una pieza para moverla.</p></div><!--/head-->
 ${contTabs()}<div class="ptool"><div class="seg2"><button type="button" class="sm" data-calv="mes" aria-pressed="${calV==="mes"}">Mes</button><button type="button" class="sm" data-calv="agenda" aria-pressed="${calV==="agenda"}">Agenda</button></div><span style="flex:1"></span><button type="button" class="sm" id="cChk">Chequear el mes</button><button type="button" class="sm" id="calIcs">Descargar para Google Calendar</button><button type="button" class="sm" id="calCsv">Descargar CSV</button></div>
 <div class="ptool fl"><div class="seg2">${CALF.map(([k,l])=>`<button type="button" class="sm" data-calf="${k}" aria-pressed="${calF===k}">${l}</button>`).join("")}</div><select id="calR" aria-label="Plataforma" style="width:auto"><option value="">Todas las plataformas</option>${(S.cont.redes||[]).map(r=>`<option${calR===r?" selected":""}>${esc(r)}</option>`).join("")}</select></div>
@@ -906,26 +1085,26 @@ ${contTabs()}
 <select id="adsF" aria-label="Filtrar por formato"><option value="">Todos los formatos</option>${FMTS.map(f=>`<option value="${f}"${adsF===f?" selected":""}>${f==="Historia"?"Historias":f}</option>`).join("")}</select>
 <span style="flex:1"></span><button type="button" class="sm" id="adsCP">Sumar creativos pedidos en la estrategia</button><button type="button" class="sm" id="adsAdd">+ Creativo exclusivo</button><button type="button" class="sm pri" id="adsCsv">Descargar CSV para Meta</button></div>
 <div id="adsSum"></div><div id="adsList"></div><div id="adsOn"></div>`};
-R.pend=()=>`${head("pend","Pendientes del cliente","PM","Obligatoria. Cada pendiente con responsable y fecha, para que la estrategia no dependa de algo que nunca llega.")}${rows("pend",[["Pendiente","tarea"],["Responsable","resp","sel",["Cliente","PM","Social","Paid","Diseño"]],["Fecha","fecha","date"]],{tarea:"",resp:"Cliente",fecha:""})}`;
-R.gen=()=>`${head("gen","Borrador y presentación","PM","Dos pasos: la IA escribe los textos de la presentación con todo lo cargado, y después la creás directo en Google Slides para compartirla con el cliente.")}
-<h3>Antes de generar</h3><div id="checks"></div>
-<h3>Paso 1 · Redactar los textos con IA</h3>
-<p class="lead" style="margin:0 0 12px">La herramienta junta todo lo que cargaron PM, social y paid, y la IA escribe los textos de cada slide: el titular del resumen, la síntesis del público y las personas, la narrativa de cada mes, para qué sirve cada pilar, un hook de ejemplo por ángulo, los riesgos de la pauta y los próximos pasos. Los números no los inventa: usa los que cargaste. Sin este paso la presentación sale igual, pero con los datos tal cual se cargaron, sin redacción.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="vio" id="bAI">${S.ai?"Volver a redactar":"Redactar con IA"}</button><span class="hint" id="aiSt">${S.ai?"Ya hay un borrador. Revisalo y editalo abajo antes de crear la presentación.":""}</span></div>
+R.pend=()=>`${head("pend","Pendientes del cliente","PM","")}<h3>Pendientes del cliente</h3><p class="lead">Cada uno con responsable y fecha, para que la estrategia no dependa de algo que nunca llega.<abbr class="rq" title="Necesario para presentar" aria-hidden="true">*</abbr></p>${rows("pend",[["Pendiente","tarea"],["Responsable","resp","sel",["Cliente","PM","Social","Paid","Diseño"]],["Fecha","fecha","date"]],{tarea:"",resp:"Cliente",fecha:""})}`;
+R.gen=()=>`${head("gen","Borrador y presentación","PM","")}
+<h3>Redactar los textos con IA</h3>
+<p class="lead">La IA escribe los textos de cada slide con todo lo cargado. Los números no los inventa: usa los tuyos.</p>
+<details class="mas"><summary>Qué escribe la IA</summary><div class="mas-b"><p class="hint">El titular del resumen, la síntesis del público y las personas, la narrativa de cada mes, para qué sirve cada pilar, un hook de ejemplo por ángulo, los riesgos de la pauta y los próximos pasos. Sin este paso la presentación sale igual, con los datos tal cual se cargaron.</p></div></details>
+<div class="acts"><button type="button" class="vio" id="bAI">${S.ai?"Volver a redactar":"Redactar con IA"}</button><span class="hint" id="aiSt" aria-live="polite">${S.ai?"Ya hay un borrador. Revisalo y editalo abajo antes de crear la presentación.":""}</span></div>
 <div id="aiBox"></div>
-<h3>Paso 2 · Crear la presentación</h3>
-<p class="lead" style="margin:0 0 12px">Se crea como Google Slides en la carpeta de Drive del cliente${S.drive?"":" (cargala en Datos base; si no hay carpeta, queda en tu Drive)"}. Desde ahí la compartís y el cliente comenta.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="pri" id="bSlides">Crear en Google Slides para el cliente</button><button type="button" id="bPPT">Descargar PPTX del cliente</button><button type="button" id="bAnexo">Descargar anexo interno</button></div><p class="hint">La presentación del cliente deja afuera lo interno (fee, números del negocio, semáforo, reglas, producción y matriz). Eso va en el anexo para el equipo.</p>
-<p class="hint" id="slSt">${S.slides?.id?`Última versión creada el ${esc(S.slides.fecha)}.`:""}</p><div id="slLink"></div>
-<h3>Paso 3 · Comentarios del cliente</h3>
-<p class="lead" style="margin:0 0 12px">Cuando el cliente comente en Google Slides, traé los comentarios acá para tenerlos al lado de los inputs y ajustar la estrategia.</p>
+<h3>Crear la presentación</h3>
+<p class="lead">Se crea en Google Slides, en la carpeta de Drive del cliente${S.drive?"":` (todavía no hay carpeta: queda en tu Drive)`}. Desde ahí la compartís y el cliente comenta.</p>
+<div class="acts"><button type="button" class="pri" id="bSlides">Crear en Google Slides</button><button type="button" id="bPPT">Descargar PPTX del cliente</button><button type="button" id="bAnexo">Descargar anexo interno</button></div><p class="hint">La del cliente deja afuera lo interno (fee, números del negocio, semáforo, reglas, producción y matriz). Eso va en el anexo.</p>
+<p class="hint" id="slSt" aria-live="polite">${S.slides?.id?`Última versión creada el ${esc(S.slides.fecha)}.`:""}</p><div id="slLink"></div>
+<h3>Traer los comentarios del cliente</h3>
+<p class="lead">Cuando el cliente comente en Google Slides, traelos acá para ajustar la estrategia al lado de los datos.</p>
 <button type="button" id="bCom">Traer comentarios de Google Slides</button><div id="comBox"></div>`;
 
 /* ---------- render ---------- */
 const filled=v=>Array.isArray(v)?v.some(filled):v&&typeof v==="object"?Object.values(v).some(filled):v!==""&&v!=null&&v!==false&&v!==0;
 const TOUCH={base:()=>S.cliente,prev:()=>filled(S.prev),research:()=>filled(S.research),obj:()=>filled(S.obj.negocio)||S.obj.meses.some(m=>m.foco),prod:()=>filled(S.productos)||filled(S.eventos),lanz:()=>S.lanz.some(l=>l.nombre),cont:()=>!!(S.cont.planBase?!S.cont.planBase.nuevo:filled(S.cont.tot)),crea:()=>S.crea.creadores.some(c=>c.nombre)||S.crea.matriz.length||(S.cont.jornadas||[]).some(r=>r.nombre||r.resuelve),insp:()=>(S.insp||[]).some(x=>x.url),pauta:()=>filled(S.pauta.inv),cpauta:()=>S.cpauta.rows.some(r=>r.cant),proto:()=>filled(S.proto.sem.map(r=>r.hoy)),pend:()=>S.pend.some(p=>p.tarea),gen:()=>!!S.ai};
 function noteBlk(id){if(id==="gen"||MODS.includes(id))return "";const nt=S.notas[id]||{};return `<details class="blk note"${nt.txt?" open":""}><summary><b>Aclaraciones de la PM</b>${nt.txt?' <span class="tg e-propuesta">1</span>':""}</summary><p class="lead" style="margin:8px 0 10px">Contexto, decisiones o pedidos del cliente sobre esta parte. La IA los tiene en cuenta al redactar.</p><textarea data-k="notas.${id}.txt" rows="3" aria-label="Aclaraciones de la PM" placeholder="Ej. el cliente no quiere mostrar precios en los anuncios">${esc(nt.txt||"")}</textarea><label class="done" style="margin-top:8px"><input type="checkbox" data-k="notas.${id}.cli" ${nt.cli?"checked":""}>Mostrar esta aclaración al cliente en la presentación</label></details>`}
-function wrapBlocks(html){const [hd,rest]=html.split("<!--/head-->");const parts=rest.split("<h3>");let out=hd;if(parts[0].trim())out+=`<div class="blk">${parts[0]}</div>`;parts.slice(1).forEach(p=>{const k=p.indexOf("</h3>");if(k>0&&!/[.?!:>]\s*$/.test(p.slice(0,k)))p=p.slice(0,k)+"."+p.slice(k);out+=`<div class="blk"><h3>${p}</div>`});return out}
+function wrapBlocks(html){const [hd,rest]=html.split("<!--/head-->");const parts=rest.split("<h3>");let out=hd;if(parts[0].trim())out+=/<(input|select|textarea|button|table)/.test(parts[0])?`<div class="blk">${parts[0]}</div>`:parts[0];parts.slice(1).forEach(p=>{const k=p.indexOf("</h3>");if(k>0&&!/[.?!:>]\s*$/.test(p.slice(0,k)))p=p.slice(0,k)+"."+p.slice(k);out+=`<div class="blk"><h3>${p}</div>`});return out}
 function migrate(){const B=blank();if(!Array.isArray(S.insp))S.insp=[];if(!Array.isArray(S.mesT))S.mesT=[[],[],[]];if(S.pauta&&!Array.isArray(S.pauta.eventos))S.pauta.eventos=[S.pauta.evento||TIPOS[S.tipo]?.evento].filter(Boolean);if(S.cpauta&&Array.isArray(S.cpauta.rows))S.cpauta.rows=S.cpauta.rows.filter(r=>r.origen!=="Reutiliza orgánico");if(S.research&&S.research.nodecir&&S.reglas){const o=S.reglas.otras||"";if(!o.toLowerCase().includes(S.research.nodecir.toLowerCase().slice(0,20)))S.reglas.otras=(o?o+"\n":"")+S.research.nodecir;S.research.nodecir=""}(S.plan?.pieces||[]).forEach(p=>{if(PROD_OLD[p.produccion])p.produccion=PROD_OLD[p.produccion]});(S.cont.jornadas||[]).forEach(r=>{if(PROD_OLD[r.tipo])r.tipo=PROD_OLD[r.tipo]});FMTS.forEach(f=>{if(!S.cont.tot[f])S.cont.tot[f]=[0,0,0]});if(S.equipo&&S.equipo.audiovisual==null)S.equipo.audiovisual="";if(!Array.isArray(S.creativos))S.creativos=[];if(S.plan?.pieces?.some(p=>p.origen==="Pauta")){S.plan.pieces.filter(p=>p.origen==="Pauta").forEach(p=>S.creativos.push({id:p.id,j:p.j,formato:p.formato,titulo:p.titulo,nota:p.idea||"",origen:p.como||"",estado:p.estado==="aprobada"?"Listo":"Pedido",pauta:p.pauta||{on:true,campana:"TST · Testing"}}));S.plan.pieces=S.plan.pieces.filter(p=>p.origen!=="Pauta")}if(!S.cont.redes)S.cont.redes=["Instagram"];["cpauta","notas","prodModo","prodArchivo","lanz","reglas","noTomamos"].forEach(k=>{if(S[k]==null)S[k]=B[k]});
  if(!S.neg)S.neg=B.neg;if(!S.roles)S.roles=[];if(!S.research.comparables)S.research.comparables=[];if(S.obj.social&&!S.obj.socialP){S.obj.socialP={Instagram:S.obj.social}}if(!S.obj.socialP)S.obj.socialP={};if(!S.obj.social)S.obj.social={};["pilCfg","prodMes","jornadas","funMeta","dias","horario","capacidad","series","rafagas"].forEach(k=>{if(S.cont[k]==null)S.cont[k]=B.cont[k]});if(!S.cont.semana)S.cont.semana={...(PLANES[S.tipo]||PLANES.ecommerce).semana};FMTS.forEach(f=>{if(!S.cont.tot[f])S.cont.tot[f]=[0,0,0]});
  if(S.crea.brief==null)S.crea.brief=BRIEF_DEF;if(S.crea.criterios==null)S.crea.criterios="";S.crea.creadores.forEach(c=>{if(CRE_OLD[c.tipo])c.tipo=CRE_OLD[c.tipo]});
@@ -953,13 +1132,17 @@ const AREAS={marca:["mapa",...MARCA_IDS],plan:["planq",...PLAN_IDS],contenido:["
 const areaOf=id=>Object.keys(AREAS).find(a=>AREAS[a].includes(id))||"marca";
 function setMes(j){planMes=calMes=adsMes=mesV=j}
 function subHead(id){const html=R[id]();const [hd,rest]=html.split("<!--/head-->");const lead=(hd.match(/<p class="lead">([\s\S]*?)<\/p>/)||[])[1]||"";return {lead,rest:rest||""}}
+const reqChip=sid=>{const ms=reqMiss(sid);return ms.length?`<span class="own miss">${ms.length===1?"Falta 1 dato obligatorio":`Faltan ${ms.length} datos obligatorios`}</span>`:`<span class="own ok">✓ Obligatorios completos</span>`};
 function renderStep(sid){const s=STEPS.find(x=>x[0]===sid),i=STEP_IDS.indexOf(sid),one=s[3].length===1;const first=subHead(s[3][0]);
- const lead=s[4]||first.lead;let html=`<div class="shd"><p class="ov">${MARCA_IDS.includes(sid)?`<a href="#mapa">Marca</a> · ${MARCA_IDS.indexOf(sid)+1} de ${MARCA_IDS.length}`:`<a href="#planq">Plan del trimestre</a> · ${PLAN_IDS.indexOf(sid)+1} de ${PLAN_IDS.length}`}</p><h1>${esc(s[1])}.</h1><div class="meta"><span class="own">Responsable: ${s[2]}</span>${S.aprobada?`<span class="own" style="background:#E6F6EC;color:#0E7C3E">Aprobada · versión ${S.version||1}</span>`:""}</div>${lead?`<p class="lead">${lead}</p>`:""}</div>`;
+ const G=MARCA_IDS.includes(sid)?MARCA_IDS:PLAN_IDS,gi=G.indexOf(sid),I=stepInfo(sid);
+ const lead=s[4]||first.lead;const chip=I.rq.length?`<span class="reqchip" data-step="${sid}">${reqChip(sid)}</span>`:"";
+ let html=`<div class="shd"><p class="ov">${G===MARCA_IDS?`<a href="#mapa">Marca</a>`:`<a href="#planq">Plan del trimestre</a>`} · paso ${gi+1} de ${G.length}</p><h1>${esc(s[1])}.</h1>${lead?`<p class="lead">${lead}</p>`:""}<div class="meta"><span class="who">Lo completa: <b>${s[2]}</b></span>${chip}${S.aprobada?`<span class="own ok">Aprobada · versión ${S.version||1}</span>`:""}${I.rq.length?`<span class="legend"><abbr class="rq" aria-hidden="true">*</abbr> necesario para presentar</span>`:""}</div></div>`;
  const fr=S.aprobada&&sid!=="cierre";
  if(S.aprobada)html+=`<div class="frozenbar">Estrategia aprobada el ${new Date(S.aprobada.ts).toLocaleDateString("es-AR")}${S.aprobada.por?` por ${esc(S.aprobada.por)}`:""}: queda de solo lectura. <button type="button" class="sm" id="nuevaVer">Abrir una nueva versión para cambiarla</button></div>${fr?'<fieldset class="frozen" disabled>':""}`;
- s[3].forEach((sub,k)=>{const p=k===0?first:subHead(sub);const sx=SECS.find(x=>x[0]===sub);html+=(one?"":`<div class="subhd"><h2>${esc(sx[1])}.</h2>${k>0&&p.lead?`<p class="lead">${p.lead}</p>`:""}</div>`)+wrapBlocks("<!--/head-->"+p.rest)+(k>0&&(S.notas[sub]||{}).txt?noteBlk(sub):"")});html+=noteBlk(s[3][0]);
+ const apr=()=>{if(S.aprobada)return "";const er=checks().filter(x=>x[0]==="err");return `<div class="blk paso"><h3>Aprobar la estrategia.</h3><p class="lead">Cuando el cliente la aprueba, queda congelada como versión ${S.version||1}: lo mensual se arma encima sin cambiarla. Si después hace falta cambiar algo, se abre una versión nueva.</p><button type="button" class="pri" id="aprEst"${isPM()&&!er.length?"":" disabled"}>Aprobar la estrategia</button><p class="hint" id="aprHint" aria-live="polite">${aprTxt(er)}</p></div>`};
+ if(sid==="cierre"){html+=`<div class="blk ready"><h3>Antes de presentar.</h3><div id="checks"></div></div><div class="pasos">`+s[3].map((sub,k)=>wrapBlocks("<!--/head-->"+(k===0?first:subHead(sub)).rest)).join("")+(fr?"":apr())+`</div>`+noteBlk("pend")}
+ else{s[3].forEach((sub,k)=>{const p=k===0?first:subHead(sub);const sx=SECS.find(x=>x[0]===sub);html+=(one?"":`<div class="subhd"><h2>${esc(sx[1])}.</h2>${k>0&&p.lead?`<p class="lead">${p.lead}</p>`:""}</div>`)+wrapBlocks("<!--/head-->"+p.rest)+(k>0&&(S.notas[sub]||{}).txt?noteBlk(sub):"")});html+=noteBlk(s[3][0])}
  if(fr)html+=`</fieldset>`;
- if(sid==="cierre"&&!S.aprobada)html+=`<div class="blk"><h3>Aprobar la estrategia</h3><p class="lead" style="margin:0 0 10px">Cuando el cliente la aprueba, la estrategia queda congelada como versión ${S.version||1}: lo mensual se arma encima sin cambiarla. Si después hace falta cambiar algo, se abre una versión nueva.</p>${(()=>{const er=checks().filter(x=>x[0]==="err");return `<button type="button" class="pri" id="aprEst"${isPM()&&!er.length?"":" disabled"}>Aprobar la estrategia</button>${!isPM()?`<p class="hint">Solo ${esc(S.equipo.pm)} aprueba la estrategia.</p>`:er.length?`<p class="hint">Faltan ${er.length} ${er.length===1?"dato obligatorio":"datos obligatorios"}: ${er.slice(0,3).map(x=>esc(x[1])).join(" · ")}</p>`:""}`})()}</div>`;
  return html}
 function renderSec(id){id=stepOf(id);if(id==="com")return;let el=document.getElementById("s-"+id);if(!el){el=document.createElement("section");el.className="sec";el.id="s-"+id;$("#main").appendChild(el)}el.hidden=id!==cur;
  if(STEP_IDS.includes(id)){el.innerHTML=renderStep(id);if(["base","prev","research"].includes(id)&&!isPM()){el.querySelectorAll("input,select,textarea,button:not(.fold):not([data-gostep])").forEach(x=>{if(!x.closest("summary"))x.disabled=true});const h=el.querySelector("h1");h&&h.parentElement.insertAdjacentHTML("beforeend",`<p class="tip">Solo ${esc(S.equipo.pm)} (PM) completa esta parte. Podés leerla y dejar comentarios.</p>`)}const s=STEPS.find(x=>x[0]===id);if(s[3].includes("gen"))renderAI();if(s[3].includes("prod"))renderXL()}
@@ -970,22 +1153,27 @@ function labelInputs(root){root.querySelectorAll("input:not([type=hidden]):not([
  lab=lab||el.placeholder||el.dataset.k||"";if(lab)el.setAttribute("aria-label",lab.slice(0,80))})}
 function renderAll(){if(!S.proto.sem){S.proto.sem=semPreset(S.tipo,S.moneda);if(S.proto.u.corte!==""&&S.proto.u.corte!=null){S.proto.sem[0].rojo=S.proto.u.corte;S.proto.sem[0].verde=S.proto.u.graduar}}
  migrate();STEP_IDS.forEach(renderSec);["mapa","planq","estr","plan","cal","prodq","ads","mes"].forEach(renderSec);renderSide();derive()}
+const aprTxt=er=>!isPM()?`Solo ${esc(S.equipo.pm)} aprueba la estrategia.`:er.length?`Para aprobar ${er.length===1?"falta 1 dato":`faltan ${er.length} datos`}: están arriba, en “Antes de presentar”.`:"";
 function renderSide(){const area=areaOf(cur);
  document.querySelectorAll(".mods [data-mod]").forEach(b=>b.setAttribute("aria-current",b.dataset.mod===area?"page":"false"));const ms=$("#modSel");if(ms)ms.value=area;
- const err=(typeof checks==="function"?checks():[]).filter(x=>x[0]==="err").length;
- $("#ctx").innerHTML=`<b>${esc(S.cliente||"Estrategia sin nombre")}</b><span>${S.trimestre} ${esc(S.anio)} · ${TIPOS[S.tipo].l}${S.version>1?` · v${S.version}`:""}</span>${area==="marca"||area==="plan"?`<div class="bar"><i style="width:${marcaPct()}%"></i></div><span>${err?`Faltan ${err} ${err===1?"dato obligatorio":"datos obligatorios"}`:"Lista para presentar"}</span>`:""}`;
- const lk=(id,t,sm,ic)=>`<a href="#${id}" class="${ic==="✓"?"ok":""}"${cur===id?' aria-current="step"':""}><i>${ic}</i>${esc(t)}<small>${sm}</small></a>`;
- if(area==="marca")$("#side").innerHTML=`<div class="ph"><p>Marca</p>${lk("mapa","Lo que sabemos",marcaPct()+"%","◎")}${MARCA_IDS.map(id=>{const nd=NODOS.find(x=>x[0]===id),q=nd?nodoPct(nd):0,st=STEPS.find(x=>x[0]===id);return lk(id,st[1],q+"%",q===100?"✓":"")}).join("")}</div>`;
- else if(area==="plan")$("#side").innerHTML=`<div class="ph"><p>Plan del trimestre</p>${lk("planq","Resumen","","◎")}${PLAN_IDS.map(id=>{const st=STEPS.find(x=>x[0]===id),ok=stepState(st)==="ok";return lk(id,st[1],st[2],ok?"✓":"")}).join("")}</div>`;
+ const erL=(typeof checks==="function"?checks():[]).filter(x=>x[0]==="err"),err=erL.length,A=reqAll(),extra=Math.max(0,err-A.miss.length);
+ document.querySelectorAll(".reqchip").forEach(x=>x.innerHTML=reqChip(x.dataset.step));
+ const ab=$("#aprEst");if(ab){ab.disabled=!(isPM()&&!err);const h=$("#aprHint");if(h)h.textContent=aprTxt(erL)}
+ const segs=`<div class="segbar" role="img" aria-label="${A.ok} de ${A.tot} datos obligatorios">${REQ.filter(reqOn).map(r=>`<i class="${r.ok()?"on":""}"></i>`).join("")}</div>`;
+ $("#ctx").innerHTML=`<b>${esc(S.cliente||"Estrategia sin nombre")}</b><span>${S.trimestre} ${esc(S.anio)} · ${TIPOS[S.tipo].l}${S.version>1?` · v${S.version}`:""}</span>${area==="marca"||area==="plan"?`${segs}<span class="ctx-st${A.miss.length||extra?" miss":" ok"}">${A.miss.length?`Faltan ${falta(A.miss.length)} para presentar`:extra?`${extra} ${extra===1?"aviso frena":"avisos frenan"} la aprobación`:"✓ Lista para presentar"}</span>`:""}`;
+ const lk=(id,t,sm,ic,cls="")=>`<a href="#${id}" class="${cls}"${cur===id?' aria-current="step"':""}><i aria-hidden="true">${ic}</i><span class="pt">${esc(t)}</span>${sm?`<small>${sm}</small>`:""}</a>`;
+ const stepLk=(id,k)=>{const st=STEPS.find(x=>x[0]===id),I=stepInfo(id);return lk(id,st[1],I.ms.length?`${I.ms.length===1?"falta 1":"faltan "+I.ms.length}`:"",I.ok?"✓":String(k+1),I.ms.length?"miss":I.ok?"ok":"")};
+ if(area==="marca")$("#side").innerHTML=`<div class="ph"><p>Marca</p>${lk("mapa","Resumen de la marca","","◎","ov")}${MARCA_IDS.map(stepLk).join("")}</div>`;
+ else if(area==="plan")$("#side").innerHTML=`<div class="ph"><p>Plan del trimestre</p>${lk("planq","Resumen del plan","","◎","ov")}${PLAN_IDS.map(stepLk).join("")}</div>`;
  else $("#side").innerHTML=`<div class="ph"><p>${area==="mes"?"Resultados por mes":"Mes"}</p>${meses().map((m,j)=>`<a href="#${cur}" data-sidemes="${j}"${j===planMes?' aria-current="step"':""}><i>${j+1}</i>${esc(m)}<small>${estadoMes(j)}</small></a>`).join("")}</div>`;
  const f=$(".foot");const isStep=STEP_IDS.includes(cur);document.body.classList.toggle("isstep",isStep);$("#bPrev").hidden=!isStep;$("#bNext").hidden=!isStep;
- if(isStep){const G=MARCA_IDS.includes(cur)?MARCA_IDS:PLAN_IDS,i=G.indexOf(cur);$("#bPrev").disabled=false;$("#bPrev").textContent=i===0?"← Volver al resumen":"← Anterior";$("#bNext").textContent=i===G.length-1?(G===MARCA_IDS?"Ir al plan →":"Ir al mes →"):"Siguiente →";$("#footInfo").textContent=`${G===MARCA_IDS?"Marca":"Plan"} · ${STEPS.find(x=>x[0]===cur)[1]}`}
+ if(isStep){const G=MARCA_IDS.includes(cur)?MARCA_IDS:PLAN_IDS,i=G.indexOf(cur);$("#bPrev").disabled=false;$("#bPrev").textContent=i===0?"← Resumen":"← Anterior";const nx=i<G.length-1?STEPS.find(x=>x[0]===G[i+1])[1]:"";$("#bNext").innerHTML=i===G.length-1?(G===MARCA_IDS?"Seguir con el plan →":"Ir al mes →"):`Siguiente<span class="nx">: ${esc(nx)}</span> →`;$("#footInfo").textContent=`${G===MARCA_IDS?"Marca":"Plan"} · ${STEPS.find(x=>x[0]===cur)[1]}`}
  else $("#footInfo").textContent=({estr:"Mes · estrategia",mapa:"Marca",planq:"Plan del trimestre",plan:"Mes · piezas",cal:"Mes · calendario",prodq:"Mes · producción",ads:"Mes · pauta",mes:"Resultados"})[cur]+" · "+meses()[planMes]}
 const MODS=["mapa","planq","estr","plan","cal","prodq","ads","mes"];
 function go(id,scroll=true){id=stepOf(id);if(id==="inicio")id="mapa";if(id==="com")id="plan";if(!MODS.includes(id)&&!STEP_IDS.includes(id))id="partida";cur=id;[...STEP_IDS,...MODS].forEach(x=>{const e=document.getElementById("s-"+x);if(e)e.hidden=x!==id});if(MODS.includes(id))renderSec(id);if(!["plan","cal","prodq"].includes(id)&&drawerId){drawerId=null;renderDrawer()}renderSide();if(scroll)window.scrollTo({top:0});if(innerWidth<900){const c=document.querySelector(".ph a[aria-current]");if(c)c.parentElement.parentElement.scrollLeft=c.offsetLeft-20}try{if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}catch(e){}}
 addEventListener("hashchange",()=>go(location.hash.slice(1)));
 $("#bPrev").onclick=()=>{const G=MARCA_IDS.includes(cur)?MARCA_IDS:PLAN_IDS,i=G.indexOf(cur);go(i>0?G[i-1]:(G===MARCA_IDS?"mapa":"planq"))};
-$("#bNext").onclick=()=>{const G=MARCA_IDS.includes(cur)?MARCA_IDS:PLAN_IDS,i=G.indexOf(cur),paso=STEPS.find(x=>x[0]===cur)[1];go(i<G.length-1?G[i+1]:(G===MARCA_IDS?"planq":"plan"));fbNudge(paso)};
+$("#bNext").onclick=()=>{const G=MARCA_IDS.includes(cur)?MARCA_IDS:PLAN_IDS,i=G.indexOf(cur),paso=STEPS.find(x=>x[0]===cur)[1],ms=reqMiss(cur);go(i<G.length-1?G[i+1]:(G===MARCA_IDS?"planq":"plan"));if(ms.length)toast(`En ${paso.toLowerCase()} quedó pendiente: ${ms.map(r=>r.l.toLowerCase()).join(", ")}. Lo completás cuando lo tengas.`);fbNudge(paso)};
 function fbNudge(paso){if(!db||S.ejemplo)return;const k=`fbn-${docId()}-${paso}`;try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(e){}
  let el=$("#fbNudge");if(!el){el=document.createElement("div");el.id="fbNudge";el.className="fbnudge";el.setAttribute("role","status");document.body.appendChild(el)}
  el.innerHTML=`<span>¿Algo para mejorar en <b>${esc(paso)}</b>?</span><button type="button" class="sm vio" id="fbnYes">Dejar feedback</button><button type="button" class="sm" id="fbnNo" aria-label="Ahora no">Ahora no</button>`;el.hidden=false;
@@ -1046,7 +1234,8 @@ function derive(){const t=TIPOS[S.tipo],m=meses();
  const rg=$("#reglas");if(rg)rg.innerHTML=reglas().map(r=>`<li>${esc(r)}</li>`).join("");
  const oo=$("#onoff");if(oo){const L=onoff();oo.innerHTML=L.length?L.map(r=>`<tr><td><b>${esc(r.nombre)}</b><br><small>${esc(r.fecha)}</small></td><td>${r.d3}</td><td>${r.d1}</td><td>${r.p1}</td><td>${r.p7}</td></tr>`).join(""):`<tr><td colspan="5" class="hint">Cargá eventos con fecha.</td></tr>`}
  if(cur==="cal")renderCal();
- const ck=$("#checks");if(ck){const c=checks();ck.innerHTML=c.length?`<div class="tip"><b>Antes de generar, revisá:</b><ul style="margin:6px 0 0;padding-left:18px">${c.map(x=>`<li class="${x[0]}">${esc(x[1])}</li>`).join("")}</ul></div>`:`<div class="tip okc"><b>Todo completo.</b> Listo para redactar.</div>`}}
+ const ck=$("#checks");if(ck){const c=checks();const er=c.filter(x=>x[0]==="err"),rest=c.filter(x=>x[0]!=="err"),li=x=>{const r=REQ.find(q=>q.msg===x[1]);return `<li class="${x[0]}">${r?`<button type="button" class="lnk" data-gofield="${r.k}">${esc(x[1])}</button>`:esc(x[1])}</li>`};
+  ck.innerHTML=(er.length?`<p class="rd-h err">${er.length===1?"1 dato frena":`${er.length} datos frenan`} la presentación</p><ul class="chkl">${er.map(li).join("")}</ul>`:`<p class="rd-h ok">✓ Tiene todo lo necesario para presentar.</p>`)+(rest.length?`<details class="mas"><summary>${rest.length} ${rest.length===1?"aviso para revisar":"avisos para revisar"} (no frenan)</summary><div class="mas-b"><ul class="chkl">${rest.map(li).join("")}</ul></div></details>`:"")}}
 function funMix(j){const al=S.cont.alloc[j]||{},acc={};let tot=0;S.cont.pil.forEach(p=>{const c=pilCfg(p),fs=c.funnel.length?c.funnel:["Atracción"],q=[...FEED,"Coautoría"].reduce((x,f)=>x+n(al[p]?.[f]),0);fs.forEach(f=>acc[f]=(acc[f]||0)+q/fs.length);tot+=q});const o={};FUN.forEach(f=>o[f]=tot?Math.round((acc[f]||0)/tot*100):0);return o}
 const addDays=(d,k)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+k);return x};
 const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
@@ -1124,14 +1313,8 @@ function onoff(){const add=(d,k)=>{const x=new Date(d+"T12:00:00");x.setDate(x.g
  return S.eventos.filter(e=>e.fecha&&e.nombre&&(e.descuento||/comercial|E1/.test(e.tipo||"Fecha comercial"))).sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(e=>({nombre:e.nombre,fecha:new Date(e.fecha+"T12:00:00").toLocaleDateString("es-AR",{day:"2-digit",month:"long"}),
   d3:`${add(e.fecha,-3)} · anuncios aprobados y en pausa`,d1:`${add(e.fecha,-1)} · encender promo, rampa ≤20%/día`,p1:`${add(e.fecha,1)} · apagar promo, volver a base`,p7:`${add(e.fecha,7)} · medir piso de ventas post evento`}))}
 function checks(){const c=[],t=S.tipo;
- if(!S.cliente)c.push(["err","Falta el nombre del cliente."]);
- if(!S.drive)c.push(["err","Falta la carpeta de Drive del cliente."]);
- if(!(S.cont.redes||[]).length)c.push(["err","No hay plataformas contratadas."]);
- if(!S.prev.funciono||!S.prev.inversion)c.push(["err","Falta la lectura del trimestre anterior (inversión, qué funcionó y qué no)."]);
- if(!S.research.publico||!S.research.producto)c.push(["err","Falta público objetivo o producto en el research."]);
- if(!S.obj.negocio)c.push(["err","Falta el objetivo de negocio del trimestre."]);
- if(t==="ecommerce"&&!S.pauta.margen)c.push(["err","E-commerce sin margen bruto: no se puede calcular CPA máximo ni ROAS de equilibrio."]);
- if(!S.pend.some(p=>p.tarea&&p.fecha))c.push(["err","Faltan pendientes del cliente con fecha."]);
+ REQ.filter(r=>reqOn(r)&&!r.ok()).forEach(r=>c.push(["err",r.msg]));
+ {const E=estim(),U=evU();meses().forEach((mm,j)=>{const meta=metaNum(S.obj.meses[j].meta),est=Math.round(E[j].res||0);if(meta&&est&&est<meta*.9)c.push(["warn",`En ${mm.toLowerCase()} la pauta estima ${est} ${U[1]} y la meta es ${meta}: revisá inversión o costo objetivo, o ajustá la meta.`])})}
  if(contrib()>0){const E=estim(),be=E[0].be;E.forEach((e,j)=>{if(e.roas>0&&e.roas<be)c.push(["err",`La estimación de ${meses()[j].toLowerCase()} da ROAS ${fmt(e.roas,2)}, debajo del equilibrio (${fmt(be,2)}): con esos números la pauta pierde plata. Revisá inversión, costo por resultado, conversión o ticket.`])})}
  [0,1,2].forEach(j=>{const al=S.cont.alloc[j]||{};FMTS.forEach(f=>{const a=S.cont.pil.reduce((s,p)=>s+n(al[p]?.[f]),0);if(a!==n(S.cont.tot[f][j]))c.push(["warn",`${meses()[j]}: ${f} tiene ${a} asignados a pilares y el plan dice ${n(S.cont.tot[f][j])}.`])})});
  S.cont.pil.forEach(p=>{if(!Object.keys(pilCfg(p).ang).length)c.push(["warn",`El pilar ${p} no tiene ángulos.`])});
@@ -1756,7 +1939,7 @@ function showBackup(b){const D=backupDiff(b);if(!D.keys.length&&!D.ps.length&&!D
  $("#bkYes").onclick=()=>{D.keys.forEach(k=>{const conf=[];S[k]=merge3(b.saved[k]===undefined?undefined:JSON.parse(b.saved[k]),b.S[k],S[k],k,conf)});if(D.ps.length||D.del.length){S.plan=S.plan||{pieces:[]};const loc=new Map(S.plan.pieces.map(p=>[p.id,p]));D.ps.forEach(p=>loc.set(p.id,p));D.del.forEach(id=>loc.delete(id));S.plan.pieces=[...loc.values()]}
   migrate();m.hidden=true;try{localStorage.removeItem("em-backup")}catch(e){}renderAll();save(false);toast("Recuperaste tus cambios.")};$("#bkNo").onclick=()=>{try{localStorage.removeItem("em-backup")}catch(e){}m.hidden=true}}
 function listDrafts(){db.collection("estrategias").onSnapshot(sn=>{const sel=$("#drafts"),cv=sel.value;const items=sn.docs.map(d=>({id:d.id,v:d.data()||{}})).filter(x=>x.v.cliente).sort((a,b)=>(a.v.cliente||"").localeCompare(b.v.cliente||""));
- sel.innerHTML=`<option value="">Abrir estrategia (${items.length})…</option>`+items.map(x=>`<option value="${esc(x.id)}">${esc(x.v.cliente)} · ${esc(x.v.trimestre)} ${esc(x.v.anio)}</option>`).join("");sel.value=cv;sel._items=items;DRAFTS=items;const pb=$("#prevEstBox");if(pb&&!prevEst)pb.innerHTML=prevEstHTML()},()=>{})}
+ sel.innerHTML=`<option value="">Abrir (${items.length})…</option>`+items.map(x=>`<option value="${esc(x.id)}">${esc(x.v.cliente)} · ${esc(x.v.trimestre)} ${esc(x.v.anio)}</option>`).join("");sel.value=cv;sel._items=items;DRAFTS=items;const pb=$("#prevEstBox");if(pb&&!prevEst)pb.innerHTML=prevEstHTML()},()=>{})}
 const hayPend=()=>!S.ejemplo&&S.cliente&&(pendKeys().length||pendPieces().up.length||pendPieces().del.length);
 async function duplicarEst(q,a){if(hayPend())await save(false);const o=S,c=JSON.parse(JSON.stringify(o));unsubscribe();
  const cier=(o.ciclo||[]).filter(x=>x&&x.cerrado),apr=cier.flatMap(x=>[...(x.aprendOk||[]),x.notas].filter(Boolean)),nov=cier.map(x=>x.novedades).filter(Boolean);
@@ -2112,14 +2295,46 @@ const nodoPct=nd=>{const c=nd[3]();return Math.round(c.filter(Boolean).length/c.
 const NODOS_M=()=>NODOS.filter(x=>MARCA_IDS.includes(x[0]));const marcaPct=()=>{const L=NODOS_M();return Math.round(L.reduce((a,nd)=>a+nodoPct(nd),0)/L.length)};
 function goSub(sub){go(sub);setTimeout(()=>{const sx=SECS.find(x=>x[0]===sub);if(!sx)return;const h=[...document.querySelectorAll(`#s-${stepOf(sub)} .subhd h2, #s-${stepOf(sub)} .shd h1`)].find(x=>x.textContent.replace(/\.$/,"")===sx[1]);if(h&&h.closest(".subhd"))h.scrollIntoView({block:"start",behavior:"smooth"})},60)}
 let mapaSel=null;
-R.mapa=()=>{const NM=NODOS_M(),tot=marcaPct(),sel=(mapaSel&&MARCA_IDS.includes(mapaSel)?mapaSel:null)||NM.find(nd=>nodoPct(nd)<100)?.[0]||"base",nd=NM.find(x=>x[0]===sel),p=nodoPct(nd),falt=nd[3]();
- const N=NM.length,H=N*58,ys=NM.map((_,i)=>29+i*58);
- return `<div class="mapa"><div class="mapa-h"><div><p class="ov">Marca</p><h1>Lo que sabemos de ${esc(S.cliente||"la marca")}.</h1><p class="lead">Con esto se arman el plan, el calendario y la presentación. Tocá un tema para completarlo.</p></div>${S.aprobada?`<span class="tg e-aprobada">Aprobada · versión ${S.version||1}</span>`:""}</div>
- <div class="mapa-b"><div class="mapa-core"><div class="ring" style="--p:${tot}"><span>${tot}%</span></div><b>${esc(S.cliente||"Sin nombre")}</b><small>${esc(TIPOS[S.tipo].l)} · ${S.trimestre} ${esc(S.anio)}</small></div>
- <svg class="mapa-l" viewBox="0 0 120 ${H}" preserveAspectRatio="none" aria-hidden="true">${ys.map((y,i)=>`<path d="M0 ${H/2} C60 ${H/2} 60 ${y} 120 ${y}" class="${nodoPct(NM[i])===100?"on":""}"/>`).join("")}</svg>
- <div class="nodos">${NM.map(x=>{const q=nodoPct(x);return `<button type="button" class="nodo${x[0]===sel?" sel":""}${q===100?" ok":""}" data-nodo="${x[0]}"><i>${q===100?"✓":""}</i><span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span><em>${q}%</em></button>`}).join("")}</div>
- <aside class="nodo-p"><p class="ov">${p===100?"Completo":"Falta completar"}</p><h3>${esc(nd[1])}.</h3><div class="bar"><i style="width:${p}%"></i></div><p class="hint" style="margin:8px 0 12px">${esc(nd[2])}. ${falt.filter(Boolean).length} de ${falt.length} datos cargados.</p>
- <button type="button" class="pri" data-gosub="${sel}">${p?"Abrir y revisar":"Completar ahora"}</button>${tot===100?`<button type="button" class="sm" data-gosub="planq" style="width:100%;margin-top:8px">Seguir con el plan →</button>`:""}</aside></div></div>`};
+/* ---------- v3: obligatorios (una sola fuente para asteriscos, progreso, avisos y aprobación) ---------- */
+const REQ=[
+ {s:"base",k:"cliente",l:"Nombre del cliente",msg:"Falta el nombre del cliente.",ok:()=>!!String(S.cliente||"").trim()},
+ {s:"base",k:"drive",l:"Carpeta de Drive",msg:"Falta la carpeta de Drive del cliente.",ok:()=>!!String(S.drive||"").trim()},
+ {s:"base",k:"__redes",l:"Plataformas contratadas",msg:"No hay plataformas contratadas.",ok:()=>(S.cont.redes||[]).length>0},
+ {s:"prev",when:()=>!S.prev.primera,k:"prev.inversion",l:"Inversión anterior",msg:"Falta la inversión del trimestre anterior.",ok:()=>!!S.prev.inversion},
+ {s:"prev",when:()=>!S.prev.primera,k:"prev.resultados",l:"Resultados anteriores",msg:"Faltan los resultados del trimestre anterior.",ok:()=>!!S.prev.resultados},
+ {s:"prev",when:()=>!S.prev.primera,k:"prev.funciono",l:"Qué funcionó",msg:"Falta qué funcionó el trimestre anterior.",ok:()=>!!String(S.prev.funciono||"").trim()},
+ {s:"prev",when:()=>!S.prev.primera,k:"prev.nofunciono",l:"Qué no funcionó",msg:"Falta qué no funcionó el trimestre anterior.",ok:()=>!!String(S.prev.nofunciono||"").trim()},
+ {s:"research",k:"research.publico",l:"Público objetivo",msg:"Falta el público objetivo.",ok:()=>!!String(S.research.publico||"").trim()},
+ {s:"research",k:"research.producto",l:"Producto o servicio",msg:"Falta el producto o servicio.",ok:()=>!!String(S.research.producto||"").trim()},
+ {s:"research",k:"research.propuesta",l:"Propuesta de valor",msg:"Falta la propuesta de valor.",ok:()=>!!String(S.research.propuesta||"").trim()},
+ {s:"crea",k:"__jor",l:"Jornadas de contenido",msg:"Faltan las jornadas de contenido de algún mes (cuántas y quién las hace).",ok:()=>meses().every(mm=>(S.cont.jornadas||[]).some(r=>r.mes===mm&&(r.nombre||r.resuelve)))},
+ {s:"obj",k:"obj.negocio",l:"Objetivo del trimestre",msg:"Falta el objetivo de negocio del trimestre.",ok:()=>!!String(S.obj.negocio||"").trim()},
+ {s:"obj",k:"pauta.margen",l:"Margen",msg:"E-commerce sin margen: no se puede calcular el costo máximo por venta ni el ROAS de equilibrio.",ok:()=>!!S.pauta.margen,when:()=>S.tipo==="ecommerce"},
+ {s:"cierre",k:"__pend",l:"Un pendiente con fecha",msg:"Falta al menos un pendiente del cliente con fecha.",ok:()=>S.pend.some(p=>p.tarea&&p.fecha)}];
+const reqOn=r=>!r.when||r.when();
+const isReq=k=>REQ.some(r=>r.k===k&&reqOn(r));
+const reqOf=sid=>REQ.filter(r=>r.s===sid&&reqOn(r));
+const reqMiss=sid=>reqOf(sid).filter(r=>!r.ok());
+const reqAll=ids=>{const L=REQ.filter(r=>reqOn(r)&&(!ids||ids.includes(r.s)));return {tot:L.length,ok:L.filter(r=>r.ok()).length,miss:L.filter(r=>!r.ok())}};
+/* estado de un paso: ok si sus obligatorios están; si no tiene, ok cuando ya tiene algo cargado */
+function stepInfo(id){const st=STEPS.find(x=>x[0]===id),rq=reqOf(id),ms=rq.filter(r=>!r.ok()),nd=NODOS.find(x=>x[0]===id),q=nd?nodoPct(nd):null,touched=st?stepState(st)!=="":false;return {rq,ms,q,touched,ok:rq.length?!ms.length:q!=null?q===100:stepState(st)==="ok"}}
+const fieldEl=k=>k==="__jor"?(document.querySelector('#s-crea [data-k^="cont.jornadas."]')||document.querySelector('#s-crea [data-add="cont.jornadas"]')):k==="__redes"?document.querySelector("#s-base [data-red]"):k==="__pend"?(document.querySelector('#s-cierre [data-k^="pend."]')||document.querySelector('#s-cierre [data-add="pend"]')):document.querySelector(`#main [data-k="${CSS.escape(k)}"]`);
+function markField(el,bad){const lab=el&&el.closest("label.f");if(!lab)return;lab.classList.toggle("bad",bad);el.setAttribute("aria-invalid",bad?"true":"false");const m=lab.querySelector(".ferr");if(m)m.textContent=bad?"Completalo para poder presentar la estrategia.":""}
+function goField(k){const r=REQ.find(x=>x.k===k);if(!r)return;go(r.s);setTimeout(()=>{const el=fieldEl(k);if(!el)return;const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});el.focus({preventScroll:true});if(!/^__/.test(k)&&!String(el.value||"").trim())markField(el,true)},80)}
+const falta=n=>`${n} ${n===1?"dato":"datos"}`;
+R.mapa=()=>{const A=reqAll(MARCA_IDS),pct=A.tot?Math.round(A.ok/A.tot*100):100,first=A.miss[0],nom=esc(S.cliente||"la marca");
+ const fila=(id,i)=>{const st=STEPS.find(x=>x[0]===id),I=stepInfo(id),nd=NODOS.find(x=>x[0]===id),q=nd?nodoPct(nd):0;
+  const est=I.ms.length?`<span class="mk-st miss">${I.ms.length===1?"Falta 1":"Faltan "+I.ms.length}</span>`:I.ok?`<span class="mk-st ok">Listo</span>`:q?`<span class="mk-st">Empezado</span>`:`<span class="mk-st">Sin cargar</span>`;
+  return `<li class="mk-i${I.ms.length?" miss":I.ok?" ok":""}"><button type="button" class="mk-row" data-gosub="${id}"><i class="mk-n" aria-hidden="true">${I.ok?"✓":i+1}</i><span class="mk-t"><b>${esc(st[1])}</b><small>${esc(st[4])}</small></span><span class="mk-bar" title="${q}% cargado" aria-label="${q}% cargado"><i style="width:${q}%"></i></span>${est}</button>${I.ms.length?`<p class="mk-f">Para presentar falta: ${I.ms.map(r=>`<button type="button" class="lnk" data-gofield="${r.k}">${esc(r.l)}</button>`).join(", ")}.</p>`:""}</li>`};
+ return `<div class="shd"><p class="ov">Marca</p><h1>Lo que sabemos de ${nom}.</h1><p class="lead">Con esto se arman el plan y la presentación. Lo marcado con * es lo único que frena; lo demás suma detalle.</p></div>
+ <section class="mk-hero"><div class="mk-ring" style="--p:${pct}" role="img" aria-label="${A.ok} de ${A.tot} datos obligatorios de la marca"><span><b>${A.ok}</b><small>de ${A.tot}</small></span></div>
+ <div class="mk-ht"><h2>${A.miss.length?`Faltan ${falta(A.miss.length)} de la marca.`:`La marca tiene todo lo necesario.`}</h2><p>${A.miss.length?`Arrancá por ${esc(STEPS.find(x=>x[0]===first.s)[1].toLowerCase())}: te llevamos directo al campo.`:`Revisá el detalle si querés sumar contexto, o seguí con el plan del trimestre.`}</p>
+ <div class="mk-ha">${first?`<button type="button" class="pri" data-gofield="${first.k}">Completar: ${esc(first.l)}</button><button type="button" class="sm" data-gosub="planq">Ver el plan</button>`:`<button type="button" class="pri" data-gosub="planq">Seguir con el plan</button>`}${S.aprobada?`<span class="tg e-aprobada">Aprobada · versión ${S.version||1}</span>`:""}</div></div></section>
+ <ol class="mk-list">${MARCA_IDS.map(fila).join("")}</ol>`};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-gofield]");if(b){e.preventDefault();goField(b.dataset.gofield)}});
+/* validación en línea: al salir de un obligatorio vacío se marca; al escribir se limpia */
+document.addEventListener("focusout",e=>{const el=e.target;if(!el.dataset||!el.dataset.k||!el.closest("label.f.req"))return;markField(el,!String(el.value||"").trim())});
+document.addEventListener("input",e=>{const el=e.target;if(el.dataset&&el.dataset.k&&el.closest("label.f.bad")&&String(el.value||"").trim())markField(el,false)});
 function proximas(n){const P=(S.plan?.pieces||[]).filter(p=>p.fecha&&p.estado!=="descartada"&&p.origen!=="Pauta").sort((a,b)=>a.fecha.localeCompare(b.fecha));const hoy=ymd(new Date()),fut=P.filter(p=>p.fecha>=hoy);return (fut.length?fut:P.filter(p=>p.j===planMes)).slice(0,n)}
 function miRol(){const me=nom1().toLowerCase();if(!me)return "";const E=S.equipo||{};return ["pm","social","paid","diseno","audiovisual"].find(k=>(E[k]||"").toLowerCase().split(/\s+/)[0]===me)||""}
 function sigue(){const out=[],j=planMes,m=meses(),P=(S.plan?.pieces||[]).filter(p=>p.j===j&&p.origen!=="Pauta"),me=nom1().toLowerCase(),rol=miRol();
@@ -2154,23 +2369,30 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-nodo],[dat
  if(d.hq){const q=d.hq;if(q==="ideasIA"){go("plan");setTimeout(()=>$("#pIdeas")?.click(),80)}else if(q==="mes"){setMes(planMes);go("mes")}else if(q==="gen")goSub("gen");else go(q)}});
 const metaNum=t=>{const m=String(t||"").replace(/\./g,"").match(/\d+/);return m?+m[0]:0};
 R.planq=()=>{const m=meses(),E=estim(),NC=negCalc(),U=evU(),ct=contrib(),tk=n(S.pauta.ticket),pb=S.cont.planBase,FF=[...FEED,"Coautoría"],feed=FF.reduce((a,f)=>a+n((S.cont.tot[f]||[])[0]),0),fm=funMix(0),ck=checks(),err=ck.filter(x=>x[0]==="err"),warn=ck.filter(x=>x[0]==="warn");
- const sp=S.pauta.split||{},ev=evPrin();
- const filas=m.map((mm,j)=>{const meta=metaNum(S.obj.meses[j].meta),est=Math.round(E[j].res||0),eq=Math.ceil(NC[j].ventasEq||0),cierra=!meta||!est||(U[2]?est>=meta*.9:true);return `<tr><td><b>${mm}</b><small>${esc(S.obj.meses[j].foco||"Sin foco")}</small></td><td class="num">${meta||"–"}</td><td class="num">${est||"–"}</td><td class="num">${U[2]&&eq?eq:"–"}</td><td>${!meta||!est?`<span class="hint">—</span>`:cierra?`<span class="sem ok">Cierra</span>`:`<span class="sem no">La pauta estima ${est}</span>`}</td></tr>`}).join("");
- return `<div class="shd"><p class="ov">Plan del trimestre</p><h1>${esc(S.obj.negocio||"Falta el objetivo del trimestre")}${S.obj.negocio&&!/[.!?]$/.test(S.obj.negocio)?".":""}</h1><div class="meta">${S.aprobada?`<span class="own" style="background:#E6F6EC;color:#0E7C3E">Aprobada · versión ${S.version||1}</span>`:`<span class="own">Lo arma la PM con Social y Paid</span>`}</div></div>
+ const sp=S.pauta.split||{},ev=evPrin(),cap=t=>t?t[0].toUpperCase()+t.slice(1):"";
+ const M=m.map((mm,j)=>{const meta=metaNum(S.obj.meses[j].meta),est=Math.round(E[j].res||0),eq=U[2]?Math.ceil(NC[j].ventasEq||0):0;return {mm,j,foco:S.obj.meses[j].foco,meta,est,eq,llega:!meta||!est?null:est>=meta*.9}});
+ const noLl=M.filter(x=>x.llega===false),sMeta=M.reduce((a,x)=>a+x.meta,0),sEst=M.reduce((a,x)=>a+x.est,0),inv=S.pauta.inv.reduce((a,x)=>a+n(x),0);
+ const st=err.length?{c:"miss",t:`Faltan ${falta(err.length)} para presentar`,s:err.slice(0,2).map(x=>esc(x[1])).join(" "),b:`<button type="button" class="pri" data-gosub="cierre">Ver qué falta</button>`}
+  :noLl.length?{c:"aviso",t:"Se puede presentar, con un aviso",s:`En ${noLl.map(x=>x.mm.toLowerCase()).join(" y ")} la pauta estima menos que la meta. Revisá inversión o costo objetivo, o bajá la meta.`,b:`<button type="button" class="sm" data-gosub="pauta">Revisar la pauta</button><button type="button" class="pri" data-gosub="cierre">Armar la presentación</button>`}
+  :{c:"ok",t:"Lista para presentar",s:warn.length?`${warn.length} ${warn.length===1?"aviso":"avisos"} menores para revisar en Presentación.`:"Sin avisos.",b:`<button type="button" class="pri" data-gosub="cierre">${S.aprobada?"Ver presentación":"Armar la presentación"}</button>`};
+ const mes=x=>{const w=x.meta?Math.min(100,Math.round(x.est/x.meta*100)):0;return `<article class="pqm${x.llega===false?" no":x.llega?" si":""}"><header><h3>${esc(x.mm)}</h3>${x.llega===null?`<span class="pqtag">Sin datos</span>`:x.llega?`<span class="pqtag si">✓ Llega</span>`:`<span class="pqtag no">▼ No llega</span>`}</header><p class="pqm-f">${x.foco?esc(x.foco):`<button type="button" class="lnk" data-gosub="obj">Cargar el foco del mes</button>`}</p>
+  <div class="pqm-n"><div><small>Meta</small><b>${x.meta||"–"}</b></div><div><small>Estima la pauta</small><b>${x.est||"–"}</b></div>${U[2]?`<div><small>Para no perder</small><b>${x.eq||"–"}</b></div>`:""}</div>
+  <div class="pqm-bar" role="img" aria-label="${x.meta?`La pauta estima ${w}% de la meta`:"Sin meta cargada"}"><i style="width:${w}%"></i></div><small class="pqm-u">${esc(U[1])}</small></article>`};
+ const goal=S.obj.negocio?esc(S.obj.negocio)+(!/[.!?]$/.test(S.obj.negocio)?".":""):"";
+ return `<div class="shd pq-h"><p class="ov">Plan del trimestre · ${S.trimestre} ${esc(S.anio)}</p>${goal?`<h1>${goal}</h1>`:`<h1>Todavía no hay objetivo del trimestre.</h1><p class="lead">Es el titular del plan y de la presentación. <button type="button" class="lnk" data-gofield="obj.negocio">Escribirlo ahora</button></p>`}</div>
+ <div class="pq-st ${st.c}" role="status"><div><b>${st.t}</b><small>${st.s}</small></div><div class="pq-sta">${st.b}</div></div>
+ <section class="pq-nums" aria-label="El trimestre en números"><div><small>Inversión del trimestre</small><b>${inv?money(inv):"–"}</b></div><div><small>Meta del trimestre</small><b>${sMeta||"–"}</b><em>${esc(U[1])}</em></div><div><small>Estima la pauta</small><b>${sEst||"–"}</b><em class="${sMeta&&sEst?(sEst>=sMeta*.9?"up":"dn"):""}">${sMeta&&sEst?`${sEst>=sMeta?"▲":"▼"} ${Math.round(sEst/sMeta*100)}% de la meta`:esc(U[1])}</em></div><div><small>${U[2]?"Costo máximo por venta":"ROAS de equilibrio"}</small><b>${U[2]?(tk&&ct?money(tk*ct/100):"–"):(ct?fmt(100/ct,1):"–")}</b><em>${U[2]&&ct?`ROAS de equilibrio ${fmt(100/ct,1)}`:""}</em></div></section>
+ <div class="pq-ms">${M.map(mes).join("")}</div>
  <div class="pq">
- <section class="pqc pq1"><header><h2>Objetivo y números.</h2><button type="button" class="sm" data-gosub="obj">Editar</button></header>
-  <div class="pqn"><div><span>Costo máximo por venta</span><b>${tk&&ct?money(tk*ct/100):"–"}</b></div><div><span>ROAS de equilibrio</span><b>${ct?fmt(100/ct,1):"–"}</b></div><div><span>Inversión del trimestre</span><b>${S.pauta.inv.some(Boolean)?money(S.pauta.inv.reduce((a,x)=>a+n(x),0)):"–"}</b></div></div>
-  <div class="scroll"><table class="pqt"><thead><tr><th>Mes</th><th class="num">Meta</th><th class="num">${esc(U[1][0].toUpperCase()+U[1].slice(1))} estimadas</th><th class="num">Para no perder</th><th></th></tr></thead><tbody>${filas}</tbody></table></div></section>
  <section class="pqc"><header><h2>Contenido.</h2><button type="button" class="sm" data-gosub="cont">Editar</button></header>
-  <div class="pqn"><div><span>Feed por mes</span><b>${feed||"–"}</b><small>${pb&&pb.tipo===S.tipo?"Plan base "+NIVELES[pb.nivel].l.toLowerCase():"Sin plan base"}</small></div><div><span>Historias por mes</span><b>${n((S.cont.tot.Historia||[])[0])||"–"}</b></div><div><span>Días de publicación</span><b>${(S.cont.dias||[]).length}</b></div></div>
+  <p class="pq-line"><b>${feed||"–"}</b> piezas de feed y <b>${n((S.cont.tot.Historia||[])[0])||"–"}</b> historias por mes, en <b>${(S.cont.dias||[]).length}</b> días de publicación. ${(()=>{const J=(S.cont.jornadas||[]).filter(r=>r.nombre||r.resuelve);const q=[...new Set(J.map(r=>r.quien).filter(Boolean))];return J.length?`Se produce en <b>${J.length}</b> ${J.length===1?"jornada":"jornadas"} en el trimestre${q.length?` con ${esc(q.slice(0,3).join(", "))}`:""}.`:`<a href="#crea">Faltan las jornadas de contenido.</a>`})()}<small>${pb&&pb.tipo===S.tipo?"Plan base "+NIVELES[pb.nivel].l.toLowerCase():"Sin plan base"}</small></p>
   <div class="chips">${S.cont.pil.map(p=>`<span class="chip on">${esc(p)}</span>`).join("")}</div>
-  <div class="funbar">${FUN.map(f=>`<i style="flex:${fm[f]||0.01}" title="${f} ${fm[f]}%"><span>${f} ${fm[f]}%</span></i>`).join("")}</div><p class="hint">Meta del plan base: ${FUN.map(f=>`${f} ${n(S.cont.funMeta?.[f])}%`).join(" · ")}</p></section>
+  <div class="funbar" role="img" aria-label="Mix del funnel: ${FUN.map(f=>`${f} ${fm[f]||0}%`).join(", ")}">${FUN.map(f=>`<i style="flex:${fm[f]||0.01}" title="${f} ${fm[f]}%"><span>${f} ${fm[f]}%</span></i>`).join("")}</div><p class="hint">Meta del plan base: ${FUN.map(f=>`${f} ${n(S.cont.funMeta?.[f])}%`).join(", ")}.</p></section>
  <section class="pqc"><header><h2>Pauta.</h2><button type="button" class="sm" data-gosub="pauta">Editar</button></header>
-  <div class="pqn"><div><span>Evento principal</span><b class="sm">${esc(ev)}</b></div><div><span>${esc(U[0][0].toUpperCase()+U[0].slice(1))} objetivo</span><b class="sm">${S.pauta.cpr.some(Boolean)?m.map((mm,j)=>`${mm.slice(0,3)} ${S.pauta.cpr[j]?money(n(S.pauta.cpr[j])):"–"}`).join("<br>"):"–"}</b></div></div>
-  <div class="splitbar"><i style="flex:${n(sp.tst)||1}">Testing ${n(sp.tst)}%</i><i style="flex:${n(sp.esc)||1}">Escalado ${n(sp.esc)}%</i><i style="flex:${n(sp.prm)||1}">Promos ${n(sp.prm)}%</i></div>
+  <p class="pq-line">Optimiza a <b>${esc(ev)}</b>.<small>${cap(U[0])} objetivo: ${S.pauta.cpr.some(Boolean)?m.map((mm,j)=>`${mm.slice(0,3)} ${S.pauta.cpr[j]?money(n(S.pauta.cpr[j])):"–"}`).join(", "):"sin cargar"}</small></p>
+  <div class="splitbar" role="img" aria-label="Estructura: testing ${n(sp.tst)}%, escalado ${n(sp.esc)}%, promos ${n(sp.prm)}%"><i style="flex:${n(sp.tst)||1}">Testing ${n(sp.tst)}%</i><i style="flex:${n(sp.esc)||1}">Escalado ${n(sp.esc)}%</i><i style="flex:${n(sp.prm)||1}">Promos ${n(sp.prm)}%</i></div>
   <div class="pqlinks"><button type="button" class="lnk" data-gosub="cpauta">Creativos de pauta (${S.cpauta.rows.reduce((a,r)=>a+n(r.cant),0)} por mes)</button><button type="button" class="lnk" data-gosub="proto">Protocolo</button></div></section>
- </div>
- <div class="listo${err.length?"":" ok"}"><div><b>${err.length?`Faltan ${err.length} ${err.length===1?"dato":"datos"} para presentar`:"Lista para presentar"}</b><small>${err.length?err.slice(0,3).map(x=>esc(x[1])).join(" · "):warn.length?`${warn.length} ${warn.length===1?"aviso":"avisos"} para revisar`:"Sin avisos"}</small></div><button type="button" class="${err.length?"sm":"pri"}" data-gosub="cierre">${S.aprobada?"Ver presentación":err.length?"Ver qué falta":"Armar la presentación"}</button></div>`};
+ </div>`};
 function metaHTML(j,T,P,items){const ig=(S.obj.socialP||{}).Instagram||{},g=(k)=>n(((ig[k]||{}).m||[])[j]),it=[];
  const add=(l,real,meta,fm)=>{if(!meta||real==null)return;const ok=real>=meta;it.push(`<div class="mt ${ok?"up":"dn"}"><span>${l}</span><b>${fm(real)}</b><small>${ok?"▲":"▼"} meta ${fm(meta)} · ${Math.round(real/meta*100)}%</small></div>`)};
  add("Seguidores totales",T.followers,g("total"),nfm);add("Alcance del mes",T.reach,g("alcance"),nfm);add("Publicadas",P.length,items.length,x=>String(x));

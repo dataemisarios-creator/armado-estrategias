@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Armado de estrategias · v2 prueba</title>
+<title>Armado de estrategias · Emisarios</title>
 <meta name="claude:search" content="Herramienta interna para armar estrategias trimestrales de marketing. La project manager y el equipo de social y paid completan research, objetivos, pilares, ángulos, generadores de contenido y pauta con su protocolo; una IA redacta el borrador y se descarga un PPTX para compartir. Formulario por secciones con marca Emisarios, negro, blanco y violeta.">
+<meta name="theme-color" content="#161616">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&display=swap">
 <style>
 /*STYLES*/
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="top">
   <div class="in">
@@ -19,21 +23,21 @@
     <span class="ops">Ops</span>
     <nav class="mods" aria-label="Áreas"><button type="button" data-mod="marca" aria-current="page">Marca</button><button type="button" data-mod="plan">Plan</button><button type="button" data-mod="contenido">Mes</button><button type="button" data-mod="mes">Resultados</button></nav><select id="modSel" class="modsel" aria-label="Área"><option value="marca">Marca</option><option value="plan">Plan</option><option value="contenido">Mes</option><option value="mes">Resultados</option></select>
     <span class="t"></span>
-    <select id="drafts" aria-label="Abrir estrategia"><option value="">Abrir estrategia…</option></select>
+    <select id="drafts" aria-label="Abrir estrategia"><option value="">Abrir…</option></select>
     <button id="bNew" type="button">Nueva</button>
     <button id="bSave" type="button">Guardar</button>
-    <span class="st" id="saveSt">Sin guardar</span>
+    <span class="st" id="saveSt" role="status" aria-live="polite">Sin guardar</span>
   </div>
 </header>
 
 <div class="app">
   <aside class="steps"><div class="ctx" id="ctx"></div><nav class="phs" id="side" aria-label="Pasos"></nav></aside>
-  <main id="main"></main>
+  <main id="main" tabindex="-1"></main>
 </div>
 <div class="foot"><div class="in"><button type="button" id="bPrev">← Anterior</button><span class="sp" id="footInfo"></span><button type="button" id="bFb" class="sm">Dejar feedback</button><button type="button" class="pri" id="bNext">Siguiente →</button></div></div>
 
 <div id="fbM" class="mback" hidden role="presentation"></div><div id="dscrim" class="dscrim"></div><aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Pieza del plan"></aside>
-<div id="toast" role="status" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#161616;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90vw"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>

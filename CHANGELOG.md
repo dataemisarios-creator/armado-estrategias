@@ -6,6 +6,12 @@
 
 
 
+## v2.2 prueba · UX de Marca y Plan (agente UX) y jornadas obligatorias
+
+- Mergeada la rama `v3-ux` del agente de UX (informe en docs/informe-ux-v3.md): una sola lista de obligatorios (`REQ`), validación al salir del campo, lo opcional plegado, resumen de Marca con un único "Completar", resumen del Plan con tira de meses Llega / No llega, Presentación como cierre en 5 pasos, accesibilidad y celular.
+- Las jornadas de contenido de cada mes pasan a ser obligatorias para presentar y aparecen en el resumen del Plan.
+- "Es la primera estrategia de la cuenta" apaga los obligatorios del trimestre anterior.
+
 ## v2.1 prueba · Jornadas, inspiraciones y estrategia del mes
 
 - Sale Inicio: la herramienta arranca en Marca.
