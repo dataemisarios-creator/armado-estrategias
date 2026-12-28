@@ -6,6 +6,15 @@
 
 
 
+## v2.3 prueba · Inspiraciones de contenido y guiones
+
+- Las inspiraciones dejan de ser cuentas de referencia en Marca: pasan a ser **contenidos concretos del mes**, en una pestaña propia de Mes.
+- Se cargan pegando links o importando la planilla semanal (columna LINK y, si están, FECHA, FORMATO, PILAR, HOOK y DESCRIPCIÓN; la fecha ubica cada una en su mes).
+- **Leer:** una sola corrida del conector IG Scrapper para todos los links sin leer, opcionalmente con transcripción del audio. Guarda cuenta, texto, vistas, me gusta, duración y transcripción. TikTok no se lee: se describe a mano.
+- **Armar guion:** la IA arma el guion para la marca con la estructura de guiones de Emisarios (objetivo, formato, target, estructura narrativa, entorno, ganchos, CTA, trend, producción, duración, responsable, guion escena por escena y qué toma de la original). El método se puede reemplazar por las instrucciones de la skill de guiones y queda guardado para todo el equipo.
+- **Pasar al mes** suma el guion como tema en la estrategia del mes; al bajar a piezas, el guion entra en "Cómo se produce".
+- **Descargar guiones (Excel)** con la estructura de la planilla de guiones.
+
 ## v2.2 prueba · UX de Marca y Plan (agente UX) y jornadas obligatorias
 
 - Mergeada la rama `v3-ux` del agente de UX (informe en docs/informe-ux-v3.md): una sola lista de obligatorios (`REQ`), validación al salir del campo, lo opcional plegado, resumen de Marca con un único "Completar", resumen del Plan con tira de meses Llega / No llega, Presentación como cierre en 5 pasos, accesibilidad y celular.
