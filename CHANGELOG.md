@@ -6,6 +6,15 @@
 
 
 
+## v2.4 prueba · Comentarios de Nacho del 29/12
+
+- Plan: el titular pasa a ser "Plan del trimestre." y el objetivo queda como línea debajo.
+- Qué vendemos: el fee o precio es opcional (en mayoristas no hay precio fijo) y en servicios sale la columna "Propuesta del trimestre".
+- Efemérides: una estrategia nueva arranca con los feriados nacionales del trimestre (los trasladables marcados para confirmar) y fechas generales (San Valentín, Día de la Madre, Halloween, Black Friday, Día de los Inocentes, etc.). Botón para sumar las del rubro con IA.
+- Contenido rehecho y todo editable: la sugerencia del tipo de marca es solo un punto de partida. Orden nuevo: volumen por mes (con la columna Sugerido como referencia), días y horario, mix del funnel, pilares con peso en % o en piezas por mes (los demás se ajustan para sumar 100%) y ángulos por pilar, cada uno con los suyos y la opción de sumar propios. Quién hace cada formato se puede cambiar. Las series fijas ya no vienen cargadas por defecto.
+- Mes: Inspiraciones va primero. Piezas se agrupa por pilar en el orden de la estrategia y no repite el ángulo en la tarjeta.
+- Resultados sale de la navegación por ahora.
+
 ## v2.3 prueba · Inspiraciones de contenido y guiones
 
 - Las inspiraciones dejan de ser cuentas de referencia en Marca: pasan a ser **contenidos concretos del mes**, en una pestaña propia de Mes.
